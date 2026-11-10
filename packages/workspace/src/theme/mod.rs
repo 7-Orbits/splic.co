@@ -14,7 +14,7 @@ use egui::{Color32, FontFamily, FontId, Rgba, Stroke};
 
 // ── surfaces ────────────────────────────────────────────────────────────────
 /// Page background (`surface.base`).
-pub(crate) const BG: Color32 = Color32::from_rgb(0x08, 0x09, 0x0A);
+pub(crate) const BG: Color32 = Color32::from_rgb(0x0A, 0x0A, 0x0A);
 /// Card / panel surface (`surface.primary`).
 pub(crate) const SURFACE: Color32 = Color32::from_rgb(0x0C, 0x0D, 0x10);
 /// Raised surface: rows, chips, wells (`surface.raised`).
@@ -25,6 +25,7 @@ pub(crate) const SURFACE_ELEVATED: Color32 = Color32::from_rgb(0x18, 0x1B, 0x21)
 // ── text ────────────────────────────────────────────────────────────────────
 pub(crate) const TEXT_PRIMARY: Color32 = Color32::from_rgb(0xF7, 0xF8, 0xF8);
 pub(crate) const TEXT_SECONDARY: Color32 = Color32::from_rgb(0x8A, 0x8F, 0x98);
+#[allow(dead_code)]
 pub(crate) const TEXT_TERTIARY: Color32 = Color32::from_rgb(0x7E, 0x82, 0x8C);
 /// Dark label printed on light buttons (`text.inverse`).
 pub(crate) const TEXT_INVERSE: Color32 = Color32::from_rgb(0x10, 0x11, 0x15);
@@ -32,6 +33,7 @@ pub(crate) const TEXT_INVERSE: Color32 = Color32::from_rgb(0x10, 0x11, 0x15);
 // ── accents ─────────────────────────────────────────────────────────────────
 /// Coral/pink signature of the sign-in card; also the error colour.
 pub(crate) const CORAL: Color32 = Color32::from_rgb(0xF0, 0x8A, 0x8A);
+#[allow(dead_code)]
 pub(crate) const SUCCESS: Color32 = Color32::from_rgb(0x80, 0xC9, 0xA0);
 pub(crate) const WARNING: Color32 = Color32::from_rgb(0xE7, 0xBC, 0x78);
 
@@ -41,21 +43,26 @@ pub(crate) const BORDER_DEFAULT: Color32 = Color32::from_rgb(0x30, 0x34, 0x3D);
 /// Interactive edges, kept at >= 3:1 on dark surfaces (WCAG 2.2 AA 1.4.11).
 pub(crate) const BORDER_INTERACTIVE: Color32 = Color32::from_rgb(0x6A, 0x70, 0x80);
 /// The coral hairline around the sign-in card (CORAL at 62% coverage).
+#[allow(dead_code)]
 pub(crate) const CORAL_BORDER: Color32 =
     Color32::from_rgba_premultiplied(149, 86, 86, 158);
 
 // ── controls (site `.btn-auth` / `.btn-primary`) ────────────────────────────
 /// Translucent black glass used by the provider button at rest.
+#[allow(dead_code)]
 pub(crate) const GLASS: Color32 = Color32::from_rgba_premultiplied(0, 0, 0, 140);
 /// 1px white border at 14% over black.
+#[allow(dead_code)]
 pub(crate) const GLASS_BORDER: Color32 =
     Color32::from_rgba_premultiplied(36, 36, 36, 36);
 /// Off-white surface for primary buttons.
 pub(crate) const LIGHT: Color32 = Color32::from_rgb(0xF2, 0xF2, 0xEF);
 pub(crate) const LIGHT_HOVER: Color32 = Color32::from_rgb(0xE4, 0xE4, 0xDF);
 /// Disabled glass surface / label.
+#[allow(dead_code)]
 pub(crate) const GLASS_DISABLED: Color32 =
     Color32::from_rgba_premultiplied(15, 15, 15, 154);
+#[allow(dead_code)]
 pub(crate) const TEXT_DISABLED: Color32 = Color32::from_rgb(0x9A, 0x9A, 0x9A);
 
 // ── motion (site: 100/150/220/350ms) ────────────────────────────────────────
