@@ -18,6 +18,37 @@ pub(crate) const CONTROL_RADIUS: u8 = 8;
 /// UV rectangle covering a whole texture.
 const FULL_UV: Rect = Rect::from_min_max(Pos2::new(0.0, 0.0), Pos2::new(1.0, 1.0));
 
+/// Tight UV rectangle enclosing the official Splic logo mark inside `logo-mark.png`.
+pub(crate) const SPLIC_LOGO_UV: Rect = Rect::from_min_max(
+    Pos2::new(186.0 / 500.0, 182.0 / 500.0),
+    Pos2::new(314.0 / 500.0, 325.0 / 500.0),
+);
+
+/// Exact aspect ratio of the Splic logo mark (128 / 143 ≈ 0.8951).
+pub(crate) const SPLIC_LOGO_ASPECT: f32 = 128.0 / 143.0;
+
+/// Draw the official Splic logo mark, strictly preserving its aspect ratio.
+pub(crate) fn splic_logo_mark(ui: &mut Ui, assets: &BrandAssets, height: f32) -> Rect {
+    let width = (height * SPLIC_LOGO_ASPECT).round();
+    let size = Vec2::new(width, height);
+    let (_id, rect) = ui.allocate_space(size);
+    ui.painter().image(assets.logo.id(), rect, SPLIC_LOGO_UV, Color32::WHITE);
+    rect
+}
+
+/// Draw the official Splic logo mark centered at `center`.
+pub(crate) fn splic_logo_mark_at(
+    painter: &egui::Painter,
+    assets: &BrandAssets,
+    center: Pos2,
+    height: f32,
+) -> Rect {
+    let width = (height * SPLIC_LOGO_ASPECT).round();
+    let rect = Rect::from_center_size(center, Vec2::new(width, height));
+    painter.image(assets.logo.id(), rect, SPLIC_LOGO_UV, Color32::WHITE);
+    rect
+}
+
 /// Render `add_contents` in a layer that sizes itself to its content and
 /// stays centred inside `bounds`.
 ///
@@ -184,10 +215,9 @@ pub(crate) fn google_button(
     response
 }
 
-/// The Splic logo mark recreated from the reference design:
-/// a rounded square container holding two vertical rounded rects separated
-/// by a thin vertical coral line.
-pub(crate) fn splic_logo_mark(ui: &mut Ui, size: f32) {
+/// The Splic logo badge: rounded square container with the official Splic logo
+/// mark centered inside.
+pub(crate) fn splic_logo_badge(ui: &mut Ui, assets: &BrandAssets, size: f32) {
     let width = ui.available_width();
     let (_id, rect) = ui.allocate_space(Vec2::new(width, size));
     let center = rect.center();
@@ -195,40 +225,121 @@ pub(crate) fn splic_logo_mark(ui: &mut Ui, size: f32) {
     let scale = size / 64.0;
 
     let painter = ui.painter();
-    // Container
+    // Rounded square container (matching the approved design)
     let radius = CornerRadius::same((16.0 * scale).round() as u8);
-    painter.rect_filled(box_rect, radius, Color32::from_rgb(22, 22, 23));
+    painter.rect_filled(box_rect, radius, theme::MIDNIGHT_RAISED);
     painter.rect_stroke(
         box_rect,
         radius,
-        Stroke::new(1.0 * scale, Color32::from_rgb(42, 42, 44)),
+        Stroke::new(1.0 * scale, theme::BORDER_SUBTLE),
         StrokeKind::Inside,
     );
 
-    // Left rounded rectangle (off-white)
-    let left_rect = Rect::from_min_max(
-        Pos2::new(center.x - 16.0 * scale, center.y - 9.5 * scale),
-        Pos2::new(center.x - 3.5 * scale, center.y + 9.5 * scale),
-    );
-    let inner_radius = CornerRadius::same((3.0 * scale).round() as u8);
-    painter.rect_filled(left_rect, inner_radius, Color32::from_rgb(244, 243, 240));
+    // Official Splic logo mark (tight UV from packages/workspace/assets/logo-mark.png)
+    let logo_h = 32.0 * scale;
+    let logo_w = (logo_h * SPLIC_LOGO_ASPECT).round();
+    let logo_rect = Rect::from_center_size(center, Vec2::new(logo_w, logo_h));
+    painter.image(assets.logo.id(), logo_rect, SPLIC_LOGO_UV, Color32::WHITE);
+}
 
-    // Right rounded rectangle (medium grey)
-    let right_rect = Rect::from_min_max(
-        Pos2::new(center.x + 3.5 * scale, center.y - 9.5 * scale),
-        Pos2::new(center.x + 16.0 * scale, center.y + 9.5 * scale),
-    );
-    painter.rect_filled(right_rect, inner_radius, Color32::from_rgb(140, 140, 140));
+/// Splic Obsidian primary button:
+/// Warm White background with dark text, subtle hover highlight, 8px corner radius.
+pub(crate) fn obsidian_primary_button(ui: &mut Ui, label: &str, height: f32) -> egui::Response {
+    let id = ui.next_auto_id();
+    let font = theme::font(Weight::Medium, 14.0);
+    let text_width = measure(ui, label, &font, theme::TEXT_INVERSE);
+    let size = Vec2::new((text_width + 36.0).max(120.0), height);
+    let (rect, response) = ui.allocate_exact_size(size, Sense::click());
 
-    // Center coral vertical line
-    let coral_color = Color32::from_rgb(255, 119, 125);
-    painter.line_segment(
-        [
-            Pos2::new(center.x, center.y - 15.5 * scale),
-            Pos2::new(center.x, center.y + 15.5 * scale),
-        ],
-        Stroke::new(1.5 * scale, coral_color),
+    let target = if response.hovered() { 1.0 } else { 0.0 };
+    let t = theme::animate(ui.ctx(), id.with("obsidian-primary"), target, theme::MOTION_FAST);
+    let fill = theme::lerp_color(theme::WARM_WHITE, Color32::from_rgb(0xE4, 0xE4, 0xDF), t);
+
+    let radius = CornerRadius::same(CONTROL_RADIUS);
+    ui.painter().rect_filled(rect, radius, fill);
+    ui.painter().text(
+        rect.center(),
+        Align2::CENTER_CENTER,
+        label,
+        font,
+        Color32::from_rgb(0x11, 0x13, 0x18),
     );
+
+    if response.has_focus() {
+        ui.painter().rect_stroke(
+            rect.expand(2.0),
+            radius,
+            Stroke::new(2.0, theme::WARM_WHITE),
+            StrokeKind::Outside,
+        );
+    }
+    response
+}
+
+/// Splic Obsidian secondary / quiet button:
+/// Elevated graphite or transparent fill, subtle border, warm white / muted silver text.
+pub(crate) fn obsidian_secondary_button(ui: &mut Ui, label: &str, height: f32) -> egui::Response {
+    let id = ui.next_auto_id();
+    let font = theme::font(Weight::Medium, 13.0);
+    let text_width = measure(ui, label, &font, theme::WARM_WHITE);
+    let size = Vec2::new(text_width + 24.0, height);
+    let (rect, response) = ui.allocate_exact_size(size, Sense::click());
+
+    let target = if response.hovered() { 1.0 } else { 0.0 };
+    let t = theme::animate(ui.ctx(), id.with("obsidian-secondary"), target, theme::MOTION_FAST);
+    let fill = theme::lerp_color(theme::ELEVATED_GRAPHITE, theme::RAISED_SURFACE, t);
+    let stroke_color = theme::lerp_color(theme::SUBTLE_BORDER, Color32::from_rgb(0x3E, 0x44, 0x52), t);
+    let text_color = theme::lerp_color(theme::MUTED_SILVER, theme::WARM_WHITE, t);
+
+    let radius = CornerRadius::same(CONTROL_RADIUS);
+    ui.painter().rect_filled(rect, radius, fill);
+    ui.painter().rect_stroke(rect, radius, Stroke::new(1.0, stroke_color), StrokeKind::Inside);
+    ui.painter().text(
+        rect.center(),
+        Align2::CENTER_CENTER,
+        label,
+        font,
+        text_color,
+    );
+    response
+}
+
+/// Top navigation bar button with active and hover states.
+pub(crate) fn obsidian_nav_button(ui: &mut Ui, label: &str, is_active: bool) -> egui::Response {
+    let id = ui.next_auto_id();
+    let font = theme::font(Weight::Medium, 13.0);
+    let text_width = measure(ui, label, &font, theme::WARM_WHITE);
+    let size = Vec2::new(text_width + 20.0, 32.0);
+    let (rect, response) = ui.allocate_exact_size(size, Sense::click());
+
+    let hovered = response.hovered();
+    let target = if hovered || is_active { 1.0 } else { 0.0 };
+    let t = theme::animate(ui.ctx(), id.with("obsidian-nav"), target, theme::MOTION_FAST);
+
+    let fill = if is_active {
+        theme::RAISED_SURFACE
+    } else {
+        theme::lerp_color(Color32::TRANSPARENT, theme::RAISED_SURFACE, t)
+    };
+    let text_color = if is_active {
+        theme::WARM_WHITE
+    } else {
+        theme::lerp_color(theme::MUTED_SILVER, theme::WARM_WHITE, t)
+    };
+
+    let radius = CornerRadius::same(6);
+    ui.painter().rect_filled(rect, radius, fill);
+    if is_active {
+        ui.painter().rect_stroke(rect, radius, Stroke::new(1.0, theme::SUBTLE_BORDER), StrokeKind::Inside);
+    }
+    ui.painter().text(
+        rect.center(),
+        Align2::CENTER_CENTER,
+        label,
+        font,
+        text_color,
+    );
+    response
 }
 
 /// Subtle dark radial tonal variation across the window background.
@@ -322,7 +433,7 @@ pub(crate) fn terms_and_privacy_notice(ui: &mut Ui) {
         ..Default::default()
     };
     let underline_fmt = egui::TextFormat {
-        font_id: font,
+        font_id: font.clone(),
         color: text_color,
         underline: underline_stroke,
         line_height: Some(20.0),
@@ -330,10 +441,12 @@ pub(crate) fn terms_and_privacy_notice(ui: &mut Ui) {
     };
 
     job.append("By continuing, you agree to Splic's ", 0.0, normal_fmt.clone());
-    job.append("Terms of\n", 0.0, underline_fmt.clone());
+    job.append("Terms of", 0.0, underline_fmt.clone());
+    job.append("\n", 0.0, normal_fmt.clone());
     job.append("Service", 0.0, underline_fmt.clone());
-    job.append(" and ", 0.0, normal_fmt);
-    job.append("Privacy Policy.", 0.0, underline_fmt);
+    job.append(" and ", 0.0, normal_fmt.clone());
+    job.append("Privacy Policy", 0.0, underline_fmt);
+    job.append(".", 0.0, normal_fmt);
 
     ui.vertical_centered(|ui| {
         ui.label(job);
@@ -593,4 +706,118 @@ pub(crate) fn measure(ui: &Ui, text: &str, font: &FontId, color: Color32) -> f32
         .layout_no_wrap(text.to_owned(), font.clone(), color)
         .size()
         .x
+}
+
+/// Accent-coloured primary button (indigo fill, white text).
+pub(crate) fn accent_primary_button(ui: &mut Ui, label: &str, height: f32) -> egui::Response {
+    let id = ui.next_auto_id();
+    let font = theme::font(Weight::Medium, 14.0);
+    let text_width = measure(ui, label, &font, theme::TEXT_ON_ACCENT);
+    let size = Vec2::new((text_width + 36.0).max(120.0), height);
+    let (rect, response) = ui.allocate_exact_size(size, Sense::click());
+
+    let target = if response.hovered() { 1.0 } else { 0.0 };
+    let t = theme::animate(ui.ctx(), id.with("accent-primary"), target, theme::MOTION_FAST);
+    let fill = theme::lerp_color(theme::ACCENT, theme::ACCENT_HOVER, t);
+
+    let radius = CornerRadius::same(CONTROL_RADIUS);
+    ui.painter().rect_filled(rect, radius, fill);
+    ui.painter().text(
+        rect.center(),
+        Align2::CENTER_CENTER,
+        label,
+        font,
+        theme::TEXT_ON_ACCENT,
+    );
+
+    if response.has_focus() {
+        ui.painter().rect_stroke(
+            rect.expand(2.0),
+            radius,
+            Stroke::new(2.0, theme::ACCENT_HOVER),
+            StrokeKind::Outside,
+        );
+    }
+    response
+}
+
+/// Refined secondary button with accent-tinted hover.
+pub(crate) fn refined_secondary_button(ui: &mut Ui, label: &str, height: f32) -> egui::Response {
+    let id = ui.next_auto_id();
+    let font = theme::font(Weight::Medium, 13.0);
+    let text_width = measure(ui, label, &font, theme::TEXT_SECONDARY);
+    let size = Vec2::new((text_width + 28.0).max(80.0), height);
+    let (rect, response) = ui.allocate_exact_size(size, Sense::click());
+
+    let target = if response.hovered() { 1.0 } else { 0.0 };
+    let t = theme::animate(ui.ctx(), id.with("refined-secondary"), target, theme::MOTION_FAST);
+    let fill = theme::lerp_color(Color32::TRANSPARENT, theme::SURFACE_HOVER, t);
+    let stroke_color = theme::lerp_color(theme::BORDER_SUBTLE, theme::BORDER_INTERACTIVE, t);
+    let text_color = theme::lerp_color(theme::TEXT_SECONDARY, theme::TEXT_PRIMARY, t);
+
+    let radius = CornerRadius::same(CONTROL_RADIUS);
+    ui.painter().rect_filled(rect, radius, fill);
+    ui.painter().rect_stroke(rect, radius, Stroke::new(1.0, stroke_color), StrokeKind::Inside);
+    ui.painter().text(
+        rect.center(),
+        Align2::CENTER_CENTER,
+        label,
+        font,
+        text_color,
+    );
+
+    if response.has_focus() {
+        ui.painter().rect_stroke(
+            rect.expand(2.0),
+            radius,
+            Stroke::new(2.0, theme::ACCENT),
+            StrokeKind::Outside,
+        );
+    }
+    response
+}
+
+/// Nav button with accent underline active state.
+pub(crate) fn refined_nav_button(ui: &mut Ui, label: &str, is_active: bool) -> egui::Response {
+    let id = ui.next_auto_id();
+    let font = theme::font(Weight::Medium, 13.0);
+    let text_width = measure(ui, label, &font, theme::TEXT_PRIMARY);
+    let size = Vec2::new(text_width + 20.0, 36.0);
+    let (rect, response) = ui.allocate_exact_size(size, Sense::click());
+
+    let hovered = response.hovered();
+    let target = if hovered || is_active { 1.0 } else { 0.0 };
+    let t = theme::animate(ui.ctx(), id.with("refined-nav"), target, theme::MOTION_FAST);
+
+    let fill = if is_active {
+        theme::SURFACE_SELECTED
+    } else {
+        theme::lerp_color(Color32::TRANSPARENT, theme::SURFACE_HOVER, t)
+    };
+    let text_color = if is_active {
+        theme::TEXT_PRIMARY
+    } else {
+        theme::lerp_color(theme::TEXT_SECONDARY, theme::TEXT_PRIMARY, t)
+    };
+
+    let radius = CornerRadius::same(6);
+    ui.painter().rect_filled(rect, radius, fill);
+
+    // Active: 2px bottom accent line
+    if is_active {
+        let stripe = Rect::from_min_size(
+            Pos2::new(rect.left() + 4.0, rect.bottom() - 2.0),
+            Vec2::new(rect.width() - 8.0, 2.0),
+        );
+        ui.painter().rect_filled(stripe, CornerRadius::same(1), theme::ACCENT);
+    }
+
+    ui.painter().text(
+        rect.center(),
+        Align2::CENTER_CENTER,
+        label,
+        font,
+        text_color,
+    );
+    response
 }
