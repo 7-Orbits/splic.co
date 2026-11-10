@@ -40,7 +40,7 @@ impl AuthScreen {
         );
 
         // Splic logo badge (64x64)
-        components::splic_logo_mark(&mut child_ui, 64.0);
+        components::splic_logo_badge(&mut child_ui, assets, 64.0);
         child_ui.add_space(38.0);
 
         // Heading
