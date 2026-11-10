@@ -7,11 +7,14 @@
 
 mod auth_screen;
 mod components;
+mod dashboard_screen;
 mod editor_screen;
 mod workspace_screen;
 
 pub(crate) use auth_screen::AuthScreen;
+pub(crate) use dashboard_screen::{DashboardScreen, DashboardState};
 pub(crate) use editor_screen::EditorScreen;
+#[allow(unused_imports)]
 pub(crate) use workspace_screen::WorkspaceScreen;
 
 /// Something the user asked for while a screen was being drawn.
