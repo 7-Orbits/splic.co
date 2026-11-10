@@ -27,13 +27,13 @@ impl EditorScreen {
         let mut action = None;
 
         components::centered_layer(ui, egui::Id::new("splic.editor"), bounds, width, |ui| {
-            components::logo(ui, assets, 48.0);
+            components::splic_logo_badge(ui, assets, 48.0);
             ui.add_space(14.0);
-            components::heading(ui, HEADLINE, 20.0, theme::TEXT_PRIMARY);
+            components::heading(ui, HEADLINE, 20.0, theme::WARM_WHITE);
             ui.add_space(4.0);
-            components::body(ui, BODY_COPY, 13.0, theme::TEXT_SECONDARY);
+            components::body(ui, BODY_COPY, 13.0, theme::MUTED_SILVER);
             ui.add_space(18.0);
-            if components::quiet_button(ui, "Back to workspace").clicked() {
+            if components::obsidian_secondary_button(ui, "Back to Dashboard", 34.0).clicked() {
                 action = Some(Action::BackToWorkspace);
             }
         });
