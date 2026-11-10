@@ -9,6 +9,7 @@ use crate::auth::{ErrorCopy, Severity};
 use crate::theme::{self, BrandAssets, Weight};
 
 /// Radius of the sign-in card.
+#[allow(dead_code)]
 pub(crate) const CARD_RADIUS: u8 = 14;
 
 /// Radius of controls, matching the site's `.btn-auth`.
@@ -45,6 +46,7 @@ pub(crate) fn centered_layer<R>(
 }
 
 /// The near-black card with the coral hairline from the reference design.
+#[allow(dead_code)]
 pub(crate) fn card(ui: &mut Ui, add_contents: impl FnOnce(&mut Ui)) {
     egui::Frame::NONE
         .fill(theme::SURFACE)
@@ -115,12 +117,8 @@ pub(crate) fn chip(ui: &mut Ui, text: &str, color: Color32) {
     );
 }
 
-/// The "Continue with Google" control: black glass that inverts to white on
-/// hover, exactly like the site's `.btn-auth`.
-///
-/// The transition is a single animated value, so the fill, border and label
-/// all move together. While an attempt is running the control stops
-/// responding to clicks instead of spawning a second browser flow.
+/// The "Continue with Google" button from the reference design:
+/// wide light off-white button with dark text, centered Google icon, and subtle hover.
 pub(crate) fn google_button(
     ui: &mut Ui,
     assets: &BrandAssets,
@@ -128,35 +126,36 @@ pub(crate) fn google_button(
     enabled: bool,
 ) -> egui::Response {
     let id = ui.next_auto_id();
-    let size = Vec2::new(ui.available_width().min(380.0), 44.0);
+    let width = ui.available_width().min(380.0);
+    let size = Vec2::new(width, 48.0);
     let sense = if enabled { Sense::click() } else { Sense::hover() };
     let (rect, response) = ui.allocate_exact_size(size, sense);
 
-    let (fill, edge, label_color) = if enabled {
+    let (fill, label_color) = if enabled {
         let hovered = response.hovered();
         let target = if hovered { 1.0 } else { 0.0 };
         let t = theme::animate(ui.ctx(), id.with("google-button"), target, theme::MOTION_FAST);
         (
-            theme::lerp_color(theme::GLASS, theme::LIGHT, t),
-            theme::lerp_color(theme::GLASS_BORDER, theme::LIGHT, t),
-            theme::lerp_color(theme::TEXT_PRIMARY, theme::TEXT_INVERSE, t),
+            theme::lerp_color(
+                Color32::from_rgb(244, 243, 240),
+                Color32::from_rgb(235, 234, 230),
+                t,
+            ),
+            Color32::from_rgb(17, 17, 17),
         )
     } else {
-        (theme::GLASS_DISABLED, theme::GLASS_BORDER, theme::TEXT_DISABLED)
+        (
+            Color32::from_rgb(200, 200, 200),
+            Color32::from_rgb(100, 100, 100),
+        )
     };
 
     let radius = CornerRadius::same(CONTROL_RADIUS);
     ui.painter().rect_filled(rect, radius, fill);
-    ui.painter().rect_stroke(
-        rect,
-        radius,
-        Stroke::new(1.0, edge),
-        StrokeKind::Inside,
-    );
 
     let font = theme::font(Weight::Medium, 15.0);
-    let icon_size = 18.0;
-    let gap = 10.0;
+    let icon_size = 20.0;
+    let gap = 12.0;
     let text_width = measure(ui, label, &font, label_color);
     let content_width = icon_size + gap + text_width;
     let left = rect.center().x - content_width * 0.5;
@@ -176,13 +175,169 @@ pub(crate) fn google_button(
 
     if response.has_focus() {
         ui.painter().rect_stroke(
-            rect.expand(3.0),
+            rect.expand(2.0),
             radius,
-            Stroke::new(2.0, theme::TEXT_PRIMARY),
+            Stroke::new(2.0, Color32::from_rgb(255, 119, 125)),
             StrokeKind::Outside,
         );
     }
     response
+}
+
+/// The Splic logo mark recreated from the reference design:
+/// a rounded square container holding two vertical rounded rects separated
+/// by a thin vertical coral line.
+pub(crate) fn splic_logo_mark(ui: &mut Ui, size: f32) {
+    let width = ui.available_width();
+    let (_id, rect) = ui.allocate_space(Vec2::new(width, size));
+    let center = rect.center();
+    let box_rect = Rect::from_center_size(center, Vec2::splat(size));
+    let scale = size / 64.0;
+
+    let painter = ui.painter();
+    // Container
+    let radius = CornerRadius::same((16.0 * scale).round() as u8);
+    painter.rect_filled(box_rect, radius, Color32::from_rgb(22, 22, 23));
+    painter.rect_stroke(
+        box_rect,
+        radius,
+        Stroke::new(1.0 * scale, Color32::from_rgb(42, 42, 44)),
+        StrokeKind::Inside,
+    );
+
+    // Left rounded rectangle (off-white)
+    let left_rect = Rect::from_min_max(
+        Pos2::new(center.x - 16.0 * scale, center.y - 9.5 * scale),
+        Pos2::new(center.x - 3.5 * scale, center.y + 9.5 * scale),
+    );
+    let inner_radius = CornerRadius::same((3.0 * scale).round() as u8);
+    painter.rect_filled(left_rect, inner_radius, Color32::from_rgb(244, 243, 240));
+
+    // Right rounded rectangle (medium grey)
+    let right_rect = Rect::from_min_max(
+        Pos2::new(center.x + 3.5 * scale, center.y - 9.5 * scale),
+        Pos2::new(center.x + 16.0 * scale, center.y + 9.5 * scale),
+    );
+    painter.rect_filled(right_rect, inner_radius, Color32::from_rgb(140, 140, 140));
+
+    // Center coral vertical line
+    let coral_color = Color32::from_rgb(255, 119, 125);
+    painter.line_segment(
+        [
+            Pos2::new(center.x, center.y - 15.5 * scale),
+            Pos2::new(center.x, center.y + 15.5 * scale),
+        ],
+        Stroke::new(1.5 * scale, coral_color),
+    );
+}
+
+/// Subtle dark radial tonal variation across the window background.
+pub(crate) fn background_tonal_variation(painter: &egui::Painter, bounds: Rect) {
+    let center = Pos2::new(bounds.center().x, bounds.top() + bounds.height() * 0.42);
+    let radius_x = bounds.width() * 0.55;
+    let radius_y = bounds.height() * 0.55;
+
+    let segments = 32;
+    let mut mesh = egui::Mesh::default();
+    mesh.vertices.push(egui::epaint::Vertex {
+        pos: center,
+        uv: egui::epaint::WHITE_UV,
+        color: Color32::from_rgba_unmultiplied(255, 255, 255, 9),
+    });
+
+    for s in 0..segments {
+        let angle = (s as f32) / (segments as f32) * std::f32::consts::TAU;
+        let pos = Pos2::new(
+            center.x + angle.cos() * radius_x,
+            center.y + angle.sin() * radius_y,
+        );
+        mesh.vertices.push(egui::epaint::Vertex {
+            pos,
+            uv: egui::epaint::WHITE_UV,
+            color: Color32::from_rgba_unmultiplied(255, 255, 255, 0),
+        });
+
+        let next = if s + 1 == segments { 1 } else { s + 2 };
+        mesh.add_triangle(0, (s + 1) as u32, next as u32);
+    }
+
+    painter.add(egui::Shape::mesh(mesh));
+}
+
+/// Subtle horizontal timeline-like tick pattern near the bottom edge.
+pub(crate) fn bottom_timeline_ticks(painter: &egui::Painter, bounds: Rect) {
+    let base_y = bounds.bottom() - 21.0;
+    let center_x = bounds.center().x;
+    let step = 12.0;
+
+    let available_half_w = (bounds.width() - 96.0) * 0.5;
+    if available_half_w <= 0.0 {
+        return;
+    }
+    let count = (available_half_w / step).floor() as i32;
+
+    let max_dist = (count as f32) * step;
+    let fade_start = (max_dist * 0.48).max(100.0);
+
+    for i in -count..=count {
+        let x = center_x + (i as f32) * step;
+        let is_tall = i % 6 == 0;
+        let height = if is_tall { 28.0 } else { 15.0 };
+
+        let dist = (x - center_x).abs();
+        let alpha_factor = if dist <= fade_start {
+            1.0
+        } else {
+            ((max_dist - dist) / (max_dist - fade_start)).clamp(0.0, 1.0)
+        };
+
+        let alpha = if is_tall {
+            (28.0 * alpha_factor).round() as u8
+        } else {
+            (17.0 * alpha_factor).round() as u8
+        };
+
+        if alpha > 0 {
+            painter.line_segment(
+                [Pos2::new(x, base_y - height), Pos2::new(x, base_y)],
+                Stroke::new(1.0, Color32::from_rgba_unmultiplied(255, 255, 255, alpha)),
+            );
+        }
+    }
+}
+
+/// Terms of Service and Privacy Policy copy with underlined links.
+pub(crate) fn terms_and_privacy_notice(ui: &mut Ui) {
+    let font = theme::font(Weight::Regular, 12.0);
+    let text_color = Color32::from_rgb(140, 144, 152);
+    let underline_stroke = Stroke::new(1.0, Color32::from_rgb(140, 144, 152));
+
+    let mut job = egui::text::LayoutJob::default();
+    job.halign = Align::Center;
+
+    let normal_fmt = egui::TextFormat {
+        font_id: font.clone(),
+        color: text_color,
+        line_height: Some(20.0),
+        ..Default::default()
+    };
+    let underline_fmt = egui::TextFormat {
+        font_id: font,
+        color: text_color,
+        underline: underline_stroke,
+        line_height: Some(20.0),
+        ..Default::default()
+    };
+
+    job.append("By continuing, you agree to Splic's ", 0.0, normal_fmt.clone());
+    job.append("Terms of\n", 0.0, underline_fmt.clone());
+    job.append("Service", 0.0, underline_fmt.clone());
+    job.append(" and ", 0.0, normal_fmt);
+    job.append("Privacy Policy.", 0.0, underline_fmt);
+
+    ui.vertical_centered(|ui| {
+        ui.label(job);
+    });
 }
 
 /// The off-white primary action (`site .btn-primary`): static light fill
@@ -225,6 +380,7 @@ pub(crate) fn primary_button(ui: &mut Ui, label: &str) -> egui::Response {
 }
 
 /// A row with a spinner and a status sentence, used while sign-in runs.
+#[allow(dead_code)]
 pub(crate) fn progress_row(ui: &mut Ui, text: &str) {
     let color = theme::TEXT_SECONDARY;
     let font = theme::font(Weight::Regular, 13.0);
@@ -248,6 +404,7 @@ pub(crate) fn progress_row(ui: &mut Ui, text: &str) {
 }
 
 /// A one-line success confirmation.
+#[allow(dead_code)]
 pub(crate) fn success_row(ui: &mut Ui, text: &str) {
     let color = theme::SUCCESS;
     let font = theme::font(Weight::Medium, 13.0);
@@ -292,6 +449,7 @@ pub(crate) fn error_panel(ui: &mut Ui, copy: &ErrorCopy) {
 }
 
 /// A quiet, single-line notice (keychain trouble, unverified session, …).
+#[allow(dead_code)]
 pub(crate) fn notice(ui: &mut Ui, text: &str) {
     let color = theme::WARNING;
     let font = theme::font(Weight::Regular, 12.0);
@@ -303,6 +461,7 @@ pub(crate) fn notice(ui: &mut Ui, text: &str) {
 }
 
 /// A tiny status line: a dot plus muted text.
+#[allow(dead_code)]
 pub(crate) fn status_line(ui: &mut Ui, text: &str, color: Color32) {
     let font = theme::font(Weight::Regular, 11.0);
     let dot = 6.0;
