@@ -12,105 +12,87 @@ pub(crate) use assets::BrandAssets;
 
 use egui::{Color32, FontFamily, FontId, Rgba, Stroke};
 
-// ── Splic Midnight Design System ───────────────────────────────────────────
+// ── Splic Professional Monochrome Design System ────────────────────────────
 
-// Background layers (deep midnight, blue-shifted)
-/// Main application background.
-pub(crate) const MIDNIGHT: Color32 = Color32::from_rgb(0x0B, 0x0D, 0x14);
-/// Slight lift — sidebar bg.
-pub(crate) const MIDNIGHT_RAISED: Color32 = Color32::from_rgb(0x0F, 0x11, 0x18);
-/// Card / panel surface.
-pub(crate) const SURFACE: Color32 = Color32::from_rgb(0x14, 0x17, 0x20);
-/// Hover state surface.
-pub(crate) const SURFACE_HOVER: Color32 = Color32::from_rgb(0x1A, 0x1F, 0x2E);
-/// Selected item background.
-pub(crate) const SURFACE_SELECTED: Color32 = Color32::from_rgb(0x1C, 0x22, 0x35);
+/// Main application workspace background (#0B0B0B).
+pub(crate) const BG_MAIN: Color32 = Color32::from_rgb(0x0B, 0x0B, 0x0B);
+/// Sidebar & status bar background (#101010).
+pub(crate) const BG_SIDEBAR: Color32 = Color32::from_rgb(0x10, 0x10, 0x10);
+/// Elevated surface for cards and panels (#141414).
+pub(crate) const SURFACE_ELEVATED: Color32 = Color32::from_rgb(0x14, 0x14, 0x14);
+/// Secondary surface for hover and selected states (#191919).
+pub(crate) const SURFACE_SECONDARY: Color32 = Color32::from_rgb(0x19, 0x19, 0x19);
+/// Primary border for cards and panels (#252525).
+pub(crate) const BORDER_PRIMARY: Color32 = Color32::from_rgb(0x25, 0x25, 0x25);
+/// Secondary border for internal dividers (#1D1D1D).
+pub(crate) const BORDER_SECONDARY: Color32 = Color32::from_rgb(0x1D, 0x1D, 0x1D);
+/// Primary text for headings and important text (#F2F2F2).
+pub(crate) const TEXT_PRIMARY: Color32 = Color32::from_rgb(0xF2, 0xF2, 0xF2);
+/// Secondary text for descriptions (#A0A0A0).
+pub(crate) const TEXT_SECONDARY: Color32 = Color32::from_rgb(0xA0, 0xA0, 0xA0);
+/// Muted text for timestamps and metadata (#707070).
+pub(crate) const TEXT_MUTED: Color32 = Color32::from_rgb(0x70, 0x70, 0x70);
+/// Primary button background (#F2F2F2).
+pub(crate) const BTN_PRIMARY: Color32 = Color32::from_rgb(0xF2, 0xF2, 0xF2);
+/// Primary button text (#101010).
+pub(crate) const BTN_PRIMARY_TEXT: Color32 = Color32::from_rgb(0x10, 0x10, 0x10);
+/// Operational green status for Synced and Agent Ready (#34D399).
+pub(crate) const STATUS_GREEN: Color32 = Color32::from_rgb(0x34, 0xD3, 0x99);
+/// Amber status dot for plugin update-available (#E0B25A).
+pub(crate) const STATUS_AMBER: Color32 = Color32::from_rgb(0xE0, 0xB2, 0x5A);
 
-// Accent (muted electric indigo/blue)
-/// Primary accent — buttons, active nav, selection indicators.
-pub(crate) const ACCENT: Color32 = Color32::from_rgb(0x5B, 0x7F, 0xFF);
-/// Accent on hover.
-pub(crate) const ACCENT_HOVER: Color32 = Color32::from_rgb(0x6B, 0x8F, 0xFF);
-/// Tinted background for accent areas (10% alpha of ACCENT).
-pub(crate) const ACCENT_DIM: Color32 = Color32::from_rgba_premultiplied(9, 13, 26, 26);
+// ── Backward-compat aliases ────────────────────────────────────────────────
+pub(crate) const MIDNIGHT: Color32 = BG_MAIN;
+pub(crate) const MIDNIGHT_RAISED: Color32 = BG_SIDEBAR;
+pub(crate) const SURFACE: Color32 = SURFACE_ELEVATED;
+pub(crate) const SURFACE_HOVER: Color32 = SURFACE_SECONDARY;
+pub(crate) const SURFACE_SELECTED: Color32 = SURFACE_SECONDARY;
+pub(crate) const SURFACE_RAISED: Color32 = SURFACE_SECONDARY;
 
-// Borders
-/// Card borders, dividers.
-pub(crate) const BORDER_SUBTLE: Color32 = Color32::from_rgb(0x1E, 0x24, 0x35);
-/// Interactive element borders on hover.
-pub(crate) const BORDER_INTERACTIVE: Color32 = Color32::from_rgb(0x35, 0x40, 0x5A);
+pub(crate) const ACCENT: Color32 = BTN_PRIMARY;
+pub(crate) const ACCENT_HOVER: Color32 = Color32::from_rgb(0xE5, 0xE5, 0xE5);
+pub(crate) const ACCENT_DIM: Color32 = Color32::from_rgba_premultiplied(30, 30, 30, 40);
 
-// Text
-/// Headings, primary content (cool near-white).
-pub(crate) const TEXT_PRIMARY: Color32 = Color32::from_rgb(0xE8, 0xEA, 0xF2);
-/// Supporting text (muted blue-grey).
-pub(crate) const TEXT_SECONDARY: Color32 = Color32::from_rgb(0x8B, 0x92, 0xAA);
-/// Timestamps, tertiary info.
-pub(crate) const TEXT_TERTIARY: Color32 = Color32::from_rgb(0x56, 0x5D, 0x78);
-/// Text on accent-coloured backgrounds.
-pub(crate) const TEXT_ON_ACCENT: Color32 = Color32::WHITE;
+pub(crate) const BORDER_SUBTLE: Color32 = BORDER_PRIMARY;
+pub(crate) const BORDER_INTERACTIVE: Color32 = Color32::from_rgb(0x35, 0x35, 0x35);
+pub(crate) const BORDER_DEFAULT: Color32 = BORDER_PRIMARY;
 
-// Editor-specific thumbnail palette
-pub(crate) const FILMCRAFT_GRAD_A: Color32 = Color32::from_rgb(0x0E, 0x1A, 0x2A);
-pub(crate) const FILMCRAFT_GRAD_B: Color32 = Color32::from_rgb(0x07, 0x10, 0x18);
-pub(crate) const EFFECTCRAFT_GRAD_A: Color32 = Color32::from_rgb(0x14, 0x0E, 0x24);
-pub(crate) const EFFECTCRAFT_GRAD_B: Color32 = Color32::from_rgb(0x0A, 0x07, 0x14);
-pub(crate) const LIGHTCRAFT_GRAD_A: Color32 = Color32::from_rgb(0x0A, 0x1E, 0x18);
-pub(crate) const LIGHTCRAFT_GRAD_B: Color32 = Color32::from_rgb(0x05, 0x12, 0x10);
-
-// ── Backward-compat aliases (used by auth_screen.rs and other files we don't modify) ──
-pub(crate) const OBSIDIAN_BLACK: Color32 = MIDNIGHT;
-pub(crate) const DEEP_GRAPHITE: Color32 = MIDNIGHT_RAISED;
-pub(crate) const ELEVATED_GRAPHITE: Color32 = SURFACE;
-pub(crate) const RAISED_SURFACE: Color32 = SURFACE_HOVER;
-pub(crate) const SUBTLE_BORDER: Color32 = BORDER_SUBTLE;
+pub(crate) const TEXT_TERTIARY: Color32 = TEXT_MUTED;
+pub(crate) const TEXT_ON_ACCENT: Color32 = BTN_PRIMARY_TEXT;
+pub(crate) const TEXT_INVERSE: Color32 = BTN_PRIMARY_TEXT;
 pub(crate) const WARM_WHITE: Color32 = TEXT_PRIMARY;
 pub(crate) const MUTED_SILVER: Color32 = TEXT_SECONDARY;
-pub(crate) const DIM_GREY: Color32 = TEXT_TERTIARY;
+pub(crate) const DIM_GREY: Color32 = TEXT_MUTED;
+pub(crate) const OBSIDIAN_BLACK: Color32 = BG_MAIN;
+pub(crate) const DEEP_GRAPHITE: Color32 = BG_SIDEBAR;
+pub(crate) const ELEVATED_GRAPHITE: Color32 = SURFACE_ELEVATED;
+pub(crate) const RAISED_SURFACE: Color32 = SURFACE_SECONDARY;
+pub(crate) const SUBTLE_BORDER: Color32 = BORDER_PRIMARY;
+pub(crate) const BG: Color32 = BG_MAIN;
 
-// ── surfaces (aliases for compat) ───────────────────────────────────────────
-/// Page background (`surface.base`).
-pub(crate) const BG: Color32 = MIDNIGHT;
-/// Raised surface: rows, chips, wells (`surface.raised`).
-pub(crate) const SURFACE_RAISED: Color32 = SURFACE_HOVER;
-/// Elevated surface: popovers (`surface.elevated`).
-pub(crate) const SURFACE_ELEVATED: Color32 = SURFACE_HOVER;
+// Muted monochrome gradient tokens for thumbnails
+pub(crate) const FILMCRAFT_GRAD_A: Color32 = Color32::from_rgb(0x19, 0x19, 0x19);
+pub(crate) const FILMCRAFT_GRAD_B: Color32 = Color32::from_rgb(0x11, 0x11, 0x11);
+pub(crate) const EFFECTCRAFT_GRAD_A: Color32 = Color32::from_rgb(0x19, 0x19, 0x19);
+pub(crate) const EFFECTCRAFT_GRAD_B: Color32 = Color32::from_rgb(0x11, 0x11, 0x11);
+pub(crate) const LIGHTCRAFT_GRAD_A: Color32 = Color32::from_rgb(0x19, 0x19, 0x19);
+pub(crate) const LIGHTCRAFT_GRAD_B: Color32 = Color32::from_rgb(0x11, 0x11, 0x11);
 
-// ── text (additional compat alias) ──────────────────────────────────────────
-/// Dark label printed on light buttons (`text.inverse`).
-pub(crate) const TEXT_INVERSE: Color32 = Color32::from_rgb(0x11, 0x13, 0x18);
-
-// ── accents ─────────────────────────────────────────────────────────────────
-/// Coral/pink signature of the sign-in card; also the error colour.
+// Coral used only in Auth card hairline
 pub(crate) const CORAL: Color32 = Color32::from_rgb(0xF0, 0x8A, 0x8A);
-#[allow(dead_code)]
-pub(crate) const SUCCESS: Color32 = Color32::from_rgb(0x80, 0xC9, 0xA0);
+pub(crate) const SUCCESS: Color32 = STATUS_GREEN;
 pub(crate) const WARNING: Color32 = Color32::from_rgb(0xE7, 0xBC, 0x78);
-
-// ── borders (additional compat aliases) ─────────────────────────────────────
-pub(crate) const BORDER_DEFAULT: Color32 = BORDER_SUBTLE;
-/// The coral hairline around the sign-in card (CORAL at 62% coverage).
-#[allow(dead_code)]
 pub(crate) const CORAL_BORDER: Color32 =
     Color32::from_rgba_premultiplied(149, 86, 86, 158);
 
-// ── controls (site `.btn-auth` / `.btn-primary`) ────────────────────────────
-/// Translucent black glass used by the provider button at rest.
-#[allow(dead_code)]
 pub(crate) const GLASS: Color32 = Color32::from_rgba_premultiplied(0, 0, 0, 140);
-/// 1px white border at 14% over black.
-#[allow(dead_code)]
 pub(crate) const GLASS_BORDER: Color32 =
     Color32::from_rgba_premultiplied(36, 36, 36, 36);
-/// Off-white surface for primary buttons.
-pub(crate) const LIGHT: Color32 = WARM_WHITE;
-pub(crate) const LIGHT_HOVER: Color32 = Color32::from_rgb(0xE4, 0xE4, 0xDF);
-/// Disabled glass surface / label.
-#[allow(dead_code)]
+pub(crate) const LIGHT: Color32 = BTN_PRIMARY;
+pub(crate) const LIGHT_HOVER: Color32 = ACCENT_HOVER;
 pub(crate) const GLASS_DISABLED: Color32 =
     Color32::from_rgba_premultiplied(15, 15, 15, 154);
-#[allow(dead_code)]
-pub(crate) const TEXT_DISABLED: Color32 = Color32::from_rgb(0x9A, 0x9A, 0x9A);
+pub(crate) const TEXT_DISABLED: Color32 = TEXT_MUTED;
 
 // ── motion (site: 100/150/220/350ms) ────────────────────────────────────────
 pub(crate) const MOTION_FAST: f32 = 0.15;
@@ -203,50 +185,50 @@ fn visuals() -> egui::Visuals {
     let mut v = egui::Visuals::dark();
     v.dark_mode = true;
     v.override_text_color = Some(TEXT_PRIMARY);
-    v.panel_fill = BG;
-    v.window_fill = SURFACE;
-    v.window_stroke = Stroke::new(1.0, BORDER_SUBTLE);
-    v.window_corner_radius = egui::CornerRadius::same(12);
-    v.menu_corner_radius = egui::CornerRadius::same(8);
-    v.hyperlink_color = ACCENT;
-    v.faint_bg_color = SURFACE_HOVER;
-    v.extreme_bg_color = Color32::from_rgb(0x05, 0x06, 0x07);
-    v.code_bg_color = SURFACE_HOVER;
+    v.panel_fill = BG_MAIN;
+    v.window_fill = SURFACE_ELEVATED;
+    v.window_stroke = Stroke::new(1.0, BORDER_PRIMARY);
+    v.window_corner_radius = egui::CornerRadius::same(8);
+    v.menu_corner_radius = egui::CornerRadius::same(6);
+    v.hyperlink_color = TEXT_PRIMARY;
+    v.faint_bg_color = SURFACE_SECONDARY;
+    v.extreme_bg_color = BG_MAIN;
+    v.code_bg_color = SURFACE_SECONDARY;
     v.warn_fg_color = WARNING;
     v.error_fg_color = CORAL;
     v.button_frame = true;
-    v.selection.bg_fill = SURFACE_SELECTED;
-    v.selection.stroke = Stroke::new(1.0, ACCENT);
+    v.selection.bg_fill = SURFACE_SECONDARY;
+    v.selection.stroke = Stroke::new(1.0, Color32::from_rgb(0x40, 0x40, 0x40));
 
     let stroke = |color: Color32, width: f32| Stroke::new(width, color);
-    v.widgets.noninteractive.bg_fill = SURFACE;
-    v.widgets.noninteractive.bg_stroke = stroke(BORDER_SUBTLE, 1.0);
+    v.widgets.noninteractive.bg_fill = SURFACE_ELEVATED;
+    v.widgets.noninteractive.bg_stroke = stroke(BORDER_PRIMARY, 1.0);
     v.widgets.noninteractive.fg_stroke = stroke(TEXT_SECONDARY, 1.0);
-    v.widgets.noninteractive.corner_radius = egui::CornerRadius::same(8);
+    v.widgets.noninteractive.corner_radius = egui::CornerRadius::same(6);
 
-    v.widgets.inactive.bg_fill = SURFACE_HOVER;
-    v.widgets.inactive.weak_bg_fill = SURFACE_HOVER;
-    v.widgets.inactive.bg_stroke = stroke(BORDER_DEFAULT, 1.0);
+    v.widgets.inactive.bg_fill = SURFACE_SECONDARY;
+    v.widgets.inactive.weak_bg_fill = SURFACE_SECONDARY;
+    v.widgets.inactive.bg_stroke = stroke(BORDER_PRIMARY, 1.0);
     v.widgets.inactive.fg_stroke = stroke(TEXT_PRIMARY, 1.0);
-    v.widgets.inactive.corner_radius = egui::CornerRadius::same(8);
+    v.widgets.inactive.corner_radius = egui::CornerRadius::same(6);
 
-    v.widgets.hovered.bg_fill = SURFACE_HOVER;
-    v.widgets.hovered.weak_bg_fill = SURFACE_HOVER;
+    v.widgets.hovered.bg_fill = SURFACE_SECONDARY;
+    v.widgets.hovered.weak_bg_fill = SURFACE_SECONDARY;
     v.widgets.hovered.bg_stroke = stroke(BORDER_INTERACTIVE, 1.0);
     v.widgets.hovered.fg_stroke = stroke(TEXT_PRIMARY, 1.0);
-    v.widgets.hovered.corner_radius = egui::CornerRadius::same(8);
+    v.widgets.hovered.corner_radius = egui::CornerRadius::same(6);
 
-    v.widgets.active.bg_fill = SURFACE_SELECTED;
-    v.widgets.active.weak_bg_fill = SURFACE_SELECTED;
+    v.widgets.active.bg_fill = SURFACE_SECONDARY;
+    v.widgets.active.weak_bg_fill = SURFACE_SECONDARY;
     v.widgets.active.bg_stroke = stroke(BORDER_INTERACTIVE, 1.0);
     v.widgets.active.fg_stroke = stroke(TEXT_PRIMARY, 1.0);
-    v.widgets.active.corner_radius = egui::CornerRadius::same(8);
+    v.widgets.active.corner_radius = egui::CornerRadius::same(6);
 
-    v.widgets.open.bg_fill = SURFACE_HOVER;
-    v.widgets.open.weak_bg_fill = SURFACE_HOVER;
-    v.widgets.open.bg_stroke = stroke(BORDER_DEFAULT, 1.0);
+    v.widgets.open.bg_fill = SURFACE_SECONDARY;
+    v.widgets.open.weak_bg_fill = SURFACE_SECONDARY;
+    v.widgets.open.bg_stroke = stroke(BORDER_PRIMARY, 1.0);
     v.widgets.open.fg_stroke = stroke(TEXT_PRIMARY, 1.0);
-    v.widgets.open.corner_radius = egui::CornerRadius::same(8);
+    v.widgets.open.corner_radius = egui::CornerRadius::same(6);
 
     v
 }
