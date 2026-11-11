@@ -821,3 +821,329 @@ pub(crate) fn refined_nav_button(ui: &mut Ui, label: &str, is_active: bool) -> e
     );
     response
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Monochrome Design System Components & Icons
+// ─────────────────────────────────────────────────────────────────────────────
+
+/// Splic Monochrome Primary Button (#F2F2F2 fill, #101010 dark text).
+pub(crate) fn monochrome_primary_button(
+    ui: &mut Ui,
+    label: &str,
+    height: f32,
+    has_plus: bool,
+) -> egui::Response {
+    let id = ui.next_auto_id();
+    let font = theme::font(Weight::Medium, 13.0);
+    let text_width = measure(ui, label, &font, theme::BTN_PRIMARY_TEXT);
+    let extra = if has_plus { 38.0 } else { 30.0 };
+    let size = Vec2::new((text_width + extra).max(84.0), height);
+    let (rect, response) = ui.allocate_exact_size(size, Sense::click());
+
+    let hovered = response.hovered();
+    let target = if hovered { 1.0 } else { 0.0 };
+    let t = theme::animate(ui.ctx(), id.with("mono-btn"), target, theme::MOTION_FAST);
+    let fill = theme::lerp_color(theme::BTN_PRIMARY, Color32::from_rgb(0xE5, 0xE5, 0xE5), t);
+
+    let radius = CornerRadius::same(6);
+    ui.painter().rect_filled(rect, radius, fill);
+
+    if has_plus {
+        let plus_pos = Pos2::new(rect.left() + 16.0, rect.center().y);
+        draw_plus(ui.painter(), plus_pos, 7.0, theme::BTN_PRIMARY_TEXT);
+        let text_pos = Pos2::new(rect.left() + 25.0, rect.center().y);
+        ui.painter().text(
+            text_pos,
+            Align2::LEFT_CENTER,
+            label,
+            font,
+            theme::BTN_PRIMARY_TEXT,
+        );
+    } else {
+        ui.painter().text(
+            rect.center(),
+            Align2::CENTER_CENTER,
+            label,
+            font,
+            theme::BTN_PRIMARY_TEXT,
+        );
+    }
+    response
+}
+
+/// Full-width prominent primary button for the sidebar.
+pub(crate) fn sidebar_primary_button(
+    ui: &mut Ui,
+    label: &str,
+    width: f32,
+    height: f32,
+) -> egui::Response {
+    let id = ui.next_auto_id();
+    let font = theme::font(Weight::Medium, 13.0);
+    let text_width = measure(ui, label, &font, theme::BTN_PRIMARY_TEXT);
+    let size = Vec2::new(width, height);
+    let (rect, response) = ui.allocate_exact_size(size, Sense::click());
+
+    let hovered = response.hovered();
+    let target = if hovered { 1.0 } else { 0.0 };
+    let t = theme::animate(ui.ctx(), id.with("sidebar-primary-btn"), target, theme::MOTION_FAST);
+    let fill = theme::lerp_color(theme::BTN_PRIMARY, Color32::from_rgb(0xE5, 0xE5, 0xE5), t);
+
+    let radius = CornerRadius::same(6);
+    ui.painter().rect_filled(rect, radius, fill);
+
+    let content_w = 7.0 + 8.0 + text_width;
+    let content_left = rect.center().x - content_w * 0.5;
+
+    let plus_center = Pos2::new(content_left + 3.5, rect.center().y);
+    draw_plus(ui.painter(), plus_center, 7.0, theme::BTN_PRIMARY_TEXT);
+
+    let text_pos = Pos2::new(content_left + 15.0, rect.center().y);
+    ui.painter().text(
+        text_pos,
+        Align2::LEFT_CENTER,
+        label,
+        font,
+        theme::BTN_PRIMARY_TEXT,
+    );
+    response
+}
+
+/// Splic Monochrome Secondary Button (Elevated surface #141414, border #252525, text #F2F2F2).
+pub(crate) fn monochrome_secondary_button(
+    ui: &mut Ui,
+    label: &str,
+    height: f32,
+) -> egui::Response {
+    let id = ui.next_auto_id();
+    let font = theme::font(Weight::Medium, 13.0);
+    let text_width = measure(ui, label, &font, theme::TEXT_PRIMARY);
+    let size = Vec2::new((text_width + 28.0).max(76.0), height);
+    let (rect, response) = ui.allocate_exact_size(size, Sense::click());
+
+    let hovered = response.hovered();
+    let target = if hovered { 1.0 } else { 0.0 };
+    let t = theme::animate(ui.ctx(), id.with("mono-sec-btn"), target, theme::MOTION_FAST);
+    let fill = theme::lerp_color(theme::SURFACE_ELEVATED, theme::SURFACE_SECONDARY, t);
+    let stroke_color = theme::lerp_color(theme::BORDER_PRIMARY, Color32::from_rgb(0x38, 0x38, 0x38), t);
+
+    let radius = CornerRadius::same(6);
+    ui.painter().rect_filled(rect, radius, fill);
+    ui.painter().rect_stroke(rect, radius, Stroke::new(1.0, stroke_color), StrokeKind::Inside);
+    ui.painter().text(
+        rect.center(),
+        Align2::CENTER_CENTER,
+        label,
+        font,
+        theme::TEXT_PRIMARY,
+    );
+    response
+}
+
+/// Monochrome interactive toggle switch for plugins.
+pub(crate) fn monochrome_toggle(ui: &mut Ui, checked: &mut bool) -> egui::Response {
+    let size = Vec2::new(32.0, 18.0);
+    let (rect, mut response) = ui.allocate_exact_size(size, Sense::click());
+    if response.clicked() {
+        *checked = !*checked;
+        response.mark_changed();
+    }
+
+    let radius = CornerRadius::same(9);
+    let painter = ui.painter();
+    if *checked {
+        painter.rect_filled(rect, radius, theme::BTN_PRIMARY);
+        let knob_center = Pos2::new(rect.right() - 9.0, rect.center().y);
+        painter.circle_filled(knob_center, 6.0, theme::BTN_PRIMARY_TEXT);
+    } else {
+        painter.rect_filled(rect, radius, theme::SURFACE_SECONDARY);
+        painter.rect_stroke(rect, radius, Stroke::new(1.0, theme::BORDER_PRIMARY), StrokeKind::Inside);
+        let knob_center = Pos2::new(rect.left() + 9.0, rect.center().y);
+        painter.circle_filled(knob_center, 6.0, theme::TEXT_MUTED);
+    }
+    response
+}
+
+/// Draw a plus symbol centered at .
+pub(crate) fn draw_plus(painter: &egui::Painter, center: Pos2, size: f32, color: Color32) {
+    let half = size * 0.5;
+    let stroke = Stroke::new(1.5, color);
+    painter.line_segment([Pos2::new(center.x - half, center.y), Pos2::new(center.x + half, center.y)], stroke);
+    painter.line_segment([Pos2::new(center.x, center.y - half), Pos2::new(center.x, center.y + half)], stroke);
+}
+
+/// Draw an upward arrow symbol (send icon).
+pub(crate) fn draw_arrow_up(painter: &egui::Painter, center: Pos2, size: f32, color: Color32) {
+    let half = size * 0.5;
+    let stroke = Stroke::new(1.6, color);
+    // Shaft
+    painter.line_segment([Pos2::new(center.x, center.y + half), Pos2::new(center.x, center.y - half)], stroke);
+    // Arrowhead
+    painter.line_segment([Pos2::new(center.x - half * 0.7, center.y - half * 0.3), Pos2::new(center.x, center.y - half)], stroke);
+    painter.line_segment([Pos2::new(center.x + half * 0.7, center.y - half * 0.3), Pos2::new(center.x, center.y - half)], stroke);
+}
+
+/// Draw a right-pointing play triangle.
+pub(crate) fn draw_play_triangle(painter: &egui::Painter, center: Pos2, size: f32, color: Color32) {
+    let half_h = size * 0.5;
+    let half_w = size * 0.44;
+    let shift_x = 0.8;
+    let points = vec![
+        Pos2::new(center.x - half_w + shift_x, center.y - half_h),
+        Pos2::new(center.x + half_w + shift_x, center.y),
+        Pos2::new(center.x - half_w + shift_x, center.y + half_h),
+    ];
+    painter.add(egui::Shape::convex_polygon(points, color, Stroke::NONE));
+}
+
+/// Draw an agent 4-pointed sparkle icon.
+pub(crate) fn draw_sparkle(painter: &egui::Painter, center: Pos2, size: f32, color: Color32) {
+    let r_out = size * 0.5;
+    let r_in = size * 0.16;
+    let points = vec![
+        Pos2::new(center.x, center.y - r_out),
+        Pos2::new(center.x + r_in, center.y - r_in),
+        Pos2::new(center.x + r_out, center.y),
+        Pos2::new(center.x + r_in, center.y + r_in),
+        Pos2::new(center.x, center.y + r_out),
+        Pos2::new(center.x - r_in, center.y + r_in),
+        Pos2::new(center.x - r_out, center.y),
+        Pos2::new(center.x - r_in, center.y - r_in),
+    ];
+    painter.add(egui::Shape::convex_polygon(points, color, Stroke::NONE));
+}
+
+/// Draw a search icon (magnifying glass).
+pub(crate) fn draw_search_icon(painter: &egui::Painter, center: Pos2, size: f32, color: Color32) {
+    let r = size * 0.35;
+    let c = Pos2::new(center.x - 1.0, center.y - 1.0);
+    painter.circle_stroke(c, r, Stroke::new(1.3, color));
+    let handle_start = Pos2::new(c.x + r * 0.7, c.y + r * 0.7);
+    let handle_end = Pos2::new(c.x + r * 1.5, c.y + r * 1.5);
+    painter.line_segment([handle_start, handle_end], Stroke::new(1.3, color));
+}
+
+/// Draw a restrained monochrome navigation icon.
+pub(crate) fn draw_nav_icon(painter: &egui::Painter, center: Pos2, kind: &str, color: Color32) {
+    let stroke = Stroke::new(1.2, color);
+    match kind {
+        "dashboard" => {
+            // 2x2 grid of small rounded rectangles
+            let s = 4.0;
+            let gap = 2.0;
+            for dy in [-1.0, 1.0] {
+                for dx in [-1.0, 1.0] {
+                    let min = Pos2::new(center.x + dx * (s * 0.5 + gap * 0.5) - s * 0.5, center.y + dy * (s * 0.5 + gap * 0.5) - s * 0.5);
+                    let rect = Rect::from_min_size(min, Vec2::splat(s));
+                    painter.rect_stroke(rect, CornerRadius::same(1), stroke, StrokeKind::Inside);
+                }
+            }
+        }
+        "projects" => {
+            // Folder icon
+            let w = 13.0;
+            let h = 10.0;
+            let rect = Rect::from_center_size(Pos2::new(center.x, center.y + 1.0), Vec2::new(w, h));
+            painter.rect_stroke(rect, CornerRadius::same(1), stroke, StrokeKind::Inside);
+            // Tab on top
+            let tab = Rect::from_min_size(Pos2::new(rect.left(), rect.top() - 2.5), Vec2::new(5.0, 2.5));
+            painter.rect_filled(tab, CornerRadius::same(1), color);
+        }
+        "plugins" => {
+            // Plug / modular square with pins
+            let s = 9.0;
+            let rect = Rect::from_center_size(center, Vec2::splat(s));
+            painter.rect_stroke(rect, CornerRadius::same(2), stroke, StrokeKind::Inside);
+            // Pins
+            painter.line_segment([Pos2::new(rect.left() + 2.5, rect.top() - 2.5), Pos2::new(rect.left() + 2.5, rect.top())], stroke);
+            painter.line_segment([Pos2::new(rect.right() - 2.5, rect.top() - 2.5), Pos2::new(rect.right() - 2.5, rect.top())], stroke);
+        }
+        "cloud" => {
+            // Cloud outline
+            let c = center;
+            let base = Rect::from_min_max(Pos2::new(c.x - 6.0, c.y + 1.0), Pos2::new(c.x + 6.0, c.y + 4.5));
+            painter.rect_filled(base, CornerRadius::same(2), Color32::TRANSPARENT);
+            painter.line_segment([Pos2::new(c.x - 5.5, c.y + 4.0), Pos2::new(c.x + 5.5, c.y + 4.0)], stroke);
+            painter.circle_stroke(Pos2::new(c.x - 3.0, c.y + 1.0), 3.0, stroke);
+            painter.circle_stroke(Pos2::new(c.x + 2.0, c.y - 0.5), 3.8, stroke);
+            painter.circle_stroke(Pos2::new(c.x + 5.0, c.y + 2.0), 2.0, stroke);
+        }
+        "settings" => {
+            // Sliders / gear
+            painter.line_segment([Pos2::new(center.x - 6.0, center.y - 3.5), Pos2::new(center.x + 6.0, center.y - 3.5)], stroke);
+            painter.line_segment([Pos2::new(center.x - 6.0, center.y + 3.5), Pos2::new(center.x + 6.0, center.y + 3.5)], stroke);
+            painter.circle_filled(Pos2::new(center.x - 2.0, center.y - 3.5), 2.2, color);
+            painter.circle_filled(Pos2::new(center.x + 2.0, center.y + 3.5), 2.2, color);
+        }
+        _ => {
+            painter.circle_stroke(center, 4.0, stroke);
+        }
+    }
+}
+
+/// Draw a subtle abstract project thumbnail placeholder (no large play icons).
+pub(crate) fn draw_abstract_thumbnail(painter: &egui::Painter, rect: Rect, editor_name: &str) {
+    let radius = CornerRadius::same(4);
+    painter.rect_filled(rect, radius, Color32::from_rgb(0x16, 0x16, 0x16));
+    painter.rect_stroke(rect, radius, Stroke::new(1.0, theme::BORDER_PRIMARY), StrokeKind::Inside);
+
+    let inner = rect.shrink(3.0);
+    match editor_name {
+        "FilmCraft" => {
+            let track_h = (inner.height() - 2.0) / 2.0;
+            let top_track = Rect::from_min_size(inner.min, Vec2::new(inner.width(), track_h));
+            let bot_track = Rect::from_min_size(
+                Pos2::new(inner.min.x, inner.min.y + track_h + 2.0),
+                Vec2::new(inner.width(), track_h),
+            );
+            painter.rect_filled(top_track, CornerRadius::same(1), Color32::from_rgb(0x22, 0x22, 0x22));
+            painter.rect_filled(bot_track, CornerRadius::same(1), Color32::from_rgb(0x1D, 0x1D, 0x1D));
+
+            let block1 = Rect::from_min_size(top_track.min, Vec2::new(top_track.width() * 0.45, track_h));
+            painter.rect_filled(block1, CornerRadius::same(1), Color32::from_rgb(0x35, 0x35, 0x35));
+
+            let block2 = Rect::from_min_size(
+                Pos2::new(bot_track.min.x + bot_track.width() * 0.35, bot_track.min.y),
+                Vec2::new(bot_track.width() * 0.45, track_h),
+            );
+            painter.rect_filled(block2, CornerRadius::same(1), Color32::from_rgb(0x2E, 0x2E, 0x2E));
+        }
+        "EffectCraft" => {
+            painter.rect_filled(inner, CornerRadius::same(1), Color32::from_rgb(0x1E, 0x1E, 0x1E));
+            let center = inner.center();
+            let d = 4.0;
+            let points = vec![
+                Pos2::new(center.x, center.y - d),
+                Pos2::new(center.x + d, center.y),
+                Pos2::new(center.x, center.y + d),
+                Pos2::new(center.x - d, center.y),
+            ];
+            painter.add(egui::Shape::convex_polygon(
+                points,
+                Color32::from_rgb(0x36, 0x36, 0x36),
+                Stroke::new(1.0, Color32::from_rgb(0x44, 0x44, 0x44)),
+            ));
+            painter.line_segment(
+                [Pos2::new(inner.left() + 3.0, center.y), Pos2::new(center.x - d, center.y)],
+                Stroke::new(1.0, Color32::from_rgb(0x2D, 0x2D, 0x2D)),
+            );
+            painter.line_segment(
+                [Pos2::new(center.x + d, center.y), Pos2::new(inner.right() - 3.0, center.y)],
+                Stroke::new(1.0, Color32::from_rgb(0x2D, 0x2D, 0x2D)),
+            );
+        }
+        _ => {
+            painter.rect_filled(inner, CornerRadius::same(1), Color32::from_rgb(0x1E, 0x1E, 0x1E));
+            let steps = 4;
+            let bar_w = inner.width() / steps as f32;
+            for i in 0..steps {
+                let bar_rect = Rect::from_min_size(
+                    Pos2::new(inner.min.x + i as f32 * bar_w, inner.min.y),
+                    Vec2::new(bar_w - 1.0, inner.height()),
+                );
+                let shade = 0x24 + i as u8 * 9;
+                painter.rect_filled(bar_rect, CornerRadius::same(1), Color32::from_rgb(shade, shade, shade));
+            }
+        }
+    }
+}
