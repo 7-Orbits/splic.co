@@ -9,6 +9,9 @@ mod auth_screen;
 mod components;
 mod dashboard_screen;
 mod editor_screen;
+pub(crate) mod plugins_screen;
+pub(crate) mod profile_mock;
+pub(crate) mod profile_screen;
 mod workspace_screen;
 
 pub(crate) use auth_screen::AuthScreen;
