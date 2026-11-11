@@ -29,7 +29,10 @@ impl AuthScreen {
         let top_margin = ((bounds.height() - content_height).max(20.0) * 0.45).round();
 
         let content_rect = Rect::from_min_size(
-            Pos2::new(bounds.center().x - col_width * 0.5, bounds.top() + top_margin),
+            Pos2::new(
+                bounds.center().x - col_width * 0.5,
+                bounds.top() + top_margin,
+            ),
             Vec2::new(col_width, bounds.height() - top_margin),
         );
 
@@ -54,7 +57,8 @@ impl AuthScreen {
         child_ui.add_space(20.0);
 
         // Supporting description (2 lines)
-        let desc = "Sign in to open your workspace and pick up\nwhere you left off with the Splic agent.";
+        let desc =
+            "Sign in to open your workspace and pick up\nwhere you left off with the Splic agent.";
         child_ui.vertical_centered(|ui| {
             ui.add(egui::Label::new(
                 egui::RichText::new(desc)
