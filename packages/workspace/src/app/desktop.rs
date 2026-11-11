@@ -49,12 +49,17 @@ impl SplicApp {
     /// Install the theme, decode the brand assets and start the auth controller.
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
         theme::install(&cc.egui_ctx);
+        let screen = if std::env::var("SPLIC_INITIAL_SCREEN").as_deref() == Ok("dashboard") {
+            Screen::Dashboard
+        } else {
+            Screen::Auth
+        };
         Self {
             auth: AuthController::new(Arc::new(Config::from_env())),
             assets: BrandAssets::new(&cc.egui_ctx),
-            screen: Screen::Auth,
+            screen,
             dashboard_state: DashboardState::default(),
-            transition: Some(Instant::now()),
+            transition: None,
             success_since: None,
             attempted: false,
         }
@@ -127,15 +132,16 @@ impl SplicApp {
     fn paint_transition(&mut self, ctx: &egui::Context) {
         if let Some(since) = self.transition {
             let elapsed = since.elapsed();
+            let painter = ctx.layer_painter(egui::LayerId::new(
+                egui::Order::Foreground,
+                egui::Id::new("screen_transition"),
+            ));
             if elapsed < TRANSITION {
                 let progress = elapsed.as_secs_f32() / TRANSITION.as_secs_f32();
                 let alpha = (1.0 - progress).clamp(0.0, 1.0);
                 let color = theme::fade(theme::BG, alpha);
-                let painter = ctx.layer_painter(egui::LayerId::new(
-                    egui::Order::Foreground,
-                    egui::Id::new("screen_transition"),
-                ));
                 painter.rect_filled(ctx.viewport_rect(), 0.0, color);
+                ctx.request_repaint();
             } else {
                 self.transition = None;
             }
