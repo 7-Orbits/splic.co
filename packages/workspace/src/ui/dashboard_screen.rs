@@ -14,8 +14,11 @@
 //! - Bottom status bar: Agent ready, Cloud synced, GPU acceleration on, Proxy cache 1.2 GB, version v1.0.0.
 //! - Modals: New Project creation dialog, Suggest a feature feedback modal, and user profile dropdown.
 
+use std::time::{Duration, Instant};
+
 use egui::{
-    Align, Align2, Color32, CornerRadius, Layout, Pos2, Rect, Sense, Stroke, StrokeKind, Ui, Vec2,
+    Align, Align2, Color32, CornerRadius, Key, Layout, Modifiers, Pos2, Rect, Sense, Stroke,
+    StrokeKind, Ui, Vec2,
 };
 
 use super::components::{
@@ -35,6 +38,26 @@ pub(crate) enum DashboardTab {
     CloudLibrary,
     Settings,
     Profile,
+    NewProject,
+}
+
+/// Presentation mode of the collapsible sidebar.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum SidebarMode {
+    Pinned,
+    Collapsed,
+}
+
+impl SidebarMode {
+    /// Each route declares a default sidebar mode in its route metadata/config:
+    /// - Plugins & NewProject: 'collapsed'.
+    /// - Dashboard, Cloud Library, Profile, and any other page: 'pinned'.
+    pub(crate) fn default_for(tab: DashboardTab) -> Self {
+        match tab {
+            DashboardTab::Plugins | DashboardTab::NewProject => Self::Collapsed,
+            _ => Self::Pinned,
+        }
+    }
 }
 
 /// Available creative editor choices in the Splic ecosystem.
@@ -119,10 +142,41 @@ pub(crate) struct DashboardState {
     pub(crate) new_project_editor: EditorKind,
     // Full plugins page state
     pub(crate) plugins_page: super::plugins_screen::PluginsPageState,
+    // Full cloud library state
+    pub(crate) cloud_page: super::cloud_screen::CloudLibraryState,
     // Previous tab for Esc navigation
     pub(crate) previous_tab: DashboardTab,
     // Full profile & settings page state
     pub(crate) profile_page: super::profile_screen::ProfilePageState,
+    // Full new project page state
+    pub(crate) new_project_page: super::new_project_screen::NewProjectPageState,
+    // Collapsible sidebar system state
+    pub(crate) sidebar_mode: SidebarMode,
+    pub(crate) sidebar_layout_width: f32,
+    pub(crate) overlay_open: bool,
+    pub(crate) overlay_slide_progress: f32,
+    pub(crate) hover_zone_hovered_since: Option<Instant>,
+    pub(crate) overlay_leave_since: Option<Instant>,
+    pub(crate) last_anim_tick: Instant,
+    pub(crate) drawer_open: bool,
+}
+
+impl DashboardState {
+    /// Navigate into a tab, automatically applying that tab's default sidebar mode.
+    /// Manual toggles only last until navigating to another tab.
+    pub(crate) fn set_active_tab(&mut self, tab: DashboardTab) {
+        if self.active_tab != tab {
+            self.previous_tab = self.active_tab;
+            self.active_tab = tab;
+            let target_mode = SidebarMode::default_for(tab);
+            self.sidebar_mode = target_mode;
+            self.overlay_open = false;
+            self.overlay_slide_progress = 0.0;
+            self.hover_zone_hovered_since = None;
+            self.overlay_leave_since = None;
+            self.drawer_open = false;
+        }
+    }
 }
 
 impl Default for DashboardState {
@@ -209,8 +263,18 @@ impl Default for DashboardState {
             new_project_name: "Untitled Project".into(),
             new_project_editor: EditorKind::FilmCraft,
             plugins_page: super::plugins_screen::PluginsPageState::default(),
+            cloud_page: super::cloud_screen::CloudLibraryState::default(),
             previous_tab: DashboardTab::Dashboard,
             profile_page: super::profile_screen::ProfilePageState::default(),
+            new_project_page: super::new_project_screen::NewProjectPageState::default(),
+            sidebar_mode: SidebarMode::Pinned,
+            sidebar_layout_width: 236.0,
+            overlay_open: false,
+            overlay_slide_progress: 0.0,
+            hover_zone_hovered_since: None,
+            overlay_leave_since: None,
+            last_anim_tick: Instant::now(),
+            drawer_open: false,
         }
     }
 }
@@ -227,35 +291,188 @@ impl DashboardScreen {
         let mut action = None;
         let bounds = ui.available_rect_before_wrap();
 
-        const TOP_BAR_HEIGHT: f32 = 48.0;
-        const STATUS_BAR_HEIGHT: f32 = 28.0;
-        let is_compact_width = bounds.width() < 860.0;
-        let sidebar_width = if is_compact_width { 0.0 } else { 240.0 };
+        const TOP_BAR_HEIGHT: f32 = 40.0;
+        const STATUS_BAR_HEIGHT: f32 = 26.0;
+        const SIDEBAR_NORMAL_WIDTH: f32 = 236.0;
 
-        // Partition the application window into the four major layout regions:
+        let is_compact_width = bounds.width() < 860.0;
+
+        // Advance simulation for cloud uploads
+        let ctx = ui.ctx().clone();
+        state.cloud_page.tick_simulation(&ctx);
+
+        // Frame timing for smooth 180ms transitions
+        let now = Instant::now();
+        let dt = now.duration_since(state.last_anim_tick).as_secs_f32().min(0.1);
+        state.last_anim_tick = now;
+
+        // Global keyboard shortcut: Ctrl+B (Cmd+B on macOS) toggles between pinned and collapsed
+        // (Do not trigger while user is typing in an input field)
+        if !ui.ctx().egui_wants_keyboard_input() {
+            let ctrl_b = ui.input(|i| {
+                i.key_pressed(Key::B) && i.modifiers.matches_logically(Modifiers::COMMAND)
+            });
+            if ctrl_b {
+                if is_compact_width {
+                    state.drawer_open = !state.drawer_open;
+                } else if state.sidebar_mode == SidebarMode::Pinned {
+                    state.sidebar_mode = SidebarMode::Collapsed;
+                    state.overlay_open = false;
+                } else {
+                    state.sidebar_mode = SidebarMode::Pinned;
+                    state.overlay_open = false;
+                }
+            }
+
+            if ui.input(|i| i.key_pressed(Key::Escape)) && state.overlay_open {
+                state.overlay_open = false;
+            }
+        }
+
+        // Global keyboard shortcut: Ctrl+N (Cmd+N on macOS) opens New Project page
+        let ctrl_n = ui.input(|i| {
+            i.key_pressed(Key::N) && i.modifiers.matches_logically(Modifiers::COMMAND)
+        });
+        let any_dialog_open = state.show_feedback_modal
+            || state.show_profile_menu
+            || state.cloud_page.delete_dialog_file_ids.is_some()
+            || state.cloud_page.move_dialog_file_ids.is_some();
+
+        if ctrl_n && !any_dialog_open {
+            if state.active_tab == DashboardTab::NewProject {
+                state.new_project_page.focus_name_input = true;
+            } else {
+                state.set_active_tab(DashboardTab::NewProject);
+                state.new_project_page.focus_name_input = true;
+            }
+        }
+
+        // Layout width transition over 180ms
+        let target_layout_w = if is_compact_width || state.sidebar_mode == SidebarMode::Collapsed || state.active_tab == DashboardTab::NewProject {
+            0.0
+        } else {
+            SIDEBAR_NORMAL_WIDTH
+        };
+        let layout_anim_speed = SIDEBAR_NORMAL_WIDTH / 0.180;
+        if (state.sidebar_layout_width - target_layout_w).abs() > 0.5 {
+            if state.sidebar_layout_width < target_layout_w {
+                state.sidebar_layout_width =
+                    (state.sidebar_layout_width + layout_anim_speed * dt).min(target_layout_w);
+            } else {
+                state.sidebar_layout_width =
+                    (state.sidebar_layout_width - layout_anim_speed * dt).max(target_layout_w);
+            }
+            ui.ctx().request_repaint();
+        } else {
+            state.sidebar_layout_width = target_layout_w;
+        }
+
+        // Overlay slide progress over 180ms
+        let target_overlay = if state.overlay_open && !is_compact_width {
+            1.0
+        } else {
+            0.0
+        };
+        let overlay_speed = 1.0 / 0.180;
+        if (state.overlay_slide_progress - target_overlay).abs() > 0.01 {
+            if state.overlay_slide_progress < target_overlay {
+                state.overlay_slide_progress =
+                    (state.overlay_slide_progress + overlay_speed * dt).min(target_overlay);
+            } else {
+                state.overlay_slide_progress =
+                    (state.overlay_slide_progress - overlay_speed * dt).max(target_overlay);
+            }
+            ui.ctx().request_repaint();
+        } else {
+            state.overlay_slide_progress = target_overlay;
+        }
+
+        // Hover zone logic in collapsed mode (10px wide hover zone on left edge, 120ms delay, 250ms leave delay)
+        let hover_zone_rect = Rect::from_min_max(
+            Pos2::new(bounds.left(), bounds.top() + TOP_BAR_HEIGHT),
+            Pos2::new(bounds.left() + 10.0, bounds.bottom() - STATUS_BAR_HEIGHT),
+        );
+        let pointer_pos = ui.input(|i| i.pointer.hover_pos());
+
+        if state.sidebar_mode == SidebarMode::Collapsed && !is_compact_width && state.active_tab != DashboardTab::NewProject {
+            let pointer_in_hover_zone = pointer_pos.map_or(false, |p| hover_zone_rect.contains(p));
+            if pointer_in_hover_zone {
+                match state.hover_zone_hovered_since {
+                    None => {
+                        state.hover_zone_hovered_since = Some(Instant::now());
+                        ui.ctx().request_repaint_after(Duration::from_millis(120));
+                    }
+                    Some(since) => {
+                        if since.elapsed() >= Duration::from_millis(120) {
+                            state.overlay_open = true;
+                        } else {
+                            let rem = Duration::from_millis(120).saturating_sub(since.elapsed());
+                            ui.ctx().request_repaint_after(rem);
+                        }
+                    }
+                }
+            } else {
+                state.hover_zone_hovered_since = None;
+            }
+
+            // Leave delay check
+            let overlay_active_rect = Rect::from_min_max(
+                Pos2::new(bounds.left(), bounds.top() + TOP_BAR_HEIGHT),
+                Pos2::new(bounds.left() + SIDEBAR_NORMAL_WIDTH, bounds.bottom() - STATUS_BAR_HEIGHT),
+            );
+            let pointer_in_overlay = pointer_pos.map_or(false, |p| {
+                overlay_active_rect.contains(p) || hover_zone_rect.contains(p)
+            });
+            if pointer_in_overlay {
+                state.overlay_leave_since = None;
+            } else if state.overlay_open {
+                match state.overlay_leave_since {
+                    None => {
+                        state.overlay_leave_since = Some(Instant::now());
+                        ui.ctx().request_repaint_after(Duration::from_millis(250));
+                    }
+                    Some(since) => {
+                        if since.elapsed() >= Duration::from_millis(250) {
+                            state.overlay_open = false;
+                            state.overlay_leave_since = None;
+                        } else {
+                            let rem = Duration::from_millis(250).saturating_sub(since.elapsed());
+                            ui.ctx().request_repaint_after(rem);
+                        }
+                    }
+                }
+            }
+        }
+
+        // Partition the application window into the major layout regions:
         let top_bar_rect = Rect::from_min_size(bounds.min, Vec2::new(bounds.width(), TOP_BAR_HEIGHT));
         let bottom_bar_rect = Rect::from_min_max(
             Pos2::new(bounds.left(), bounds.bottom() - STATUS_BAR_HEIGHT),
             bounds.max,
         );
+        let effective_sidebar_width = if state.active_tab == DashboardTab::NewProject {
+            0.0
+        } else {
+            state.sidebar_layout_width
+        };
         let sidebar_rect = Rect::from_min_max(
             Pos2::new(bounds.left(), bounds.top() + TOP_BAR_HEIGHT),
-            Pos2::new(bounds.left() + sidebar_width, bounds.bottom() - STATUS_BAR_HEIGHT),
+            Pos2::new(bounds.left() + effective_sidebar_width, bounds.bottom() - STATUS_BAR_HEIGHT),
         );
         let workspace_rect = Rect::from_min_max(
-            Pos2::new(bounds.left() + sidebar_width, bounds.top() + TOP_BAR_HEIGHT),
+            Pos2::new(bounds.left() + effective_sidebar_width, bounds.top() + TOP_BAR_HEIGHT),
             Pos2::new(bounds.right(), bounds.bottom() - STATUS_BAR_HEIGHT),
         );
 
-        // 1. Top Navigation Bar
-        render_top_bar(ui, assets, top_bar_rect, state, &mut action);
+        // 1. Top Navigation Bar (with toggle sidebar button)
+        render_top_bar(ui, assets, top_bar_rect, state, &mut action, is_compact_width);
 
-        // 2. Left Sidebar (hidden below 860px)
-        if sidebar_width > 0.0 {
-            render_sidebar(ui, sidebar_rect, state);
+        // 2. Left Sidebar (when pinned and layout width > 0, hidden for NewProject route)
+        if effective_sidebar_width > 1.0 {
+            render_sidebar_content(ui, sidebar_rect, state, false);
         }
 
-        // 3. Main Dashboard Workspace
+        // 3. Main Workspace
         match state.active_tab {
             DashboardTab::Dashboard => {
                 render_dashboard_workspace(ui, workspace_rect, state, &mut action);
@@ -264,34 +481,105 @@ impl DashboardScreen {
                 render_projects_view(ui, workspace_rect, state);
             }
             DashboardTab::Plugins => {
+                let mut next_tab = state.active_tab;
                 super::plugins_screen::render_plugins_page(
                     ui,
                     workspace_rect,
                     &mut state.plugins_page,
-                    &mut state.active_tab,
+                    &mut next_tab,
                 );
+                if next_tab != state.active_tab {
+                    state.set_active_tab(next_tab);
+                }
             }
             DashboardTab::CloudLibrary => {
-                render_cloud_library_view(ui, workspace_rect, state);
+                super::cloud_screen::render_cloud_library_page(
+                    ui,
+                    workspace_rect,
+                    &mut state.cloud_page,
+                );
             }
             DashboardTab::Settings => {
                 render_settings_view(ui, workspace_rect, state);
             }
             DashboardTab::Profile => {
+                let mut next_tab = state.active_tab;
                 super::profile_screen::render_profile_page(
                     ui,
                     workspace_rect,
                     &mut state.profile_page,
-                    &mut state.active_tab,
+                    &mut next_tab,
                     state.previous_tab,
                 );
+                if next_tab != state.active_tab {
+                    state.set_active_tab(next_tab);
+                }
+            }
+            DashboardTab::NewProject => {
+                let mut next_tab = state.active_tab;
+                super::new_project_screen::render_new_project_page(
+                    ui,
+                    assets,
+                    workspace_rect,
+                    &mut state.new_project_page,
+                    &mut next_tab,
+                    &mut action,
+                    state.previous_tab,
+                );
+                if next_tab != state.active_tab {
+                    state.set_active_tab(next_tab);
+                }
             }
         }
 
-        // 4. Bottom Status Bar
+        // 4. Subtle 2px vertical hint line in collapsed mode
+        if state.sidebar_mode == SidebarMode::Collapsed
+            && state.overlay_slide_progress < 0.05
+            && !is_compact_width
+            && state.active_tab != DashboardTab::NewProject
+        {
+            let center_y =
+                (bounds.top() + TOP_BAR_HEIGHT + bounds.bottom() - STATUS_BAR_HEIGHT) * 0.5;
+            let line_x = bounds.left() + 1.0;
+            let is_near = pointer_pos.map_or(false, |p| {
+                (p.x - bounds.left()).abs() < 50.0 && (p.y - center_y).abs() < 60.0
+            });
+            let line_color = if is_near {
+                Color32::from_rgb(0x70, 0x70, 0x70)
+            } else {
+                Color32::from_rgb(0x2E, 0x2E, 0x2E)
+            };
+            let painter = ui.painter();
+            painter.line_segment(
+                [Pos2::new(line_x, center_y - 20.0), Pos2::new(line_x, center_y + 20.0)],
+                Stroke::new(2.0, line_color),
+            );
+        }
+
+        // 5. Sidebar Overlay (slides in from left over workspace)
+        let is_drawer = is_compact_width && state.drawer_open;
+        let overlay_effective_progress = if is_drawer {
+            1.0
+        } else if state.active_tab == DashboardTab::NewProject {
+            0.0
+        } else {
+            state.overlay_slide_progress
+        };
+        if overlay_effective_progress > 0.001 {
+            let slide_x =
+                bounds.left() - (1.0 - overlay_effective_progress) * SIDEBAR_NORMAL_WIDTH;
+            let overlay_rect = Rect::from_min_max(
+                Pos2::new(slide_x, bounds.top() + TOP_BAR_HEIGHT),
+                Pos2::new(slide_x + SIDEBAR_NORMAL_WIDTH, bounds.bottom() - STATUS_BAR_HEIGHT),
+            );
+
+            render_sidebar_content(ui, overlay_rect, state, true);
+        }
+
+        // 6. Bottom Status Bar
         render_status_bar(ui, bottom_bar_rect, state);
 
-        // 5. Overlays: Dropdowns & Modals
+        // 7. Modals and dropdowns
         if state.show_profile_menu {
             render_profile_menu(ui, bounds, state, &mut action);
         }
@@ -312,12 +600,30 @@ impl DashboardScreen {
 // 1. TOP NAVIGATION BAR
 // ─────────────────────────────────────────────────────────────────────────────
 
+fn draw_panel_left_icon(painter: &egui::Painter, center: Pos2, color: Color32) {
+    let w = 14.0;
+    let h = 12.0;
+    let box_rect = Rect::from_center_size(center, Vec2::new(w, h));
+    painter.rect_stroke(
+        box_rect,
+        CornerRadius::same(2),
+        Stroke::new(1.2, color),
+        StrokeKind::Inside,
+    );
+    let line_x = box_rect.left() + 4.5;
+    painter.line_segment(
+        [Pos2::new(line_x, box_rect.top()), Pos2::new(line_x, box_rect.bottom())],
+        Stroke::new(1.2, color),
+    );
+}
+
 fn render_top_bar(
     ui: &mut Ui,
     assets: &BrandAssets,
     rect: Rect,
     state: &mut DashboardState,
     _action: &mut Option<Action>,
+    is_compact_width: bool,
 ) {
     let painter = ui.painter().clone();
     painter.rect_filled(rect, CornerRadius::ZERO, theme::BG_SIDEBAR);
@@ -326,10 +632,52 @@ fn render_top_bar(
         Stroke::new(1.0, theme::BORDER_SECONDARY),
     );
 
-    // Left: Splic logo mark + brand wordmark
-    let logo_h = 18.0;
+    // Far Left: "Toggle sidebar" button (panel-left icon) before the logo
+    let toggle_rect = Rect::from_min_size(
+        Pos2::new(rect.left() + 8.0, rect.center().y - 12.0),
+        Vec2::new(24.0, 24.0),
+    );
+    let toggle_resp = ui
+        .interact(toggle_rect, ui.id().with("topbar_sidebar_toggle"), Sense::click())
+        .on_hover_text("Toggle sidebar (Ctrl+B)");
+
+    if toggle_resp.clicked() {
+        if is_compact_width {
+            state.drawer_open = !state.drawer_open;
+        } else if state.sidebar_mode == SidebarMode::Pinned {
+            state.sidebar_mode = SidebarMode::Collapsed;
+            state.overlay_open = false;
+        } else {
+            // In collapsed mode: toggle overlay open/closed
+            state.overlay_open = !state.overlay_open;
+        }
+    }
+
+    let toggle_hover = toggle_resp.hovered();
+    let toggle_color = if toggle_hover {
+        theme::TEXT_PRIMARY
+    } else {
+        theme::TEXT_MUTED
+    };
+
+    if toggle_hover {
+        painter.rect_filled(toggle_rect, CornerRadius::same(5), theme::SURFACE_ELEVATED);
+    }
+    if toggle_resp.has_focus() {
+        // Visible focus ring (2px #F2F2F2 outline, 2px offset)
+        painter.rect_stroke(
+            toggle_rect.expand(2.0),
+            CornerRadius::same(6),
+            Stroke::new(2.0, Color32::from_rgb(0xF2, 0xF2, 0xF2)),
+            StrokeKind::Outside,
+        );
+    }
+    draw_panel_left_icon(&painter, toggle_rect.center(), toggle_color);
+
+    // Left: Splic logo mark + brand wordmark (offset after toggle button)
+    let logo_h = 16.0;
     let logo_w = (logo_h * components::SPLIC_LOGO_ASPECT).round();
-    let logo_pos = Pos2::new(rect.left() + 18.0, rect.center().y - logo_h * 0.5);
+    let logo_pos = Pos2::new(toggle_rect.right() + 10.0, rect.center().y - logo_h * 0.5);
     let logo_rect = Rect::from_min_size(logo_pos, Vec2::new(logo_w, logo_h));
     painter.image(
         assets.logo.id(),
@@ -338,12 +686,12 @@ fn render_top_bar(
         Color32::WHITE,
     );
 
-    let name_pos = Pos2::new(logo_rect.right() + 9.0, rect.center().y);
+    let name_pos = Pos2::new(logo_rect.right() + 8.0, rect.center().y);
     painter.text(
         name_pos,
         Align2::LEFT_CENTER,
         "Splic",
-        theme::font(Weight::SemiBold, 15.0),
+        theme::font(Weight::SemiBold, 14.5),
         theme::TEXT_PRIMARY,
     );
 
@@ -365,10 +713,9 @@ fn render_top_bar(
         .on_hover_text("Open profile");
     if avatar_resp.clicked() {
         if state.active_tab == DashboardTab::Profile {
-            state.active_tab = state.previous_tab;
+            state.set_active_tab(state.previous_tab);
         } else {
-            state.previous_tab = state.active_tab;
-            state.active_tab = DashboardTab::Profile;
+            state.set_active_tab(DashboardTab::Profile);
             state.profile_page.account_nav = super::profile_screen::AccountNav::Settings;
             state.profile_page.settings_nav = super::profile_screen::SettingsNav::General;
         }
@@ -487,22 +834,34 @@ fn render_search_bar(ui: &mut Ui, rect: Rect, state: &mut DashboardState) {
 // 2. LEFT SIDEBAR
 // ─────────────────────────────────────────────────────────────────────────────
 
-fn render_sidebar(ui: &mut Ui, rect: Rect, state: &mut DashboardState) {
+fn render_sidebar_content(
+    ui: &mut Ui,
+    rect: Rect,
+    state: &mut DashboardState,
+    is_overlay: bool,
+) {
     let painter = ui.painter().clone();
     painter.rect_filled(rect, CornerRadius::ZERO, theme::BG_SIDEBAR);
+    let border_stroke = if is_overlay {
+        Stroke::new(1.0, theme::BORDER_PRIMARY)
+    } else {
+        Stroke::new(1.0, theme::BORDER_SECONDARY)
+    };
     painter.line_segment(
         [rect.right_top(), rect.right_bottom()],
-        Stroke::new(1.0, theme::BORDER_SECONDARY),
+        border_stroke,
     );
 
     let pad_x = 12.0;
     let pad_top = 14.0;
     let content_w = rect.width() - pad_x * 2.0;
 
-    // A. New Project button at the top (full-width prominent white primary button)
+    // A. New Project button (+ optional Pin button if in overlay mode)
+    let pin_w = if is_overlay { 38.0 } else { 0.0 };
+    let np_w = if is_overlay { content_w - pin_w - 6.0 } else { content_w };
     let np_rect = Rect::from_min_size(
         Pos2::new(rect.left() + pad_x, rect.top() + pad_top),
-        Vec2::new(content_w, 34.0),
+        Vec2::new(np_w, 34.0),
     );
     let np_resp = ui.allocate_rect(np_rect, Sense::click());
     let np_hover = np_resp.hovered();
@@ -530,7 +889,41 @@ fn render_sidebar(ui: &mut Ui, rect: Rect, state: &mut DashboardState) {
     );
 
     if np_resp.clicked() {
-        state.show_new_project_modal = true;
+        state.set_active_tab(DashboardTab::NewProject);
+    }
+
+    if is_overlay {
+        let pin_rect = Rect::from_min_size(
+            Pos2::new(np_rect.right() + 6.0, rect.top() + pad_top),
+            Vec2::new(pin_w, 34.0),
+        );
+        let pin_resp = ui
+            .interact(pin_rect, ui.id().with("overlay_pin_btn"), Sense::click())
+            .on_hover_text("Pin sidebar to layout");
+        if pin_resp.clicked() {
+            state.sidebar_mode = SidebarMode::Pinned;
+            state.overlay_open = false;
+        }
+        let pin_hover = pin_resp.hovered();
+        let pin_bg = if pin_hover {
+            theme::SURFACE_SECONDARY
+        } else {
+            theme::SURFACE_ELEVATED
+        };
+        painter.rect_filled(pin_rect, CornerRadius::same(6), pin_bg);
+        painter.rect_stroke(
+            pin_rect,
+            CornerRadius::same(6),
+            Stroke::new(1.0, theme::BORDER_PRIMARY),
+            StrokeKind::Inside,
+        );
+        painter.text(
+            pin_rect.center(),
+            Align2::CENTER_CENTER,
+            "Pin",
+            theme::font(Weight::Medium, 11.0),
+            if pin_hover { theme::TEXT_PRIMARY } else { theme::TEXT_SECONDARY },
+        );
     }
 
     let mut cursor_y = np_rect.bottom() + 16.0;
@@ -556,7 +949,7 @@ fn render_sidebar(ui: &mut Ui, rect: Rect, state: &mut DashboardState) {
             Sense::click(),
         );
         if resp.clicked() {
-            state.active_tab = tab;
+            state.set_active_tab(tab);
             state.show_profile_menu = false;
         }
 
@@ -751,32 +1144,71 @@ fn render_sidebar(ui: &mut Ui, rect: Rect, state: &mut DashboardState) {
         Stroke::new(1.0, theme::BORDER_SECONDARY),
     );
 
-    // Storage Row
+    // Storage Row (Clickable, single source of truth from state.cloud_page.storage)
     let storage_y = bottom_y + 10.0;
-    painter.text(
+    let storage_rect = Rect::from_min_size(
         Pos2::new(rect.left() + pad_x, storage_y),
+        Vec2::new(content_w, 24.0),
+    );
+    let storage_resp = ui
+        .interact(storage_rect, ui.id().with("sidebar_storage_meter"), Sense::click())
+        .on_hover_text("Open Cloud Library");
+    if storage_resp.clicked() {
+        state.set_active_tab(DashboardTab::CloudLibrary);
+    }
+
+    let is_cloud_active = state.active_tab == DashboardTab::CloudLibrary;
+    let storage_hover = storage_resp.hovered();
+
+    if storage_hover || is_cloud_active {
+        painter.rect_filled(
+            storage_rect.expand2(Vec2::new(4.0, 2.0)),
+            CornerRadius::same(4),
+            theme::SURFACE_ELEVATED,
+        );
+    }
+
+    painter.text(
+        Pos2::new(rect.left() + pad_x, storage_y + 2.0),
         Align2::LEFT_TOP,
         "Storage",
         theme::font(Weight::Regular, 11.0),
-        theme::TEXT_MUTED,
-    );
-    painter.text(
-        Pos2::new(rect.right() - pad_x, storage_y),
-        Align2::RIGHT_TOP,
-        "2.4 / 10 GB",
-        theme::font(Weight::Medium, 11.0),
-        theme::TEXT_SECONDARY,
+        if is_cloud_active || storage_hover { theme::TEXT_PRIMARY } else { theme::TEXT_MUTED },
     );
 
-    // Storage progress bar (24% filled)
+    let storage_str = state.cloud_page.storage.storage_text();
+    let usage_frac = state.cloud_page.storage.usage_fraction();
+    let is_full = state.cloud_page.storage.is_storage_full();
+    let storage_color = if is_full || usage_frac >= 0.90 {
+        Color32::from_rgb(0xE0, 0xB2, 0x5A)
+    } else if is_cloud_active || storage_hover {
+        theme::TEXT_PRIMARY
+    } else {
+        theme::TEXT_SECONDARY
+    };
+
+    painter.text(
+        Pos2::new(rect.right() - pad_x, storage_y + 2.0),
+        Align2::RIGHT_TOP,
+        &storage_str,
+        theme::font(Weight::Medium, 11.0),
+        storage_color,
+    );
+
+    // Storage progress bar (4px tall, white fill on #202020 track)
     let bar_rect = Rect::from_min_size(
-        Pos2::new(rect.left() + pad_x, storage_y + 16.0),
+        Pos2::new(rect.left() + pad_x, storage_y + 18.0),
         Vec2::new(content_w, 4.0),
     );
-    painter.rect_filled(bar_rect, CornerRadius::same(2), theme::SURFACE_ELEVATED);
-    let fill_w = content_w * 0.24;
+    painter.rect_filled(bar_rect, CornerRadius::same(2), Color32::from_rgb(0x20, 0x20, 0x20));
+    let fill_w = content_w * usage_frac.clamp(0.0, 1.0);
     let fill_rect = Rect::from_min_size(bar_rect.min, Vec2::new(fill_w, 4.0));
-    painter.rect_filled(fill_rect, CornerRadius::same(2), theme::TEXT_PRIMARY);
+    let fill_color = if is_full || usage_frac >= 0.90 {
+        Color32::from_rgb(0xE0, 0xB2, 0x5A)
+    } else {
+        Color32::WHITE
+    };
+    painter.rect_filled(fill_rect, CornerRadius::same(2), fill_color);
 
     // Suggest a feature card
     let feat_rect = Rect::from_min_size(
@@ -864,7 +1296,7 @@ fn render_dashboard_workspace(
 
                 h_ui.with_layout(Layout::right_to_left(Align::Center), |r_ui| {
                     if monochrome_primary_button(r_ui, "New project", 32.0, true).clicked() {
-                        state.show_new_project_modal = true;
+                        state.set_active_tab(DashboardTab::NewProject);
                     }
                     r_ui.add_space(8.0);
                     if monochrome_secondary_button(r_ui, "Open file", 32.0).clicked() {
@@ -1566,7 +1998,7 @@ fn render_your_plugins_panel(ui: &mut Ui, width: f32, state: &mut DashboardState
     );
     let manage_resp = ui.interact(manage_rect, ui.id().with("manage_plugins_btn"), Sense::click());
     if manage_resp.clicked() {
-        state.active_tab = DashboardTab::Plugins;
+        state.set_active_tab(DashboardTab::Plugins);
     }
     let manage_hover = manage_resp.hovered();
     painter.text(
@@ -1801,11 +2233,11 @@ fn render_projects_view(ui: &mut Ui, rect: Rect, state: &mut DashboardState) {
         );
         h.with_layout(Layout::right_to_left(Align::Center), |r| {
             if monochrome_primary_button(r, "New Project", 32.0, true).clicked() {
-                state.show_new_project_modal = true;
+                state.set_active_tab(DashboardTab::NewProject);
             }
             r.add_space(8.0);
             if monochrome_secondary_button(r, "← Back to Dashboard", 32.0).clicked() {
-                state.active_tab = DashboardTab::Dashboard;
+                state.set_active_tab(DashboardTab::Dashboard);
             }
         });
     });
@@ -1900,7 +2332,7 @@ fn render_plugins_view(ui: &mut Ui, rect: Rect, state: &mut DashboardState) {
         );
         h.with_layout(Layout::right_to_left(Align::Center), |r| {
             if monochrome_secondary_button(r, "← Back to Dashboard", 32.0).clicked() {
-                state.active_tab = DashboardTab::Dashboard;
+                state.set_active_tab(DashboardTab::Dashboard);
             }
         });
     });
@@ -1965,81 +2397,6 @@ fn render_plugins_view(ui: &mut Ui, rect: Rect, state: &mut DashboardState) {
     }
 }
 
-fn render_cloud_library_view(ui: &mut Ui, rect: Rect, state: &mut DashboardState) {
-    let painter = ui.painter().clone();
-    painter.rect_filled(rect, CornerRadius::ZERO, theme::BG_MAIN);
-
-    let inner = rect.shrink2(Vec2::new(28.0, 24.0));
-    let mut child = ui.new_child(
-        egui::UiBuilder::new()
-            .max_rect(inner)
-            .layout(Layout::top_down(Align::Min)),
-    );
-
-    child.horizontal(|h| {
-        h.label(
-            egui::RichText::new("WORKSPACE / ")
-                .font(theme::font(Weight::SemiBold, 11.0))
-                .color(theme::TEXT_MUTED),
-        );
-        h.label(
-            egui::RichText::new("Cloud Library")
-                .font(theme::font(Weight::SemiBold, 11.0))
-                .color(theme::TEXT_SECONDARY),
-        );
-    });
-    child.add_space(4.0);
-
-    child.horizontal(|h| {
-        h.label(
-            egui::RichText::new("Cloud Storage & Media")
-                .font(theme::font(Weight::SemiBold, 22.0))
-                .color(theme::TEXT_PRIMARY),
-        );
-        h.with_layout(Layout::right_to_left(Align::Center), |r| {
-            if monochrome_secondary_button(r, "← Back to Dashboard", 32.0).clicked() {
-                state.active_tab = DashboardTab::Dashboard;
-            }
-        });
-    });
-
-    child.add_space(18.0);
-
-    let (c_rect, _) = child.allocate_exact_size(Vec2::new(child.available_width(), 100.0), Sense::hover());
-    let c_painter = child.painter().clone();
-    c_painter.rect_filled(c_rect, CornerRadius::same(6), theme::SURFACE_ELEVATED);
-    c_painter.rect_stroke(
-        c_rect,
-        CornerRadius::same(6),
-        Stroke::new(1.0, theme::BORDER_PRIMARY),
-        StrokeKind::Inside,
-    );
-
-    c_painter.text(
-        Pos2::new(c_rect.left() + 20.0, c_rect.top() + 18.0),
-        Align2::LEFT_TOP,
-        "Storage Quota (2.4 GB of 10 GB used)",
-        theme::font(Weight::SemiBold, 14.0),
-        theme::TEXT_PRIMARY,
-    );
-
-    let bar_rect = Rect::from_min_size(
-        Pos2::new(c_rect.left() + 20.0, c_rect.top() + 48.0),
-        Vec2::new(c_rect.width() - 40.0, 8.0),
-    );
-    c_painter.rect_filled(bar_rect, CornerRadius::same(4), theme::SURFACE_SECONDARY);
-    let fill_rect = Rect::from_min_size(bar_rect.min, Vec2::new(bar_rect.width() * 0.24, 8.0));
-    c_painter.rect_filled(fill_rect, CornerRadius::same(4), theme::TEXT_PRIMARY);
-
-    c_painter.text(
-        Pos2::new(c_rect.left() + 20.0, c_rect.top() + 68.0),
-        Align2::LEFT_TOP,
-        "All media assets and proxies automatically synchronized with Splic Cloud",
-        theme::font(Weight::Regular, 11.5),
-        theme::TEXT_MUTED,
-    );
-}
-
 fn render_settings_view(ui: &mut Ui, rect: Rect, state: &mut DashboardState) {
     let painter = ui.painter().clone();
     painter.rect_filled(rect, CornerRadius::ZERO, theme::BG_MAIN);
@@ -2073,7 +2430,7 @@ fn render_settings_view(ui: &mut Ui, rect: Rect, state: &mut DashboardState) {
         );
         h.with_layout(Layout::right_to_left(Align::Center), |r| {
             if monochrome_secondary_button(r, "← Back to Dashboard", 32.0).clicked() {
-                state.active_tab = DashboardTab::Dashboard;
+                state.set_active_tab(DashboardTab::Dashboard);
             }
         });
     });
@@ -2200,8 +2557,7 @@ fn render_profile_menu(
         theme::TEXT_PRIMARY,
     );
     if set_resp.clicked() {
-        state.previous_tab = state.active_tab;
-        state.active_tab = DashboardTab::Profile;
+        state.set_active_tab(DashboardTab::Profile);
         state.profile_page.account_nav = super::profile_screen::AccountNav::Settings;
         state.profile_page.settings_nav = super::profile_screen::SettingsNav::General;
         state.show_profile_menu = false;
@@ -2454,5 +2810,49 @@ fn render_feedback_modal(ui: &mut Ui, bounds: Rect, state: &mut DashboardState) 
                 state.show_feedback_modal = false;
             }
         });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_sidebar_mode_defaults() {
+        assert_eq!(SidebarMode::default_for(DashboardTab::Plugins), SidebarMode::Collapsed);
+        assert_eq!(SidebarMode::default_for(DashboardTab::NewProject), SidebarMode::Collapsed);
+        assert_eq!(SidebarMode::default_for(DashboardTab::Dashboard), SidebarMode::Pinned);
+        assert_eq!(SidebarMode::default_for(DashboardTab::CloudLibrary), SidebarMode::Pinned);
+        assert_eq!(SidebarMode::default_for(DashboardTab::Profile), SidebarMode::Pinned);
+        assert_eq!(SidebarMode::default_for(DashboardTab::Settings), SidebarMode::Pinned);
+    }
+
+    #[test]
+    fn test_navigation_applies_default_mode() {
+        let mut state = DashboardState::default();
+        assert_eq!(state.active_tab, DashboardTab::Dashboard);
+        assert_eq!(state.sidebar_mode, SidebarMode::Pinned);
+
+        // Navigate to Plugins -> starts Collapsed
+        state.set_active_tab(DashboardTab::Plugins);
+        assert_eq!(state.active_tab, DashboardTab::Plugins);
+        assert_eq!(state.sidebar_mode, SidebarMode::Collapsed);
+
+        // Navigate to NewProject -> stays Collapsed
+        state.set_active_tab(DashboardTab::NewProject);
+        assert_eq!(state.active_tab, DashboardTab::NewProject);
+        assert_eq!(state.sidebar_mode, SidebarMode::Collapsed);
+
+        // Navigate to Cloud Library -> reverts to Pinned
+        state.set_active_tab(DashboardTab::CloudLibrary);
+        assert_eq!(state.active_tab, DashboardTab::CloudLibrary);
+        assert_eq!(state.sidebar_mode, SidebarMode::Pinned);
+    }
+
+    #[test]
+    fn test_shared_storage_single_source_of_truth() {
+        let state = DashboardState::default();
+        // Unified storage meter in sidebar and cloud library page read from state.cloud_page.storage
+        assert_eq!(state.cloud_page.storage.storage_text(), "18.4 GB of 50 GB used");
     }
 }
