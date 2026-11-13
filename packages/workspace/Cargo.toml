@@ -21,7 +21,7 @@ serde_json = "1"
 # PNG decoding for the embedded brand assets. eframe already builds this
 # exact crate (same version + `png` feature) for its own icon handling, so
 # this adds no extra compilation.
-image = { version = "0.25.6", default-features = false, features = ["png"] }
+image = { version = "0.25.6", default-features = false, features = ["png", "jpeg"] }
 
 # Native-only: the authentication flow talks to the Splic Gateway over HTTP,
 # opens the system browser, and stores the session in the OS credential store.
