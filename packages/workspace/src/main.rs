@@ -22,6 +22,7 @@ fn main() -> eframe::Result {
         native_options,
         Box::new(|cc| Ok(Box::new(splic_desktop::SplicApp::new(cc)))),
     )
+
 }
 
 // When compiling to web using trunk:
