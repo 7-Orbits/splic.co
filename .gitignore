@@ -3,3 +3,4 @@
 node_modules
 site_prompt.txt
 AGENT.md
+packages/runtime/target
