@@ -1,21 +1,21 @@
-# Linear – The system for product development
+# River: The AI that works everywhere you do
 
 ## Mission
-Create implementation-ready, token-driven UI guidance for Linear – The system for product development that is optimized for consistency, accessibility, and fast delivery across marketing site.
+Create implementation-ready, token-driven UI guidance for River: The AI that works everywhere you do that is optimized for consistency, accessibility, and fast delivery across marketing site.
 
 ## Brand
-- Product/brand: Linear – The system for product development
-- URL: https://linear.app/?utm_source=chatgpt.com
-- Audience: buyers, teams, and decision-makers
+- Product/brand: River: The AI that works everywhere you do
+- URL: https://meetriver.com/
+- Audience: readers and knowledge seekers
 - Product surface: marketing site
 
 ## Style Foundations
-- Visual style: clean, functional, implementation-oriented
-- Main font style: `font.family.primary=Inter Variable`, `font.family.stack=Inter Variable, SF Pro Display, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Open Sans, Helvetica Neue, sans-serif`, `font.size.base=16px`, `font.weight.base=400`, `font.lineHeight.base=24px`
-- Typography scale: `font.size.xs=12px`, `font.size.sm=13px`, `font.size.md=13.33px`, `font.size.lg=14px`, `font.size.xl=15px`, `font.size.2xl=16px`, `font.size.3xl=20px`, `font.size.4xl=24px`
-- Color palette: `color.text.primary=#f7f8f8`, `color.text.secondary=#8a8f98`, `color.border.muted=#ffffff`, `color.text.inverse=#d0d6e0`, `color.focus.ring=#000000`, `color.surface.muted=#0f1011`, `color.surface.strong=#08090a`
-- Spacing scale: `space.1=1px`, `space.2=3px`, `space.3=4px`, `space.4=6px`, `space.5=7px`, `space.6=8px`, `space.7=10px`, `space.8=11px`
-- Radius/shadow/motion tokens: `radius.xs=4px`, `radius.sm=6px`, `radius.md=8px`, `radius.lg=9px`, `radius.xl=16px`, `radius.2xl=50px`, `radius.step7=9999px` | `shadow.1=rgba(0, 0, 0, 0.2) 0px 0px 0px 1px`, `shadow.2=rgba(255, 255, 255, 0.05) 0px 0px 0px 1px inset`, `shadow.3=rgba(0, 0, 0, 0) 0px 8px 2px 0px, rgba(0, 0, 0, 0.01) 0px 5px 2px 0px, rgba(0, 0, 0, 0.04) 0px 3px 2px 0px, rgba(0, 0, 0, 0.07) 0px 1px 1px 0px, rgba(0, 0, 0, 0.08) 0px 0px 1px 0px`, `shadow.4=rgba(255, 255, 255, 0.03) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.6) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 4px 0px` | `motion.duration.instant=100ms`, `motion.duration.fast=160ms`, `motion.duration.normal=200ms`
+- Visual style: structured, tokenized, content-first
+- Main font style: `font.family.primary=Inter`, `font.family.stack=Inter, Inter Fallback, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif`, `font.size.base=15px`, `font.weight.base=400`, `font.lineHeight.base=22.5px`
+- Typography scale: `font.size.xs=6.55px`, `font.size.sm=6.91px`, `font.size.md=7.27px`, `font.size.lg=7.71px`, `font.size.xl=8.08px`, `font.size.2xl=8.33px`, `font.size.3xl=8.82px`, `font.size.4xl=9.31px`
+- Color palette: `color.text.primary=#1d1d1f`, `color.text.secondary=#1a1a1a`, `color.text.tertiary=#1f1f1f`, `color.text.inverse=#6e6e73`, `color.surface.base=#000000`, `color.surface.muted=#ffffff`, `color.surface.raised=#f2f6fc`, `color.surface.strong=#f3f3f3`
+- Spacing scale: `space.1=1.45px`, `space.2=1.96px`, `space.3=2.91px`, `space.4=2.94px`, `space.5=3.32px`, `space.6=3.68px`, `space.7=3.92px`, `space.8=4.36px`
+- Radius/shadow/motion tokens: `radius.xs=3.92px`, `radius.sm=5.82px`, `radius.md=5.87px`, `radius.lg=6.63px`, `radius.xl=8px`, `radius.2xl=10.18px`, `radius.step7=11.75px`, `radius.step8=14.68px` | `shadow.1=rgba(0, 0, 0, 0.06) 0px 0.363636px 0px 0px inset`, `shadow.2=rgba(60, 64, 67, 0.3) 0px 0.734124px 2.20237px 0px, rgba(60, 64, 67, 0.15) 0px 2.9365px 5.87299px 2.20237px`, `shadow.3=rgba(60, 64, 67, 0.3) 0px 0.91875px 2.75625px 0px, rgba(60, 64, 67, 0.15) 0px 3.675px 7.35px 2.75625px`, `shadow.4=rgb(199, 199, 204) 0px 0px 0px 0.363636px inset` | `motion.duration.instant=150ms`, `motion.duration.fast=200ms`, `motion.duration.normal=300ms`, `motion.duration.slow=900ms`
 
 ## Accessibility
 - Target: WCAG 2.2 AA
@@ -60,7 +60,7 @@ Concise, confident, implementation-focused.
 - Include keyboard, pointer, and touch behavior.
 - Include spacing and typography token requirements.
 - Include long-content, overflow, and empty-state handling.
-- Include known page component density: buttons (81), links (74), cards (22), navigation (11), lists (10), inputs (2).
+- Include known page component density: links (41), cards (17), lists (6), tables (6), buttons (4), navigation (4).
 
 - Extraction diagnostics: Audience and product surface inference confidence is low; verify generated brand context.
 
