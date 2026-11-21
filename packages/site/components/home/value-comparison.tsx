@@ -26,7 +26,6 @@ export function ValueComparison() {
           <h2
             id="value-heading"
             className="headline mt-4 text-section text-text-primary"
-            style={{ letterSpacing: "-0.025em" }}
           >
             Less timeline wrangling. More story.
           </h2>
