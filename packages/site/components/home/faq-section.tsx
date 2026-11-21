@@ -13,7 +13,6 @@ export function FaqSection() {
           <h2
             id="faq-heading"
             className="headline text-section text-text-primary"
-            style={{ letterSpacing: "-0.025em" }}
           >
             Questions, answered plainly.
           </h2>
