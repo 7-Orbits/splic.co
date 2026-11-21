@@ -18,7 +18,6 @@ export function LocalCloud() {
           <h2
             id="local-cloud-heading"
             className="headline text-section text-text-primary"
-            style={{ letterSpacing: "-0.025em" }}
           >
             Your workspace stays yours.
           </h2>
