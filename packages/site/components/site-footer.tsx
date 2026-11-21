@@ -30,7 +30,7 @@ function FooterColumn({ title, links }: FooterColumnData) {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-text-secondary transition-colors hover:text-text-primary inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-primary rounded-xs"
+                className="text-sm text-text-secondary transition-colors hover:text-text-primary inline-flex items-center gap-1"
               >
                 <span>{link.label}</span>
                 <span aria-hidden="true" className="text-text-tertiary text-xs">
@@ -40,7 +40,7 @@ function FooterColumn({ title, links }: FooterColumnData) {
             ) : (
               <Link
                 href={link.href}
-                className="text-sm text-text-secondary transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-primary rounded-xs"
+                className="text-sm text-text-secondary transition-colors hover:text-text-primary"
               >
                 {link.label}
               </Link>
@@ -143,7 +143,7 @@ export function SiteFooter() {
                 href={siteConfig.links.organization}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-primary rounded-xs"
+                className="transition-colors hover:text-text-primary"
               >
                 {siteConfig.attribution} ↗
               </a>
@@ -169,7 +169,7 @@ export function SiteFooter() {
               <li key={link.label}>
                 <Link
                   href={link.href}
-                  className="text-text-secondary transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-primary rounded-xs"
+                  className="text-text-secondary transition-colors hover:text-text-primary"
                 >
                   {link.label}
                 </Link>
