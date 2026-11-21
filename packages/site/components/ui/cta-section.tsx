@@ -41,7 +41,6 @@ export function CtaSection({
           id={`${id}-heading`}
           data-reveal=""
           className="headline max-w-[720px] text-section text-text-primary"
-          style={{ letterSpacing: "-0.025em" }}
         >
           {heading}
         </h2>
