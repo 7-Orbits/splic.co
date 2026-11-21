@@ -13,9 +13,9 @@ interface SectionProps {
 }
 
 const paddingClasses: Record<NonNullable<SectionProps["padding"]>, string> = {
-  default: "py-8 md:py-12 lg:py-16",
+  default: "section-pad",
   none: "",
-  band: "py-8 md:py-12 lg:py-16",
+  band: "section-pad",
 };
 
 export function Section({
