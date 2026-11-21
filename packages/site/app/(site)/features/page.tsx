@@ -67,7 +67,6 @@ export default function FeaturesPage() {
                   <h2
                     id={`${feature.id}-heading`}
                     className="headline mt-4 text-section text-text-primary"
-                    style={{ letterSpacing: "-0.025em" }}
                   >
                     {feature.subtitle}
                   </h2>
@@ -82,7 +81,7 @@ export default function FeaturesPage() {
                     <p className="mt-6">
                       <Link
                         href="/how-it-works"
-                        className="text-md font-medium text-accent-primary transition-colors hover:text-accent-hover"
+                        className="text-md font-medium text-accent-primary transition-all hover:underline hover:underline-offset-4"
                       >
                         See how Splic works →
                       </Link>
@@ -92,7 +91,7 @@ export default function FeaturesPage() {
                     <p className="mt-6">
                       <Link
                         href="/plugins"
-                        className="text-md font-medium text-accent-primary transition-colors hover:text-accent-hover"
+                        className="text-md font-medium text-accent-primary transition-all hover:underline hover:underline-offset-4"
                       >
                         Explore plugins →
                       </Link>
@@ -102,7 +101,7 @@ export default function FeaturesPage() {
                     <p className="mt-6">
                       <Link
                         href="/pricing"
-                        className="text-md font-medium text-accent-primary transition-colors hover:text-accent-hover"
+                        className="text-md font-medium text-accent-primary transition-all hover:underline hover:underline-offset-4"
                       >
                         Explore plans →
                       </Link>
@@ -131,7 +130,6 @@ export default function FeaturesPage() {
             <h2
               id="limits-heading"
               className="headline text-section text-text-primary"
-              style={{ letterSpacing: "-0.025em" }}
             >
               {featureLimits.title}
             </h2>
