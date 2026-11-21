@@ -91,7 +91,6 @@ export default function DownloadPage() {
             <h2
               id="download-next-heading"
               className="headline text-section text-text-primary"
-              style={{ letterSpacing: "-0.025em" }}
             >
               What happens after you install
             </h2>
@@ -103,7 +102,7 @@ export default function DownloadPage() {
             <p className="mt-6">
               <Link
                 href="/how-it-works"
-                className="text-md font-medium text-accent-primary transition-colors hover:text-accent-hover"
+                className="text-md font-medium text-accent-primary transition-all hover:underline hover:underline-offset-4"
               >
                 See how Splic works →
               </Link>
