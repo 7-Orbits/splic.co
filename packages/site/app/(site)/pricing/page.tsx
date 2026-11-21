@@ -60,7 +60,6 @@ export default function PricingPage() {
             id="editing-plans-heading"
             data-reveal=""
             className="headline text-section text-text-primary"
-            style={{ letterSpacing: "-0.025em" }}
           >
             Editing plans
           </h2>
@@ -121,7 +120,6 @@ export default function PricingPage() {
             id="cloud-storage-heading"
             data-reveal=""
             className="headline text-section text-text-primary"
-            style={{ letterSpacing: "-0.025em" }}
           >
             Cloud storage
           </h2>
@@ -153,7 +151,6 @@ export default function PricingPage() {
             id="pricing-faq-heading"
             data-reveal=""
             className="headline text-section text-text-primary"
-            style={{ letterSpacing: "-0.025em" }}
           >
             Pricing questions
           </h2>
