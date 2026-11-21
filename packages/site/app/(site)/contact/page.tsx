@@ -19,7 +19,6 @@ export default function ContactPage() {
             <p className="eyebrow">Contact</p>
             <h1
               className="headline mt-4 text-page text-text-primary"
-              style={{ letterSpacing: "-0.03em" }}
             >
               Get in touch.
             </h1>
