@@ -213,7 +213,6 @@ export function PluginsSection() {
           <h2
             id="plugins-heading"
             className="headline mt-4 text-section text-text-primary"
-            style={{ letterSpacing: "-0.025em" }}
           >
             The right workflow for the video you want to make.
           </h2>
