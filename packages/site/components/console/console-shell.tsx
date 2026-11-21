@@ -84,7 +84,7 @@ export function ConsoleShell({
   }, [menuOpen, start, stop]);
 
   return (
-    <div className="min-h-screen bg-surface-base">
+    <div className="min-h-screen bg-surface-base" data-theme="dark">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border-subtle lg:block">
         <ConsoleSidebar account={account} />
       </aside>
