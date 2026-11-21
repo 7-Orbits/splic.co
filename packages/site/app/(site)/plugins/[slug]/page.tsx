@@ -96,7 +96,6 @@ export default async function PluginDetailPage({ params }: PluginDetailProps) {
               <h1
                 id="plugin-heading"
                 className="headline mt-4 text-page text-text-primary"
-                style={{ letterSpacing: "-0.03em" }}
               >
                 {plugin.name}
               </h1>
@@ -155,7 +154,6 @@ export default async function PluginDetailPage({ params }: PluginDetailProps) {
               <h2
                 id="example-heading"
                 className="headline text-section text-text-primary"
-                style={{ letterSpacing: "-0.025em" }}
               >
                 Example workflow
               </h2>
@@ -180,7 +178,6 @@ export default async function PluginDetailPage({ params }: PluginDetailProps) {
             <h2
               id="access-heading"
               className="headline text-section text-text-primary"
-              style={{ letterSpacing: "-0.025em" }}
             >
               Access
             </h2>
@@ -213,7 +210,6 @@ export default async function PluginDetailPage({ params }: PluginDetailProps) {
               id="related-heading"
               data-reveal=""
               className="headline text-section text-text-primary"
-              style={{ letterSpacing: "-0.025em" }}
             >
               Related plugins
             </h2>
