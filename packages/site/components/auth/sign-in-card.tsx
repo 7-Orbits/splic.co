@@ -139,14 +139,14 @@ export function SignInCard({
         By continuing, you agree to Splic&apos;s{" "}
         <Link
           href="/terms"
-          className="text-text-primary/80 underline underline-offset-2 transition-colors hover:text-white focus-visible:text-white"
+          className="text-text-primary underline underline-offset-2 transition-colors hover:text-accent-primary-hover"
         >
           Terms of Service
         </Link>{" "}
         and{" "}
         <Link
           href="/privacy"
-          className="text-text-primary/80 underline underline-offset-2 transition-colors hover:text-white focus-visible:text-white"
+          className="text-text-primary underline underline-offset-2 transition-colors hover:text-accent-primary-hover"
         >
           Privacy Policy
         </Link>
