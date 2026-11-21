@@ -292,10 +292,10 @@ export function SiteHeader() {
     <header className="site-nav">
       <div className="site-nav-rail">
         <div className="site-nav-stack">
-          <div
-            data-nav-intro=""
-            className="glass-nav nav-bar flex items-center justify-between px-4 lg:px-5"
-          >
+          <div data-nav-intro="" className="glass-nav nav-bar">
+            {/* Inner content boundary (River: 1248px container inside the
+                full-bleed bar). */}
+            <div className="mx-auto flex h-full w-full max-w-[1248px] items-center justify-between px-4 lg:px-5">
             <div className="flex items-center shrink-0">
               <Link
                 href="/"
@@ -350,12 +350,6 @@ export function SiteHeader() {
                         : "opacity-0 -translate-y-1.5 pointer-events-none"
                     }`}
                   >
-                    {/* Inset top highlight */}
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/[0.07]"
-                    />
-
                     {/* 3 Columns */}
                     <div className="grid grid-cols-3 gap-2 p-3.5">
                       {productMegaMenuSections.map((section) => (
@@ -369,7 +363,7 @@ export function SiteHeader() {
                                 key={item.label}
                                 href={item.href}
                                 onClick={() => setProductOpen(false)}
-                                className="group flex flex-col rounded-md px-2.5 py-2 transition-colors duration-150 hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40"
+                                className="group flex flex-col rounded-md px-2.5 py-2 transition-colors duration-150 hover:bg-surface-raised"
                               >
                                 <span className="flex items-center gap-2 text-sm font-medium text-text-primary transition-colors">
                                   <MenuIcon
@@ -388,15 +382,15 @@ export function SiteHeader() {
                       ))}
                     </div>
 
-                    {/* Bottom strip — dark, neutral, no accent tint */}
-                    <div className="flex items-center justify-between border-t border-white/[0.06] bg-black/30 px-4 py-2.5 text-xs">
+                    {/* Bottom strip — neutral gray, no accent tint */}
+                    <div className="flex items-center justify-between border-t border-border-subtle bg-surface-primary px-4 py-2.5 text-xs">
                       <span className="text-text-tertiary">
                         {productBottomStrip.text}
                       </span>
                       <Link
                         href={productBottomStrip.href}
                         onClick={() => setProductOpen(false)}
-                        className="inline-flex items-center gap-1 font-medium text-text-secondary hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40 rounded-xs"
+                        className="inline-flex items-center gap-1 font-medium text-text-secondary hover:text-text-primary transition-colors"
                       >
                         <span>{productBottomStrip.linkText}</span>
                         <span aria-hidden="true">→</span>
@@ -439,11 +433,10 @@ export function SiteHeader() {
                 </Button>
               </div>
               {/* Mobile: Console link visible before hamburger */}
-              <ConsoleAction className="nav:hidden mr-1" />
-              <button
+              <ConsoleAction className="nav:hidden mr-1" />              <button
                 ref={menuButtonRef}
                 type="button"
-                className="nav:hidden inline-flex h-11 w-11 items-center justify-center rounded-sm border border-border-interactive text-text-primary transition-colors hover:bg-surface-interactive"
+                className="nav:hidden inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-border-interactive text-text-primary transition-colors hover:bg-surface-interactive"
                 aria-expanded={open}
                 aria-controls="mobile-nav"
                 aria-label={open ? "Close menu" : "Open menu"}
@@ -462,6 +455,7 @@ export function SiteHeader() {
                 </span>
               </button>
             </div>
+            </div>
           </div>
 
           {open ? (
@@ -471,7 +465,7 @@ export function SiteHeader() {
               role="dialog"
               aria-modal="true"
               aria-label="Site menu"
-              className="glass-modal site-nav-menu nav:hidden pointer-events-auto mt-2 flex flex-col overflow-hidden rounded-[14px] border border-[var(--glass-border)]"
+              className="glass-modal site-nav-menu nav:hidden pointer-events-auto mx-3 mt-2 flex flex-col overflow-hidden rounded-[14px] border border-[var(--glass-border)]"
             >
               <nav
                 aria-label="Mobile"
