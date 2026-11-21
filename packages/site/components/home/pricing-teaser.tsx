@@ -22,7 +22,6 @@ export function PricingTeaser() {
           <h2
             id="pricing-teaser-heading"
             className="headline text-section text-text-primary"
-            style={{ letterSpacing: "-0.025em" }}
           >
             Start free. Add what you need.
           </h2>
