@@ -189,6 +189,7 @@ export function WorkspaceMock({
   return (
     <div
       role="img"
+      data-theme="dark"
       aria-label={`Illustration of the Splic editing workspace (${stage} stage): a coastal video frame above a multi-track timeline, with the Splic agent panel showing the current instruction and step progress.`}
       className="overflow-hidden rounded-xl border border-border-subtle bg-surface-primary shadow-product"
     >
