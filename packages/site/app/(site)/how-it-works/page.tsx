@@ -49,7 +49,6 @@ export default function HowItWorksPage() {
               <h2
                 id="install-heading"
                 className="headline mt-3 text-section text-text-primary"
-                style={{ letterSpacing: "-0.025em" }}
               >
                 Download and install
               </h2>
@@ -61,7 +60,7 @@ export default function HowItWorksPage() {
               <p className="mt-6">
                 <Link
                   href="/download"
-                  className="text-md font-medium text-accent-primary transition-colors hover:text-accent-hover"
+                  className="text-md font-medium text-accent-primary transition-all hover:underline hover:underline-offset-4"
                 >
                   Go to Download →
                 </Link>
@@ -99,7 +98,6 @@ export default function HowItWorksPage() {
                   <h2
                     id={`${step.id}-heading`}
                     className="headline mt-3 text-section text-text-primary"
-                    style={{ letterSpacing: "-0.025em" }}
                   >
                     {step.title}
                   </h2>
@@ -132,7 +130,6 @@ export default function HowItWorksPage() {
             <h2
               id="expect-heading"
               className="headline text-section text-text-primary"
-              style={{ letterSpacing: "-0.025em" }}
             >
               {howItWorksExpectation.title}
             </h2>
