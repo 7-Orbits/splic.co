@@ -54,7 +54,6 @@ export function WorkflowShowcase() {
           <h2
             id="editing-workflow-heading"
             className="headline mt-4 text-section text-text-primary"
-            style={{ letterSpacing: "-0.025em" }}
           >
             From instruction to finished edit.
           </h2>
