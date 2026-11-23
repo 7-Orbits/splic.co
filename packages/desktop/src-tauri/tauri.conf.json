@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "desktop",
+  "productName": "Splic",
   "version": "0.1.0",
-  "identifier": "com.arav-menon.desktop",
+  "identifier": "co.splic.desktop",
   "build": {
     "beforeDevCommand": "pnpm dev",
     "devUrl": "http://localhost:1420",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "desktop",
+        "title": "Splic",
         "width": 800,
         "height": 600
       }

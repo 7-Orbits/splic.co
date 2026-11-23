@@ -8,14 +8,12 @@ fn main() -> eframe::Result {
 
     let native_options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_inner_size([400.0, 300.0])
-            .with_min_inner_size([300.0, 220.0])
+            .with_inner_size([1280.0, 800.0])
+            .with_min_inner_size([400.0, 320.0])
+            .with_app_id("splic")
             .with_icon(
-                // NOTE: Adding an icon is optional
-                eframe::icon_data::from_png_bytes(
-                    &include_bytes!("../assets/favicon-512x512.png")[..],
-                )
-                .expect("Failed to load icon"),
+                eframe::icon_data::from_png_bytes(&include_bytes!("../assets/logo-mark.png")[..])
+                    .expect("Failed to load official Splic logo"),
             ),
         ..Default::default()
     };
@@ -24,6 +22,7 @@ fn main() -> eframe::Result {
         native_options,
         Box::new(|cc| Ok(Box::new(splic_desktop::SplicApp::new(cc)))),
     )
+
 }
 
 // When compiling to web using trunk:

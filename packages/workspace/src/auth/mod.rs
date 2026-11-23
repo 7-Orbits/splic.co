@@ -169,10 +169,12 @@ impl AuthController {
         self.session.as_ref()
     }
 
+    #[allow(dead_code)]
     pub(crate) fn providers(&self) -> Option<&[ProviderStatus]> {
         self.providers.as_deref()
     }
 
+    #[allow(dead_code)]
     pub(crate) fn warning(&self) -> Option<&AuthError> {
         self.warning.as_ref()
     }

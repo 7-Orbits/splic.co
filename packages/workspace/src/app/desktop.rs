@@ -13,7 +13,7 @@ use eframe::egui;
 use crate::auth::{AuthController, Phase};
 use crate::config::Config;
 use crate::theme::{self, BrandAssets};
-use crate::ui::{Action, AuthScreen, EditorScreen, WorkspaceScreen};
+use crate::ui::{Action, AuthScreen, DashboardScreen, DashboardState, EditorScreen};
 
 /// How long the success row stays readable before the workspace appears.
 const SUCCESS_HOLD: Duration = Duration::from_millis(900);
@@ -26,7 +26,7 @@ const IDLE_POLL: Duration = Duration::from_millis(100);
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Screen {
     Auth,
-    Workspace,
+    Dashboard,
     Editor,
 }
 
@@ -34,6 +34,7 @@ pub struct SplicApp {
     auth: AuthController,
     assets: BrandAssets,
     screen: Screen,
+    dashboard_state: DashboardState,
     /// When the current screen appeared, so the cross-fade can run.
     transition: Option<Instant>,
     /// When the current sign-in reported success, so the confirmation can be
@@ -48,11 +49,17 @@ impl SplicApp {
     /// Install the theme, decode the brand assets and start the auth controller.
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
         theme::install(&cc.egui_ctx);
+        let screen = if std::env::var("SPLIC_INITIAL_SCREEN").as_deref() == Ok("dashboard") {
+            Screen::Dashboard
+        } else {
+            Screen::Auth
+        };
         Self {
             auth: AuthController::new(Arc::new(Config::from_env())),
             assets: BrandAssets::new(&cc.egui_ctx),
-            screen: Screen::Auth,
-            transition: Some(Instant::now()),
+            screen,
+            dashboard_state: DashboardState::default(),
+            transition: None,
             success_since: None,
             attempted: false,
         }
@@ -74,10 +81,6 @@ impl SplicApp {
 
         if self.screen == Screen::Auth {
             self.advance_auth(ctx);
-        } else if self.auth.session().is_none() {
-            // Signed out, or the session was rejected behind our back.
-            self.attempted = false;
-            self.goto(Screen::Auth);
         }
     }
 
@@ -99,7 +102,7 @@ impl SplicApp {
             Some(since) if since.elapsed() >= hold => {
                 self.success_since = None;
                 self.attempted = false;
-                self.goto(Screen::Workspace);
+                self.goto(Screen::Dashboard);
             }
             Some(since) => {
                 let remaining = hold.saturating_sub(since.elapsed());
@@ -110,13 +113,17 @@ impl SplicApp {
 
     fn apply(&mut self, action: Option<Action>) {
         match action {
-            Some(Action::SignIn) => self.auth.begin_sign_in(),
+            Some(Action::SignIn) => {
+                // Temporary UI-only navigation: skip real Google OAuth and immediately open Dashboard
+                self.goto(Screen::Dashboard);
+            }
             Some(Action::SignOut) => {
                 self.attempted = false;
                 self.auth.sign_out();
+                self.goto(Screen::Auth);
             }
             Some(Action::OpenEditor) => self.goto(Screen::Editor),
-            Some(Action::BackToWorkspace) => self.goto(Screen::Workspace),
+            Some(Action::BackToWorkspace) => self.goto(Screen::Dashboard),
             None => {}
         }
     }
@@ -125,15 +132,16 @@ impl SplicApp {
     fn paint_transition(&mut self, ctx: &egui::Context) {
         if let Some(since) = self.transition {
             let elapsed = since.elapsed();
+            let painter = ctx.layer_painter(egui::LayerId::new(
+                egui::Order::Foreground,
+                egui::Id::new("screen_transition"),
+            ));
             if elapsed < TRANSITION {
                 let progress = elapsed.as_secs_f32() / TRANSITION.as_secs_f32();
                 let alpha = (1.0 - progress).clamp(0.0, 1.0);
                 let color = theme::fade(theme::BG, alpha);
-                let painter = ctx.layer_painter(egui::LayerId::new(
-                    egui::Order::Foreground,
-                    egui::Id::new("screen_transition"),
-                ));
                 painter.rect_filled(ctx.viewport_rect(), 0.0, color);
+                ctx.request_repaint();
             } else {
                 self.transition = None;
             }
@@ -159,7 +167,9 @@ impl eframe::App for SplicApp {
             .frame(egui::Frame::NONE.fill(theme::BG))
             .show(ui, |ui| match screen {
                 Screen::Auth => AuthScreen::show(ui, &self.assets, &self.auth),
-                Screen::Workspace => WorkspaceScreen::show(ui, &self.assets, &self.auth),
+                Screen::Dashboard => {
+                    DashboardScreen::show(ui, &self.assets, &mut self.dashboard_state)
+                }
                 Screen::Editor => EditorScreen::show(ui, &self.assets),
             })
             .inner;

@@ -10,6 +10,8 @@ use egui::{ColorImage, Color32, Context, TextureHandle, TextureOptions};
 pub(crate) struct BrandAssets {
     pub logo: TextureHandle,
     pub google_g: TextureHandle,
+    pub filmcraft_thumbnail: TextureHandle,
+    pub effectcraft_thumbnail: TextureHandle,
 }
 
 impl BrandAssets {
@@ -17,6 +19,16 @@ impl BrandAssets {
         Self {
             logo: load(ctx, "splic-logo", include_bytes!("../../assets/logo-mark.png")),
             google_g: load(ctx, "google-g", include_bytes!("../../assets/google-g.png")),
+            filmcraft_thumbnail: load(
+                ctx,
+                "filmcraft-thumbnail",
+                include_bytes!("../../assets/vendor_thumbnails/filmcraft_thumbnail.jpeg"),
+            ),
+            effectcraft_thumbnail: load(
+                ctx,
+                "effectcraft-thumbnail",
+                include_bytes!("../../assets/vendor_thumbnails/effectcraft_thumbnail.jpeg"),
+            ),
         }
     }
 }

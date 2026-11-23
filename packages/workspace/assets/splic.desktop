@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Splic
+GenericName=Video Editor
+Comment=Splic Creative Studio Desktop Client
+Exec=/home/arav-menon/7.orbits/splic.co/packages/workspace/target/debug/splic_desktop %F
+Icon=splic
+Terminal=false
+Categories=AudioVideo;Video;AudioVideoEditing;
+StartupWMClass=splic_desktop
+StartupNotify=true
+
