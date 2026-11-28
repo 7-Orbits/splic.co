@@ -78,6 +78,23 @@ const sessionTtlSeconds = readPositiveInt("AUTH_SESSION_TTL_SECONDS", 604_800);
 /** Optional cookie Domain (e.g. `.splic.co`) shared by site and Gateway hosts. */
 const cookieDomain = read("AUTH_COOKIE_DOMAIN") ?? undefined;
 
+/**
+ * Local-development sign-in (`POST /auth/dev-login`).
+ *
+ * The website Console is login-only — the production flow never creates
+ * accounts — so local environments need an explicit way to obtain a session
+ * without a registered Google identity. It is **always off in production**
+ * (`NODE_ENV=production`), off when `DEV_LOGIN_ENABLED` is set to anything
+ * other than an affirmative value, and the route additionally requires a
+ * loopback client address before it answers at all.
+ */
+const devLoginFlag = read("DEV_LOGIN_ENABLED");
+const devLoginEnabled =
+  process.env.NODE_ENV !== "production" &&
+  (devLoginFlag
+    ? ["1", "true", "yes", "on"].includes(devLoginFlag.toLowerCase())
+    : true);
+
 const sameSiteRaw = (read("AUTH_COOKIE_SAMESITE") ?? "lax").toLowerCase();
 const allowedSameSite = ["lax", "strict", "none"] as const;
 if (!allowedSameSite.includes(sameSiteRaw as (typeof allowedSameSite)[number])) {
@@ -96,6 +113,7 @@ export const env = Object.freeze({
   databaseUrl,
   gatewayPublicUrl,
   sessionTtlSeconds,
+  devLogin: Object.freeze({ enabled: devLoginEnabled }),
   cookie: Object.freeze({
     domain: cookieDomain,
     sameSite: cookieSameSite,
