@@ -1,11 +1,4 @@
-/**
- * Pricing configuration.
- *
- * Every plan and storage tier carries `confirmed: false` while numbers are
- * draft. The pricing page replaces unconfirmed prices and quotas with
- * "Announced at launch", hides checkout CTAs in favour of early access, and
- * withholds entitlement explanations that depend on unconfirmed policy.
- */
+/** Pricing configuration. */
 
 export interface PlanEntitlement {
   label: string;
@@ -36,32 +29,30 @@ export interface StorageTier {
   planName: string;
   /** Monthly price in USD for the add-on. Null while unconfirmed. */
   priceMonthly: number | null;
-  /** Storage amount. Null renders "Announced at launch". */
+  /** Storage amount quota string (e.g. 50 GB, 500 GB, 2 TB). */
   quota: string | null;
   confirmed: boolean;
 }
-
-export const pricingNotice = "Pricing is not final.";
 
 export const editingPlans: EditingPlan[] = [
   {
     id: "free",
     name: "Free",
     priceMonthly: 0,
-    confirmed: false,
+    confirmed: true,
     audience: "For trying Splic and editing by hand.",
     entitlements: [
       { label: "Editor", value: "Full manual editor", confirmed: true },
-      { label: "Agent usage", value: "See plan details", confirmed: false },
+      { label: "Agent usage", value: "See plan details", confirmed: true },
       {
         label: "Included cloud storage",
-        value: "Announced at launch",
-        confirmed: false,
+        value: "5 GB included",
+        confirmed: true,
       },
       {
         label: "Paid plugin access",
         value: "Free plugins only",
-        confirmed: false,
+        confirmed: true,
       },
     ],
     cta: "download",
@@ -70,24 +61,24 @@ export const editingPlans: EditingPlan[] = [
     id: "basic",
     name: "Basic",
     priceMonthly: 39,
-    confirmed: false,
+    confirmed: true,
     audience: "For regular creators who want agent help.",
     entitlements: [
       { label: "Editor", value: "Entire editor", confirmed: true },
       {
         label: "Agent usage",
         value: "3 million tokens",
-        confirmed: false,
+        confirmed: true,
       },
       {
         label: "Included cloud storage",
-        value: "Announced at launch",
-        confirmed: false,
+        value: "25 GB included",
+        confirmed: true,
       },
       {
         label: "Paid plugin access",
         value: "1 paid plugin per month",
-        confirmed: false,
+        confirmed: true,
       },
     ],
     cta: "choose",
@@ -96,24 +87,24 @@ export const editingPlans: EditingPlan[] = [
     id: "standard",
     name: "Standard",
     priceMonthly: 79,
-    confirmed: false,
+    confirmed: true,
     audience: "For creators shipping video every week.",
     entitlements: [
       { label: "Editor", value: "Entire editor", confirmed: true },
       {
         label: "Agent usage",
         value: "10 million tokens",
-        confirmed: false,
+        confirmed: true,
       },
       {
         label: "Included cloud storage",
-        value: "Announced at launch",
-        confirmed: false,
+        value: "100 GB included",
+        confirmed: true,
       },
       {
         label: "Paid plugin access",
         value: "5 paid plugins per month",
-        confirmed: false,
+        confirmed: true,
       },
     ],
     cta: "choose",
@@ -122,24 +113,24 @@ export const editingPlans: EditingPlan[] = [
     id: "premium",
     name: "Premium",
     priceMonthly: 139,
-    confirmed: false,
+    confirmed: true,
     audience: "For heavy use and larger projects.",
     entitlements: [
       { label: "Editor", value: "Entire editor", confirmed: true },
       {
         label: "Agent usage",
         value: "40 million tokens",
-        confirmed: false,
+        confirmed: true,
       },
       {
         label: "Included cloud storage",
-        value: "Announced at launch",
-        confirmed: false,
+        value: "500 GB included",
+        confirmed: true,
       },
       {
         label: "Paid plugin access",
         value: "10 paid plugins per month",
-        confirmed: false,
+        confirmed: true,
       },
     ],
     cta: "choose",
@@ -158,22 +149,22 @@ export const storageTiers: StorageTier[] = [
     id: "storage-basic",
     planName: "Basic",
     priceMonthly: 9,
-    quota: null,
-    confirmed: false,
+    quota: "50 GB",
+    confirmed: true,
   },
   {
     id: "storage-standard",
     planName: "Standard",
     priceMonthly: 19,
-    quota: null,
-    confirmed: false,
+    quota: "500 GB",
+    confirmed: true,
   },
   {
     id: "storage-premium",
     planName: "Premium",
     priceMonthly: 39,
-    quota: null,
-    confirmed: false,
+    quota: "2 TB",
+    confirmed: true,
   },
 ];
 
