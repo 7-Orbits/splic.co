@@ -30,7 +30,6 @@ const navItems = primaryNav;
 /** Navbar pill label (Linear "Sign up" slot). Routes to the real
  * /download page, which renders the honest release-stage state. */
 const ctaLabel = "Download";
-const consoleHref = siteConfig.links.console;
 
 function isActive(pathname: string, href: string): boolean {
   if (href === "/") return pathname === "/";
@@ -62,40 +61,61 @@ function MenuIcon({
   }
 }
 
-/** Console action: the in-repo preview, or an env-configured hosted Console. */
+/** Console action: the in-repo Console, or an env-configured hosted Console.
+ *
+ * Login check on click — signed in → Console, otherwise → `/auth`:
+ *
+ * - `unauthenticated`: known signed-out, go straight to the auth screen with
+ *   the Console as the post-login destination (default navigation cancelled
+ *   so the two navigations cannot race).
+ * - `loading`: the `/auth/me` check is still in flight, so the click navigates
+ *   to the Console and the server-side gate (`proxy.ts`) decides — a valid
+ *   session renders the Console, anything else is redirected to
+ *   `/auth?redirect=/console`.
+ * - `authenticated`: go to the Console directly.
+ */
 function ConsoleAction({ className = "" }: { className?: string }) {
   const { status } = useAuth();
   const router = useRouter();
-  const pathname = usePathname();
   const classes = `inline-flex items-center text-md leading-none text-text-secondary transition-colors duration-150 hover:text-text-primary ${className}`;
 
-  function handleClick() {
+  const href = siteConfig.links.console ?? "/console";
+  const isInternal = href.startsWith("/");
+
+  /** Where `/auth` should return to after a successful sign-in. */
+  const authHref = `/auth?redirect=${encodeURIComponent(isInternal ? href : "/console")}`;
+
+  function handleClick(event: React.MouseEvent<HTMLAnchorElement>) {
+    if (status === "loading") {
+      // Session unknown yet: let the navigation through — the server gate
+      // performs the authoritative check and bounces to `/auth` if needed.
+      return;
+    }
+
+    event.preventDefault();
+
     if (status === "authenticated") {
-      const consoleHref = siteConfig.links.console;
-      if (consoleHref?.startsWith("/")) {
-        router.push(consoleHref);
-      } else if (consoleHref) {
-        window.open(consoleHref, "_blank", "noopener,noreferrer");
+      if (isInternal) {
+        router.push(href);
+      } else {
+        window.open(href, "_blank", "noopener,noreferrer");
       }
       return;
     }
 
-    // Unauthenticated visitors are sent through the auth flow, returning to
-    // the current page as the safe post-auth destination.
-    const redirectTo = pathname && pathname !== "/" ? pathname : "/console";
-    router.push(`/auth?redirect=${encodeURIComponent(redirectTo)}`);
+    router.push(authHref);
   }
 
-  if (consoleHref?.startsWith("/")) {
+  if (isInternal) {
     return (
-      <Link href={consoleHref} className={classes} onClick={handleClick}>
+      <Link href={href} className={classes} onClick={handleClick}>
         Console
       </Link>
     );
   }
 
   return (
-    <a href={consoleHref ?? undefined} className={classes} onClick={handleClick}>
+    <a href={href} className={classes} onClick={handleClick}>
       Console
     </a>
   );
@@ -433,7 +453,8 @@ export function SiteHeader() {
                 </Button>
               </div>
               {/* Mobile: Console link visible before hamburger */}
-              <ConsoleAction className="nav:hidden mr-1" />              <button
+              <ConsoleAction className="nav:hidden mr-1" />
+              <button
                 ref={menuButtonRef}
                 type="button"
                 className="nav:hidden inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-border-interactive text-text-primary transition-colors hover:bg-surface-interactive"
