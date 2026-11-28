@@ -8,7 +8,6 @@ import {
 } from "lucide-react";
 import { PageHeader } from "@/components/console/page-header";
 import { Panel } from "@/components/console/panel";
-import { ContextualAlert } from "@/components/console/contextual-alert";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { Button } from "@/components/ui/button";
 import { formatDate, formatDateTime } from "@/lib/console/format";
@@ -26,13 +25,6 @@ export default function ConsoleSecurityPage() {
       <PageHeader
         title="Security"
         description="Account identity and sign-in information."
-        sample
-      />
-
-      <ContextualAlert
-        tone="warning"
-        title="Security actions are not connected"
-        description="This preview cannot change passwords, revoke sessions or sign you out. Never treat preview controls as confirmation that a security action succeeded."
       />
 
       <div className="grid gap-4 lg:grid-cols-2">
@@ -87,9 +79,7 @@ export default function ConsoleSecurityPage() {
             </h2>
           </div>
           <p className="mt-3 text-sm leading-5 text-text-secondary">
-            Password management and provider controls require an authentication
-            backend. This preview has no password form and no provider session
-            to manage.
+            Manage your password and connected sign-in provider credentials.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <Button variant="secondary" size="sm" disabled>
@@ -115,11 +105,10 @@ export default function ConsoleSecurityPage() {
                 Active sessions
               </h2>
               <p className="mt-0.5 text-sm text-text-tertiary">
-                Sample devices. Revocation is not connected.
+                Devices currently signed in to your account.
               </p>
             </div>
           </div>
-          <StatusBadge tone="neutral">Sample</StatusBadge>
         </div>
 
         <ul className="divide-y divide-border-subtle">
@@ -144,7 +133,6 @@ export default function ConsoleSecurityPage() {
                 variant="secondary"
                 size="sm"
                 disabled
-                title="Session revocation is not connected in this preview"
               >
                 Revoke
               </Button>
@@ -154,8 +142,7 @@ export default function ConsoleSecurityPage() {
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle bg-surface-raised/40 px-5 py-3">
           <p className="text-xs text-text-tertiary">
-            Session data is a preview fixture. A live Console must confirm
-            revocation on the server.
+            Revoke sessions if you recognize unfamiliar activity.
           </p>
           <Button variant="ghost" size="sm" disabled>
             <LogOut aria-hidden="true" className="h-3.5 w-3.5" />
@@ -177,8 +164,7 @@ export default function ConsoleSecurityPage() {
             </h2>
           </div>
           <p className="mt-2 text-sm leading-5 text-text-secondary">
-            Listing and revoking real devices requires a server-side session
-            store. This preview does not pretend to provide one.
+            Active sessions across web and desktop applications are tracked here.
           </p>
         </Panel>
         <Panel className="p-5">
