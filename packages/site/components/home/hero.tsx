@@ -85,7 +85,7 @@ export function Hero() {
             >
               <Image
                 src="/filmcraft-hero.png"
-                alt="Splic editing workspace preview"
+                alt="Splic editing workspace"
                 width={2400}
                 height={1285}
                 priority
