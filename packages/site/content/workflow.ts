@@ -83,7 +83,7 @@ export const exampleInstruction =
 
 /**
  * Homepage product-showcase narrative (Screen Studio-style sticky
- * walkthrough). Maps the honest workflow onto four visual mock stages.
+ * walkthrough). Maps the workflow onto four visual demonstration stages.
  * Copy must stay consistent with `workflowSteps` above.
  */
 export type MockStage = "describe" | "interpret" | "act" | "review";
