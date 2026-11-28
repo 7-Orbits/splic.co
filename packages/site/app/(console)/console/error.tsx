@@ -8,7 +8,7 @@ export default function ConsoleError({ reset }: { reset: () => void }) {
     <div role="alert">
       <EmptyState
         title="This page couldn't load."
-        description="Something went wrong while rendering the Console preview. Try again."
+        description="Something went wrong while rendering the Console. Try again."
         action={
           <Button variant="secondary" size="sm" onClick={reset}>
             Try again
