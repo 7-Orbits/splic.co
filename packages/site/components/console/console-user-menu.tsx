@@ -107,7 +107,7 @@ export function ConsoleUserMenu({ account, onNavigate }: ConsoleUserMenuProps) {
     ...menuLinks,
     isAuthenticated
       ? { label: "Sign out", icon: LogOut, isAction: true, onClick: handleSignOut }
-      : { label: "Exit preview", href: "/", icon: LogOut, isAction: true },
+      : { label: "Return to site", href: "/", icon: LogOut, isAction: true },
   ];
 
   return (
