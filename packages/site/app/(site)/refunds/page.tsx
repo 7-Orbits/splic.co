@@ -17,17 +17,17 @@ export default function RefundPolicyPage() {
           <div data-reveal="" className="max-w-[760px]">
             <p className="eyebrow">Legal</p>
             <h1
-              className="headline mt-4 text-3xl sm:text-4xl md:text-5xl text-text-primary tracking-[-0.03em]"
+              className="headline mt-4 text-page text-text-primary"
             >
               Refund &amp; Cancellation Policy
             </h1>
-            <p className="lede mt-5 text-lg text-text-secondary">
+            <p className="lede mt-5">
               We want you to be confident using Splic. Here is how cancellations,
               subscription renewals, plugin licenses, and compute tokens are
               handled.
             </p>
             <p className="mt-3 text-xs text-text-tertiary">
-              Last updated: October 24, 2026 · Development preview
+              Last updated: October 24, 2026
             </p>
           </div>
 
@@ -35,21 +35,7 @@ export default function RefundPolicyPage() {
             data-reveal-group=""
             className="mt-12 flex max-w-[820px] flex-col gap-6 text-sm text-text-secondary leading-relaxed"
           >
-            {/* Notice banner */}
-            <div className="rounded-lg border border-border-default bg-surface-raised/80 p-5 backdrop-blur-md">
-              <p className="text-xs uppercase tracking-[0.14em] text-accent-primary font-mono">
-                Owner Confirmation Flag
-              </p>
-              <p className="mt-1.5 text-xs text-text-secondary">
-                Splic is currently in private preview. Exact refund eligibility
-                windows (e.g. 14-day statutory return period in EU/UK vs.
-                custom policy), payment gateway chargeback rules, and developer
-                payout clawbacks remain subject to owner confirmation before paid
-                transactions open.
-              </p>
-            </div>
-
-            <article className="glass rounded-xl p-6 sm:p-8 flex flex-col gap-6">
+            <article className="glass rounded-3xl p-6 sm:p-8 flex flex-col gap-6">
               <section>
                 <h2 className="text-lg font-semibold text-text-primary tracking-tight">
                   1. Subscription Cancellations
