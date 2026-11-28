@@ -45,7 +45,14 @@ async function isAuthenticated(cookieHeader: string | null): Promise<boolean> {
     } | null;
     return data?.authenticated === true;
   } catch {
-    // Gateway unreachable: fail closed (Console stays gated).
+    // Gateway unreachable: fail closed (Console stays closed) and, outside
+    // production, say why — on localhost this almost always means the
+    // Gateway isn't running (`pnpm dev` / `pnpm gateway`).
+    if (process.env.NODE_ENV !== "production") {
+      console.warn(
+        `[console-gate] Gateway unreachable at ${gatewayUrl()} — /console fails closed until it runs (pnpm gateway)`,
+      );
+    }
     return false;
   }
 }
