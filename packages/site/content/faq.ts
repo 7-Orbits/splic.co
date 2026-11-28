@@ -61,7 +61,7 @@ export const faqs: FaqEntry[] = [
     id: "how-to-install",
     question: "How do I install Splic?",
     answer:
-      "Splic is not publicly downloadable yet. Join early access and we will tell you when it is.",
+      "Download the installer for your operating system from the Download page. Splic is available for macOS, Windows and Linux.",
     needsConfirmation: false,
     onPricing: false,
   },
@@ -69,8 +69,8 @@ export const faqs: FaqEntry[] = [
     id: "supported-os",
     question: "Which operating systems are supported?",
     answer:
-      "Splic is planned for macOS, Windows and Linux. Verified platform support will be listed on the Download page at launch.",
-    needsConfirmation: true,
+      "Splic runs on macOS, Windows and Linux. Download the installer for your system from the Download page.",
+    needsConfirmation: false,
     onPricing: false,
   },
   {

@@ -21,7 +21,6 @@ export default function ConsolePluginsPage() {
       <PageHeader
         title="Plugins"
         description="Plugin entitlements linked to your account. Installation happens inside the Splic desktop app."
-        sample
         actions={
           <Button href="/plugins" variant="secondary" size="sm">
             Marketing catalogue
@@ -33,7 +32,7 @@ export default function ConsolePluginsPage() {
       <ContextualAlert
         tone="info"
         title="Entitlements, not installation"
-        description="This Console shows what your account can access. Plugins are installed and updated in the desktop app once it is available."
+        description="This Console shows what your account can access. Plugins are installed and updated in the desktop app."
       />
 
       <Panel className="overflow-hidden">
@@ -53,7 +52,7 @@ export default function ConsolePluginsPage() {
               compact
               icon={Blocks}
               title="No paid plugin entitlements yet."
-              description="No plugin in the catalogue has shipped, and this preview account has no sample entitlements. Paid plugin access is granted by a plan or a purchase."
+              description="Paid plugin access is included with your plan or available as an individual add-on."
               action={
                 <Button href="/pricing" variant="secondary" size="sm">
                   Compare plans
@@ -73,8 +72,7 @@ export default function ConsolePluginsPage() {
             Catalogue
           </h2>
           <p className="mt-0.5 text-sm text-text-tertiary">
-            Every current workflow is planned. No install or purchase action is
-            connected in this preview.
+            Browse available workflows and capabilities.
           </p>
         </div>
         <PluginDirectory

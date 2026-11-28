@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: "%s · Splic Console",
   },
   description:
-    "Preview of the Splic Console account dashboard. Sample data only.",
+    "Splic Console — manage your account, usage, storage, and plugins.",
   robots: {
     index: false,
     follow: false,
@@ -18,10 +18,7 @@ export const metadata: Metadata = {
 
 export default function ConsoleLayout({ children }: { children: ReactNode }) {
   return (
-    <ConsoleShell
-      account={previewConsoleData.account}
-      preview={previewConsoleData.preview}
-    >
+    <ConsoleShell account={previewConsoleData.account}>
       {children}
     </ConsoleShell>
   );

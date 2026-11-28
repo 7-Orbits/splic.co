@@ -29,14 +29,14 @@ export function FaqAccordion({ items, idPrefix = "faq" }: FaqAccordionProps) {
         const panelId = `${idPrefix}-${item.id}-panel`;
 
         return (
-          <div key={item.id} className="glass rounded-lg px-5">
+          <div key={item.id} className="glass rounded-3xl px-5">
             <h3>
               <button
                 type="button"
                 id={triggerId}
                 aria-expanded={open}
                 aria-controls={panelId}
-                className="flex w-full items-center justify-between gap-6 py-5 text-left text-md font-medium text-text-primary transition-colors hover:text-accent-hover"
+                className="flex w-full items-center justify-between gap-6 py-5 text-left text-md font-medium text-text-primary transition-colors"
                 onClick={() => setOpenId(open ? null : item.id)}
               >
                 <span>{item.question}</span>

@@ -17,17 +17,17 @@ export default function CookiePolicyPage() {
           <div data-reveal="" className="max-w-[760px]">
             <p className="eyebrow">Legal</p>
             <h1
-              className="headline mt-4 text-3xl sm:text-4xl md:text-5xl text-text-primary tracking-[-0.03em]"
+              className="headline mt-4 text-page text-text-primary"
             >
               Cookie Policy
             </h1>
-            <p className="lede mt-5 text-lg text-text-secondary">
+            <p className="lede mt-5">
               We believe in transparent, minimal data practices. Splic uses
               cookies and local storage strictly to keep you authenticated,
               remember your workspace preferences, and ensure reliable performance.
             </p>
             <p className="mt-3 text-xs text-text-tertiary">
-              Last updated: October 24, 2026 · Development preview
+              Last updated: October 24, 2026
             </p>
           </div>
 
@@ -35,19 +35,7 @@ export default function CookiePolicyPage() {
             data-reveal-group=""
             className="mt-12 flex max-w-[820px] flex-col gap-6 text-sm text-text-secondary leading-relaxed"
           >
-            {/* Notice banner */}
-            <div className="rounded-lg border border-border-default bg-surface-raised/80 p-5 backdrop-blur-md">
-              <p className="text-xs uppercase tracking-[0.14em] text-accent-primary font-mono">
-                Owner Confirmation Flag
-              </p>
-              <p className="mt-1.5 text-xs text-text-secondary">
-                Splic does not use third-party cross-site behavioral advertising
-                cookies. Any future opt-in analytics or consent-management tools
-                remain subject to owner confirmation before commercial launch.
-              </p>
-            </div>
-
-            <article className="glass rounded-xl p-6 sm:p-8 flex flex-col gap-6">
+            <article className="glass rounded-3xl p-6 sm:p-8 flex flex-col gap-6">
               <section>
                 <h2 className="text-lg font-semibold text-text-primary tracking-tight">
                   1. What Are Cookies?

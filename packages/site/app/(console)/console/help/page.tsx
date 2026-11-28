@@ -39,7 +39,7 @@ export default function ConsoleHelpPage() {
         <ContextualAlert
           tone="info"
           title="Some support destinations aren't configured yet"
-          description="Documentation and email support links appear only when NEXT_PUBLIC_DOCS_URL and NEXT_PUBLIC_CONTACT_EMAIL are set. This preview does not invent support addresses."
+          description="Documentation and email support links appear when configured."
         />
       ) : null}
 
@@ -90,7 +90,7 @@ export default function ConsoleHelpPage() {
           <p className="mt-1 flex-1 text-sm text-text-secondary">
             {contact
               ? "Email the Splic team about your account."
-              : "Contact details are announced at launch."}
+              : "Support email address is available once configured."}
           </p>
           <div className="mt-4">
             {contact ? (

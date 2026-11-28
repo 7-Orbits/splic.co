@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "design": {
+      "source": "firecrawl/firecrawl-claude-plugin",
+      "commit": "d6e42a497efafa32d5d199c2e0b58ac0a7245450",
+      "sourceType": "github",
+      "skillPath": "skills/design/SKILL.md",
+      "computedHash": "6d8f23345fe2d1313d63d20a49492bfba99cae5693e0e9701e654e5f041487a1"
+    }
+  }
+}

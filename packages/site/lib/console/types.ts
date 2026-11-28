@@ -1,5 +1,3 @@
-export type PreviewSource = "sample";
-
 export interface ConsoleAccount {
   name: string;
   email: string;
@@ -59,7 +57,7 @@ export interface ConsoleStorage {
   files: StorageFile[];
 }
 
-export type PluginAccess = "included" | "purchased" | "locked" | "planned";
+export type PluginAccess = "included" | "purchased" | "locked";
 
 export interface PluginEntitlement {
   slug: string;
@@ -115,14 +113,7 @@ export interface ConsoleAlert {
   description: string;
 }
 
-export interface ConsolePreviewMeta {
-  source: PreviewSource;
-  label: string;
-  notice: string;
-}
-
 export interface ConsoleData {
-  preview: ConsolePreviewMeta;
   account: ConsoleAccount;
   plan: ConsolePlan;
   usage: ConsoleUsage;

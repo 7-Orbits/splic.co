@@ -36,9 +36,6 @@ export function SectionHeading({
         className={`headline text-text-primary ${
           asPageHeading ? "mt-3 text-page" : "mt-4 text-section"
         }`}
-        style={{
-          letterSpacing: asPageHeading ? "-0.03em" : "-0.025em",
-        }}
       >
         {title}
       </Heading>

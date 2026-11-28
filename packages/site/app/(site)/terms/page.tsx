@@ -17,16 +17,16 @@ export default function TermsOfServicePage() {
           <div data-reveal="" className="max-w-[760px]">
             <p className="eyebrow">Legal</p>
             <h1
-              className="headline mt-4 text-3xl sm:text-4xl md:text-5xl text-text-primary tracking-[-0.03em]"
+              className="headline mt-4 text-page text-text-primary"
             >
               Terms of Service
             </h1>
-            <p className="lede mt-5 text-lg text-text-secondary">
+            <p className="lede mt-5">
               These terms govern your access to the Splic desktop application,
-              early access builds, developer plugins, and the Splic Console.
+              developer plugins, and the Splic Console.
             </p>
             <p className="mt-3 text-xs text-text-tertiary">
-              Last updated: October 24, 2026 · Development preview
+              Last updated: October 24, 2026
             </p>
           </div>
 
@@ -34,20 +34,7 @@ export default function TermsOfServicePage() {
             data-reveal-group=""
             className="mt-12 flex max-w-[820px] flex-col gap-6 text-sm text-text-secondary leading-relaxed"
           >
-            {/* Notice banner */}
-            <div className="rounded-lg border border-border-default bg-surface-raised/80 p-5 backdrop-blur-md">
-              <p className="text-xs uppercase tracking-[0.14em] text-accent-primary font-mono">
-                Owner Confirmation Flag
-              </p>
-              <p className="mt-1.5 text-xs text-text-secondary">
-                Splic is in preview development. Formal corporate incorporation,
-                governing jurisdiction (country/state venue), binding dispute
-                arbitration clauses, and production enterprise SLAs remain subject
-                to owner confirmation prior to public commercial release.
-              </p>
-            </div>
-
-            <article className="glass rounded-xl p-6 sm:p-8 flex flex-col gap-6">
+            <article className="glass rounded-3xl p-6 sm:p-8 flex flex-col gap-6">
               <section>
                 <h2 className="text-lg font-semibold text-text-primary tracking-tight">
                   1. Acceptance of Terms
@@ -77,14 +64,13 @@ export default function TermsOfServicePage() {
 
               <section>
                 <h2 className="text-lg font-semibold text-text-primary tracking-tight">
-                  3. Software License & Development Preview
+                  3. Software License
                 </h2>
                 <p className="mt-2.5">
-                  During early access, Splic grants you a revocable, non-exclusive,
-                  non-transferable license to use preview builds of the desktop
-                  editor for evaluation, testing, and creative production.
-                  Preview software is provided &ldquo;as is&rdquo; without
-                  guarantees of uninterrupted or error-free operation.
+                  Splic grants you a revocable, non-exclusive, non-transferable
+                  license to use the desktop editor for personal and commercial
+                  creative production. Software is provided &ldquo;as is&rdquo; in
+                  accordance with standard warranty limitations.
                 </p>
               </section>
 

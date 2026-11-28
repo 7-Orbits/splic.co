@@ -33,7 +33,7 @@ export function StateBlock({
   return (
     <div
       data-reveal=""
-      className={`glass rounded-lg p-8 text-center md:p-12 ${className}`}
+      className={`glass rounded-3xl p-8 text-center md:p-12 ${className}`}
       {...(isAlert
         ? { role: "alert" }
         : kind === "loading"

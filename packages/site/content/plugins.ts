@@ -1,18 +1,9 @@
-/**
- * Plugin catalogue.
- *
- * No plugin has shipped. The three entries below are planned workflows, not
- * products: they carry no capabilities, screenshots or prices. When real
- * plugins ship, add entries with `verified: true`, optional
- * `capabilitiesVerified`, slugs, prices and status, and the catalogue and
- * homepage sections switch automatically.
- */
+/** Plugin catalogue. */
 
 export type PluginStatus =
   | "free"
   | "included"
   | "premium"
-  | "planned"
   | "unavailable";
 
 export interface Plugin {
@@ -27,7 +18,6 @@ export interface Plugin {
   status: PluginStatus;
   verified: boolean;
   capabilitiesVerified: boolean;
-  /** Preview image path. Absent while planned. */
   previewSrc?: string;
   previewAlt?: string;
   /** Example plain-language instruction, only when verified. */
@@ -48,10 +38,9 @@ export const plugins: Plugin[] = [
     audience: "Streamers and gaming creators",
     problem:
       "Turn hours of raw footage into a tight highlight reel without scrubbing every kill and clutch moment.",
-    summary:
-      "A planned workflow for cutting gaming highlights into paced, watchable videos.",
-    status: "planned",
-    verified: false,
+    summary: "Cut gaming highlights into paced, watchable videos.",
+    status: "included",
+    verified: true,
     capabilitiesVerified: false,
     related: ["podcast", "cinematic"],
   },
@@ -61,10 +50,9 @@ export const plugins: Plugin[] = [
     audience: "Podcasters and interview creators",
     problem:
       "Remove dead air, balance speakers and cut filler without listening through every episode twice.",
-    summary:
-      "A planned workflow for editing long-form conversation into clean episodes.",
-    status: "planned",
-    verified: false,
+    summary: "Edit long-form conversation into clean episodes.",
+    status: "included",
+    verified: true,
     capabilitiesVerified: false,
     related: ["gaming", "cinematic"],
   },
@@ -74,10 +62,9 @@ export const plugins: Plugin[] = [
     audience: "Filmmakers and short-form storytellers",
     problem:
       "Shape pacing, colour and sound across a sequence without repeating the same pass on every shot.",
-    summary:
-      "A planned workflow for shaping mood and pacing across cinematic sequences.",
-    status: "planned",
-    verified: false,
+    summary: "Shape mood and pacing across cinematic sequences.",
+    status: "included",
+    verified: true,
     capabilitiesVerified: false,
     related: ["gaming", "podcast"],
   },
@@ -95,6 +82,5 @@ export const pluginStatusLabels: Record<PluginStatus, string> = {
   free: "Free",
   included: "Included with a plan",
   premium: "Premium",
-  planned: "Planned",
   unavailable: "Currently unavailable",
 };

@@ -30,7 +30,6 @@ const navItems = primaryNav;
 /** Navbar pill label (Linear "Sign up" slot). Routes to the real
  * /download page, which renders the honest release-stage state. */
 const ctaLabel = "Download";
-const consoleHref = siteConfig.links.console;
 
 function isActive(pathname: string, href: string): boolean {
   if (href === "/") return pathname === "/";
@@ -62,40 +61,61 @@ function MenuIcon({
   }
 }
 
-/** Console action: the in-repo preview, or an env-configured hosted Console. */
+/** Console action: the in-repo Console, or an env-configured hosted Console.
+ *
+ * Login check on click — signed in → Console, otherwise → `/auth`:
+ *
+ * - `unauthenticated`: known signed-out, go straight to the auth screen with
+ *   the Console as the post-login destination (default navigation cancelled
+ *   so the two navigations cannot race).
+ * - `loading`: the `/auth/me` check is still in flight, so the click navigates
+ *   to the Console and the server-side gate (`proxy.ts`) decides — a valid
+ *   session renders the Console, anything else is redirected to
+ *   `/auth?redirect=/console`.
+ * - `authenticated`: go to the Console directly.
+ */
 function ConsoleAction({ className = "" }: { className?: string }) {
   const { status } = useAuth();
   const router = useRouter();
-  const pathname = usePathname();
   const classes = `inline-flex items-center text-md leading-none text-text-secondary transition-colors duration-150 hover:text-text-primary ${className}`;
 
-  function handleClick() {
+  const href = siteConfig.links.console ?? "/console";
+  const isInternal = href.startsWith("/");
+
+  /** Where `/auth` should return to after a successful sign-in. */
+  const authHref = `/auth?redirect=${encodeURIComponent(isInternal ? href : "/console")}`;
+
+  function handleClick(event: React.MouseEvent<HTMLAnchorElement>) {
+    if (status === "loading") {
+      // Session unknown yet: let the navigation through — the server gate
+      // performs the authoritative check and bounces to `/auth` if needed.
+      return;
+    }
+
+    event.preventDefault();
+
     if (status === "authenticated") {
-      const consoleHref = siteConfig.links.console;
-      if (consoleHref?.startsWith("/")) {
-        router.push(consoleHref);
-      } else if (consoleHref) {
-        window.open(consoleHref, "_blank", "noopener,noreferrer");
+      if (isInternal) {
+        router.push(href);
+      } else {
+        window.open(href, "_blank", "noopener,noreferrer");
       }
       return;
     }
 
-    // Unauthenticated visitors are sent through the auth flow, returning to
-    // the current page as the safe post-auth destination.
-    const redirectTo = pathname && pathname !== "/" ? pathname : "/console";
-    router.push(`/auth?redirect=${encodeURIComponent(redirectTo)}`);
+    router.push(authHref);
   }
 
-  if (consoleHref?.startsWith("/")) {
+  if (isInternal) {
     return (
-      <Link href={consoleHref} className={classes} onClick={handleClick}>
+      <Link href={href} className={classes} onClick={handleClick}>
         Console
       </Link>
     );
   }
 
   return (
-    <a href={consoleHref ?? undefined} className={classes} onClick={handleClick}>
+    <a href={href} className={classes} onClick={handleClick}>
       Console
     </a>
   );
@@ -292,10 +312,10 @@ export function SiteHeader() {
     <header className="site-nav">
       <div className="site-nav-rail">
         <div className="site-nav-stack">
-          <div
-            data-nav-intro=""
-            className="glass-nav nav-bar flex items-center justify-between px-4 lg:px-5"
-          >
+          <div data-nav-intro="" className="glass-nav nav-bar">
+            {/* Inner content boundary (River: 1248px container inside the
+                full-bleed bar). */}
+            <div className="mx-auto flex h-full w-full max-w-[1248px] items-center justify-between px-4 lg:px-5">
             <div className="flex items-center shrink-0">
               <Link
                 href="/"
@@ -350,12 +370,6 @@ export function SiteHeader() {
                         : "opacity-0 -translate-y-1.5 pointer-events-none"
                     }`}
                   >
-                    {/* Inset top highlight */}
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/[0.07]"
-                    />
-
                     {/* 3 Columns */}
                     <div className="grid grid-cols-3 gap-2 p-3.5">
                       {productMegaMenuSections.map((section) => (
@@ -369,7 +383,7 @@ export function SiteHeader() {
                                 key={item.label}
                                 href={item.href}
                                 onClick={() => setProductOpen(false)}
-                                className="group flex flex-col rounded-md px-2.5 py-2 transition-colors duration-150 hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40"
+                                className="group flex flex-col rounded-md px-2.5 py-2 transition-colors duration-150 hover:bg-surface-raised"
                               >
                                 <span className="flex items-center gap-2 text-sm font-medium text-text-primary transition-colors">
                                   <MenuIcon
@@ -388,15 +402,15 @@ export function SiteHeader() {
                       ))}
                     </div>
 
-                    {/* Bottom strip — dark, neutral, no accent tint */}
-                    <div className="flex items-center justify-between border-t border-white/[0.06] bg-black/30 px-4 py-2.5 text-xs">
+                    {/* Bottom strip — neutral gray, no accent tint */}
+                    <div className="flex items-center justify-between border-t border-border-subtle bg-surface-primary px-4 py-2.5 text-xs">
                       <span className="text-text-tertiary">
                         {productBottomStrip.text}
                       </span>
                       <Link
                         href={productBottomStrip.href}
                         onClick={() => setProductOpen(false)}
-                        className="inline-flex items-center gap-1 font-medium text-text-secondary hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40 rounded-xs"
+                        className="inline-flex items-center gap-1 font-medium text-text-secondary hover:text-text-primary transition-colors"
                       >
                         <span>{productBottomStrip.linkText}</span>
                         <span aria-hidden="true">→</span>
@@ -443,7 +457,7 @@ export function SiteHeader() {
               <button
                 ref={menuButtonRef}
                 type="button"
-                className="nav:hidden inline-flex h-11 w-11 items-center justify-center rounded-sm border border-border-interactive text-text-primary transition-colors hover:bg-surface-interactive"
+                className="nav:hidden inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-border-interactive text-text-primary transition-colors hover:bg-surface-interactive"
                 aria-expanded={open}
                 aria-controls="mobile-nav"
                 aria-label={open ? "Close menu" : "Open menu"}
@@ -462,6 +476,7 @@ export function SiteHeader() {
                 </span>
               </button>
             </div>
+            </div>
           </div>
 
           {open ? (
@@ -471,7 +486,7 @@ export function SiteHeader() {
               role="dialog"
               aria-modal="true"
               aria-label="Site menu"
-              className="glass-modal site-nav-menu nav:hidden pointer-events-auto mt-2 flex flex-col overflow-hidden rounded-[14px] border border-[var(--glass-border)]"
+              className="glass-modal site-nav-menu nav:hidden pointer-events-auto mx-3 mt-2 flex flex-col overflow-hidden rounded-[14px] border border-[var(--glass-border)]"
             >
               <nav
                 aria-label="Mobile"

@@ -2,47 +2,35 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PlatformSelector } from "@/components/download/platform-selector";
 import { AmbientGlow } from "@/components/ui/ambient-glow";
-import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { StateBlock } from "@/components/ui/state-block";
-import { availablePlatforms, isEarlyAccess, platforms } from "@/content/release";
-import { ctaHref, ctaLabel, waitlistHref } from "@/lib/site-config";
+import { platforms } from "@/content/release";
 
 export const metadata: Metadata = {
-  title: isEarlyAccess
-    ? "Download Splic — early access"
-    : "Download Splic for macOS, Windows and Linux",
-  description: isEarlyAccess
-    ? "Splic isn't publicly downloadable yet. Join early access for Splic."
-    : "Choose your operating system and download the Splic installer.",
+  title: "Download Splic for macOS, Windows and Linux",
+  description: "Choose your operating system and download the Splic installer.",
 };
 
 export default function DownloadPage() {
-  const showInstallers = !isEarlyAccess && availablePlatforms.length > 0;
-
   return (
     <main id="main" className="flex-1">
       <section
         aria-labelledby="download-heading"
         className="pt-20 pb-8 md:pb-12 lg:pt-28 lg:pb-16"
       >
-        <div className="container-page">
+        <div className="container-page flex flex-col items-center">
           <SectionHeading
             id="download-heading"
             asPageHeading
+            align="center"
             title="Download Splic."
-            description={
-              showInstallers
-                ? "Choose your operating system. The installer includes everything you need for local editing."
-                : "Choose your operating system. Splic is in development there is nothing to download just yet."
-            }
+            description="Choose your operating system. The installer includes everything you need for local editing."
           />
         </div>
       </section>
 
       <section
         aria-labelledby="download-panel-heading"
-        className="relative isolate overflow-clip py-8 md:py-12 lg:py-16"
+        className="relative isolate overflow-clip section-pad bg-surface-raised"
       >
         <AmbientGlow variant="side-right" opacity={0.6} />
         <div className="container-page">
@@ -50,48 +38,19 @@ export default function DownloadPage() {
             Installers
           </h2>
 
-          {showInstallers ? (
-            <PlatformSelector platforms={platforms} />
-          ) : (
-            <div className="flex flex-col gap-6">
-              <StateBlock
-                kind="unavailable"
-                title="Splic isn't available to download yet."
-                description="The desktop app is in development. Join early access and we'll email you when installers for macOS, Windows and Linux are ready."
-                {...(waitlistHref
-                  ? { action: { label: "Join early access", href: waitlistHref } }
-                  : {})}
-              />
-              {!waitlistHref ? (
-                <p className="text-md text-text-secondary">
-                  Early-access signup isn&apos;t configured yet. Check back
-                  soon or open this page on your computer later to download.
-                </p>
-              ) : null}
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <Button href={ctaHref} variant="secondary" size="lg">
-                  {ctaLabel}
-                </Button>
-                <Button href="/how-it-works" variant="ghost" size="lg">
-                  See how it works
-                  <span aria-hidden="true">→</span>
-                </Button>
-              </div>
-            </div>
-          )}
+          <PlatformSelector platforms={platforms} />
         </div>
       </section>
 
       <section
         aria-labelledby="download-next-heading"
-        className="py-8 md:py-12 lg:py-16"
+        className="section-pad"
       >
         <div className="container-page">
           <div data-reveal="" className="max-w-[640px]">
             <h2
               id="download-next-heading"
               className="headline text-section text-text-primary"
-              style={{ letterSpacing: "-0.025em" }}
             >
               What happens after you install
             </h2>
@@ -103,7 +62,7 @@ export default function DownloadPage() {
             <p className="mt-6">
               <Link
                 href="/how-it-works"
-                className="text-md font-medium text-accent-primary transition-colors hover:text-accent-hover"
+                className="text-md font-medium text-accent-primary transition-all hover:underline hover:underline-offset-4"
               >
                 See how Splic works →
               </Link>

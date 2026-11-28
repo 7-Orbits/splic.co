@@ -45,7 +45,7 @@ export function WorkflowShowcase() {
     <section
       id="editing-workflow"
       aria-labelledby="editing-workflow-heading"
-      className="relative isolate overflow-clip py-8 md:py-12 lg:py-16"
+      className="relative isolate overflow-clip section-pad bg-surface-raised"
     >
       <AmbientGlow variant="side-left" opacity={0.45} />
       <div className="container-page">
@@ -54,7 +54,6 @@ export function WorkflowShowcase() {
           <h2
             id="editing-workflow-heading"
             className="headline mt-4 text-section text-text-primary"
-            style={{ letterSpacing: "-0.025em" }}
           >
             From instruction to finished edit.
           </h2>

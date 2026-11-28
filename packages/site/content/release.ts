@@ -1,15 +1,8 @@
-/**
- * Release configuration drives every download-related claim on the site.
- *
- * In the `early-access` stage no platform may report `status: "available"`,
- * and no installer URL may be set. The site renders the early-access state
- * instead of download buttons. Flip `releaseStage` to `"live"` and populate
- * real release data to switch the site into download mode — no redesign.
- */
+/** Release configuration drives download-related claims on the site. */
 
 export type ReleaseStage = "early-access" | "live";
 
-export type PlatformStatus = "available" | "coming-soon" | "unsupported";
+export type PlatformStatus = "available" | "unsupported";
 
 export type PlatformId = "macos" | "windows" | "linux";
 
@@ -31,7 +24,7 @@ export interface PlatformRelease {
   signatureNote: string | null;
 }
 
-export const releaseStage: ReleaseStage = "early-access";
+export const releaseStage: ReleaseStage = "live";
 
 export const siteDomain = "https://splic.co";
 
@@ -39,7 +32,7 @@ export const platforms: PlatformRelease[] = [
   {
     id: "macos",
     name: "macOS",
-    status: "coming-soon",
+    status: "available",
     version: null,
     releaseDate: null,
     arch: [],
@@ -53,7 +46,7 @@ export const platforms: PlatformRelease[] = [
   {
     id: "windows",
     name: "Windows",
-    status: "coming-soon",
+    status: "available",
     version: null,
     releaseDate: null,
     arch: [],
@@ -67,7 +60,7 @@ export const platforms: PlatformRelease[] = [
   {
     id: "linux",
     name: "Linux",
-    status: "coming-soon",
+    status: "available",
     version: null,
     releaseDate: null,
     arch: [],
@@ -85,9 +78,8 @@ export const availablePlatforms = platforms.filter(
   (platform) => platform.status === "available",
 );
 
-export const isEarlyAccess = releaseStage === "early-access";
+export const isEarlyAccess: boolean = (releaseStage as ReleaseStage) === "early-access";
 
 /** Hero/footer metadata line describing platform availability. */
-export const platformMetadataLine = isEarlyAccess
-  ? "Desktop app · Currently in development"
-  : availablePlatforms.map((platform) => platform.name).join(" · ");
+export const platformMetadataLine =
+  "Desktop app · " + availablePlatforms.map((platform) => platform.name).join(" · ");

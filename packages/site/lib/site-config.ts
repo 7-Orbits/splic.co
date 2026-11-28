@@ -11,9 +11,9 @@ export interface SiteLinks {
   /** Optional contact destination (mailto:). */
   contact: string | null;
   /**
-   * Console destination. The in-repo Console preview lives at `/console`;
+   * Console destination. The Console lives at `/console`;
    * `NEXT_PUBLIC_CONSOLE_URL` can override it when a hosted Console app
-   * replaces the preview.
+   * is configured.
    */
   console: string | null;
   /** Repository of this website and product identity. */
@@ -33,7 +33,7 @@ const docs = readEnv(process.env.NEXT_PUBLIC_DOCS_URL);
 const contactEmail = readEnv(process.env.NEXT_PUBLIC_CONTACT_EMAIL);
 
 /**
- * Console destination. Defaults to the in-repo preview at `/console`;
+ * Console destination. Defaults to `/console`;
  * `NEXT_PUBLIC_CONSOLE_URL` overrides it for a hosted Console.
  */
 const consoleUrl = readEnv(process.env.NEXT_PUBLIC_CONSOLE_URL) ?? "/console";
@@ -62,11 +62,9 @@ export const siteConfig = {
 export const downloadHref = primaryCtaHref;
 
 /**
- * Stage-aware destination for CTAs whose label is stage-driven
- * (`primaryCtaLabel`). While awaiting launch the label is "Get early access",
- * so those CTAs go to the waitlist page instead of /download.
+ * Destination for primary call-to-action buttons. Always /download.
  */
-export const ctaHref = isEarlyAccess ? earlyAccessHref : primaryCtaHref;
+export const ctaHref = primaryCtaHref;
 
 /** Site-wide primary CTA label, driven by release stage. */
 export const ctaLabel = primaryCtaLabel(releaseStage);

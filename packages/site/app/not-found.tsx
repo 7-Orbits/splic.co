@@ -8,7 +8,6 @@ export default function NotFound() {
         <p className="eyebrow">404</p>
         <h1
           className="headline mt-4 text-page text-text-primary"
-          style={{ letterSpacing: "-0.03em" }}
         >
           Page not found.
         </h1>

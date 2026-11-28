@@ -7,7 +7,7 @@
  * credentialed `GET /auth/me`, and posts `POST /auth/logout`. It never
  * exchanges codes, holds provider credentials, or creates accounts — the
  * website Console is login-only and new accounts are created in the Splic
- * desktop application (future).
+ * desktop application.
  */
 
 import { getAuthErrorInfo } from "./errors";

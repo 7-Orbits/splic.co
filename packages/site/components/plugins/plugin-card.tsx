@@ -10,7 +10,6 @@ const toneByStatus: Record<PluginStatus, BadgeTone> = {
   free: "ok",
   included: "accent",
   premium: "info",
-  planned: "warn",
   unavailable: "error",
 };
 
@@ -48,7 +47,7 @@ export function PluginCard({ plugin }: PluginCardProps) {
 
   if (unavailable) {
     return (
-      <div className="glass rounded-lg p-6 opacity-60">
+      <div className="glass rounded-3xl p-6 opacity-60">
         {body}
         <p className="mt-4 text-md text-accent-error">
           Currently unavailable
@@ -61,7 +60,7 @@ export function PluginCard({ plugin }: PluginCardProps) {
     <Link
       href={`/plugins/${plugin.slug}`}
       data-spotlight=""
-      className="group glass glass-interactive block rounded-lg p-6"
+      className="group glass glass-interactive block rounded-3xl p-6"
     >
       {body}
     </Link>
