@@ -3,20 +3,17 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { X } from "lucide-react";
 import { useSmoothScroll } from "@/components/motion/smooth-scroll";
-import type { ConsoleAccount, ConsolePreviewMeta } from "@/lib/console/types";
+import type { ConsoleAccount } from "@/lib/console/types";
 import { ConsoleSidebar } from "./console-sidebar";
 import { ConsoleTopbar } from "./console-topbar";
-import { PreviewBanner } from "./preview-banner";
 
 interface ConsoleShellProps {
   account: ConsoleAccount;
-  preview: ConsolePreviewMeta;
   children: ReactNode;
 }
 
 export function ConsoleShell({
   account,
-  preview,
   children,
 }: ConsoleShellProps) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -94,7 +91,6 @@ export function ConsoleShell({
           onOpenMenu={() => setMenuOpen(true)}
           menuOpen={menuOpen}
         />
-        <PreviewBanner preview={preview} />
         <main
           id="main"
           className="mx-auto w-full max-w-[1180px] px-5 py-6 sm:px-7 lg:px-10 lg:py-8"
