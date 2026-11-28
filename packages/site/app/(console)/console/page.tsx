@@ -48,7 +48,6 @@ export default function ConsoleOverviewPage() {
       <PageHeader
         title="Overview"
         description="Your plan, allowance and account activity at a glance."
-        sample
         actions={
           <Button href="/pricing" variant="secondary" size="sm">
             Compare plans
@@ -59,7 +58,7 @@ export default function ConsoleOverviewPage() {
 
       <div className="grid gap-4 xl:grid-cols-3">
         <div className="xl:col-span-2">
-          <PlanSummary plan={data.plan} sample />
+          <PlanSummary plan={data.plan} />
         </div>
 
         <Panel className="flex flex-col p-5">
@@ -67,7 +66,7 @@ export default function ConsoleOverviewPage() {
             <h2 className="text-md font-medium text-text-primary">
               Needs attention
             </h2>
-            <StatusBadge tone="warn">{data.alerts.length} sample</StatusBadge>
+            <StatusBadge tone="neutral">{data.alerts.length} active</StatusBadge>
           </div>
           <div className="mt-4 flex flex-col gap-2.5">
             {data.alerts.map((alert) => (
@@ -76,7 +75,6 @@ export default function ConsoleOverviewPage() {
                 tone={alert.tone}
                 title={alert.title}
                 description={alert.description}
-                sample
               />
             ))}
           </div>
@@ -95,7 +93,6 @@ export default function ConsoleOverviewPage() {
               </p>
               <p className="text-sm text-text-secondary">tokens available</p>
             </div>
-            <StatusBadge tone="neutral">Sample</StatusBadge>
           </div>
 
           <UsageMeter
@@ -118,7 +115,6 @@ export default function ConsoleOverviewPage() {
               variant="secondary"
               size="sm"
               disabled
-              title="Token purchases are not connected in this preview"
             >
               Buy extra tokens
             </Button>
@@ -136,11 +132,10 @@ export default function ConsoleOverviewPage() {
               </p>
               <p className="text-sm text-text-secondary">
                 {data.storage.planName
-                  ? "Sample storage add-on"
+                  ? "Cloud storage add-on"
                   : "Local editing doesn't need cloud storage"}
               </p>
             </div>
-            <StatusBadge tone="neutral">Sample</StatusBadge>
           </div>
 
           <StorageMeter
@@ -175,7 +170,6 @@ export default function ConsoleOverviewPage() {
                 paid plugin entitlements
               </p>
             </div>
-            <StatusBadge tone="neutral">Sample</StatusBadge>
           </div>
 
           <ul className="mt-5 flex flex-1 flex-col gap-2 border-t border-border-subtle pt-4">
@@ -187,7 +181,7 @@ export default function ConsoleOverviewPage() {
                 <span className="truncate text-md text-text-secondary">
                   {plugin.name}
                 </span>
-                <StatusBadge tone="warn">
+                <StatusBadge tone="accent">
                   {pluginStatusLabels[plugin.status]}
                 </StatusBadge>
               </li>
@@ -216,10 +210,9 @@ export default function ConsoleOverviewPage() {
               Recent activity
             </h2>
             <p className="mt-0.5 text-sm text-text-tertiary">
-              Sample events from the preview account.
+              Recent account activity.
             </p>
           </div>
-          <StatusBadge tone="neutral">Sample</StatusBadge>
         </div>
 
         <ol className="divide-y divide-border-subtle">

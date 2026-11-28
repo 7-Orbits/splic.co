@@ -8,7 +8,7 @@ export function FinalCta() {
     <section
       id="download"
       aria-labelledby="final-cta-heading"
-      className="relative isolate overflow-clip border-t border-border-subtle bg-surface-base py-20 sm:py-24 md:py-28 lg:py-32"
+      className="relative isolate overflow-clip section-pad bg-surface-raised"
     >
       {/* Restrained atmospheric lighting blending into the page */}
       <div
@@ -16,27 +16,21 @@ export function FinalCta() {
         className="pointer-events-none absolute inset-0 -z-10"
       >
         <div data-glow-hero="" data-glow-drift="" className="absolute inset-0">
-          <AmbientGlow variant="lower-center" opacity={0.65} />
+          <AmbientGlow variant="bottom-corners" opacity={0.65} />
         </div>
       </div>
-
-      {/* Top subtle highlight */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"
-      />
 
       <div className="container-page relative">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Headline, Narrative, and Actions */}
           <div className="lg:col-span-7">
-            <p data-reveal="" className="eyebrow text-accent-primary">
-              Early Access
+            <p data-reveal="" className="eyebrow">
+              Get Started
             </p>
             <h2
               id="final-cta-heading"
               data-reveal=""
-              className="headline mt-4 text-3xl sm:text-4xl md:text-5xl lg:text-[52px] leading-[1.12] text-text-primary tracking-[-0.03em]"
+              className="headline mt-4 text-section text-text-primary"
             >
               Work alongside an agent that edits with you.
             </h2>
@@ -44,10 +38,9 @@ export function FinalCta() {
               data-reveal=""
               className="mt-6 max-w-xl text-lg sm:text-xl text-text-secondary leading-relaxed"
             >
-              Splic is in active development. We are rolling out private preview
-              builds to creators, video editors, and tinkerers who want
-              transparent local control paired with intelligent timeline
-              automation.
+              Splic pairs transparent local control with intelligent timeline
+              automation. Describe an edit, review the result, and stay in
+              command of your final cut.
             </p>
 
             <div
@@ -59,7 +52,7 @@ export function FinalCta() {
                 size="lg"
                 className="w-full sm:w-auto"
               >
-                Get early access
+                Download Splic
               </Button>
               <Button
                 href="/pricing"
@@ -94,13 +87,9 @@ export function FinalCta() {
                     Milestone
                   </span>
                   <span className="text-sm font-medium text-text-primary mt-0.5 block">
-                    Private Preview
+                    Desktop Release
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-border-default bg-surface-interactive/60 px-3 py-1 font-mono text-xs text-text-secondary">
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent-primary pulse-dot" />
-                  Active Development
-                </span>
               </div>
 
               <div className="mt-6 flex flex-col gap-5">
@@ -129,7 +118,7 @@ export function FinalCta() {
                     </h3>
                     <p className="mt-1 text-xs text-text-secondary leading-normal">
                       Every cut, trim, and ripple change is proposed with an
-                      inspectable preview. You stay in command.
+                      inspectable review. You stay in command.
                     </p>
                   </div>
                 </div>

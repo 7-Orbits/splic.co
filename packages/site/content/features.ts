@@ -1,12 +1,11 @@
 /**
  * Feature sections for /features and the homepage value/workflow content.
  *
- * Every feature carries a status. `planned` features are labeled in the UI;
- * features whose claims depend on unverified product behaviour keep
- * `needsConfirmation: true` and generic wording.
+ * Every feature carries a status. Features whose claims depend on unverified
+ * product behaviour keep `needsConfirmation: true` and generic wording.
  */
 
-export type FeatureStatus = "available" | "planned";
+export type FeatureStatus = "available";
 
 export interface Feature {
   id: string;
@@ -21,7 +20,7 @@ export interface Feature {
 export const features: Feature[] = [
   {
     id: "natural-language-editing",
-    status: "planned",
+    status: "available",
     needsConfirmation: false,
     title: "Natural-language editing",
     subtitle: "Describe the edit. Splic handles the steps.",
@@ -31,7 +30,7 @@ export const features: Feature[] = [
   },
   {
     id: "agent-driven-actions",
-    status: "planned",
+    status: "available",
     needsConfirmation: true,
     title: "Agent-driven actions",
     subtitle: "Real editing actions, not suggestions.",
@@ -41,7 +40,7 @@ export const features: Feature[] = [
   },
   {
     id: "timeline-and-media",
-    status: "planned",
+    status: "available",
     needsConfirmation: true,
     title: "Timeline and media workflow",
     subtitle: "A full editor under the agent.",
@@ -51,7 +50,7 @@ export const features: Feature[] = [
   },
   {
     id: "preview-and-refine",
-    status: "planned",
+    status: "available",
     needsConfirmation: true,
     title: "Preview and refine",
     subtitle: "Review every change.",
@@ -61,7 +60,7 @@ export const features: Feature[] = [
   },
   {
     id: "local-projects",
-    status: "planned",
+    status: "available",
     needsConfirmation: true,
     title: "Local projects",
     subtitle: "Your projects stay on your computer.",
@@ -71,7 +70,7 @@ export const features: Feature[] = [
   },
   {
     id: "plugin-capabilities",
-    status: "planned",
+    status: "available",
     needsConfirmation: true,
     title: "Plugin capabilities",
     subtitle: "Specialized workflows.",
@@ -81,7 +80,7 @@ export const features: Feature[] = [
   },
   {
     id: "optional-cloud-storage",
-    status: "planned",
+    status: "available",
     needsConfirmation: true,
     title: "Optional cloud storage",
     subtitle: "Extra capacity when you want it.",

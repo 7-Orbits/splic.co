@@ -1,40 +1,42 @@
 @import "tailwindcss";
 
 @theme {
-  /* Surfaces (Linear: surface.strong #08090a, surface.muted #0f1011) */
-  --color-surface-base: #08090a;
-  --color-surface-primary: #0c0d10;
-  --color-surface-raised: #121419;
-  --color-surface-elevated: #181b21;
-  --color-surface-interactive: #20242b;
-  --color-surface-inverse: #f2f2ef;
+  /* Surfaces (light canvas: white page, single gray band #f5f5f7) */
+  --color-surface-base: #ffffff;
+  --color-surface-primary: #fafafa;
+  --color-surface-raised: #f5f5f7;
+  --color-surface-elevated: #f1f2f4;
+  --color-surface-interactive: #e8e8ed;
+  /* Inverse = ink: primary buttons, skip link, selection fill. */
+  --color-surface-inverse: #17181c;
 
-  /* Text (Linear: text.primary #f7f8f8, text.secondary #8a8f98) */
-  --color-text-primary: #f7f8f8;
-  --color-text-secondary: #8a8f98;
-  --color-text-tertiary: #7e828c;
-  --color-text-inverse: #101115;
-  --color-text-link: #ffffff;
+  /* Text (ink → gray, River-style hierarchy) */
+  --color-text-primary: #17181c;
+  --color-text-secondary: #55585e;
+  --color-text-tertiary: #6e6e73;
+  --color-text-inverse: #ffffff;
+  --color-text-link: #17181c;
 
-  /* Accent (violet #B9A7FF family removed — accent is white) */
-  --color-accent-primary: #ffffff;
-  --color-accent-primary-hover: #f2f2ef;
-  --color-accent-primary-active: #d6d6d1;
-  --color-accent-secondary: #8cbfcb;
-  --color-accent-success: #80c9a0;
-  /* Bright success green for the waitlist confirmation (task-specified). */
-  --color-accent-success-strong: #4ade80;
-  --color-accent-warning: #e7bc78;
-  --color-accent-error: #f08a8a;
+  /* Accent (achromatic identity: ink carries emphasis, color is status) */
+  --color-accent-primary: #17181c;
+  --color-accent-primary-hover: #000000;
+  --color-accent-primary-active: #33353b;
+  --color-accent-secondary: #2f6b78;
+  --color-accent-success: #1f7a4d;
+  /* Deeper success green for the waitlist confirmation (needs 4.5:1 on
+     white; the old bright green fails on a light canvas). */
+  --color-accent-success-strong: #157a4b;
+  --color-accent-warning: #8a5a13;
+  --color-accent-error: #b42318;
 
   /* Borders */
-  --color-border-subtle: #202329;
-  --color-border-default: #30343d;
-  --color-border-strong: #454a55;
-  --color-border-focus: #ffffff;
-  /* Derived: interactive-control edges need >= 3:1 on dark surfaces
-     (WCAG 2.2 AA 1.4.11). Doc default/strong are decorative-only. */
-  --color-border-interactive: #6a7080;
+  --color-border-subtle: #e9eaec;
+  --color-border-default: #dcdde1;
+  --color-border-strong: #c7c8cd;
+  --color-border-focus: #17181c;
+  /* Derived: interactive-control edges need >= 3:1 on white surfaces
+     (WCAG 2.2 AA 1.4.11). Doc subtle/default are decorative-only. */
+  --color-border-interactive: #76777d;
 
   /* Linear stack: Inter Variable, SF Pro Display, system fallbacks. Geist
      Mono remains available as --font-mono for workspace-mock chrome. */
@@ -67,12 +69,12 @@
   --text-5xl--line-height: 1.05;
   --text-6xl: 4rem;
   --text-6xl--line-height: 1.05;
-  --text-hero: clamp(2.5rem, 5vw, 4rem);
+  --text-hero: clamp(2.25rem, 5vw, 3.875rem);
   --text-hero--line-height: 1.04;
-  --text-page: clamp(2.5rem, 5vw, 3.25rem);
+  --text-page: clamp(2.25rem, 4.6vw, 3.5rem);
   --text-page--line-height: 1.05;
-  --text-section: clamp(1.875rem, 3.2vw, 2.5rem);
-  --text-section--line-height: 1.15;
+  --text-section: clamp(1.75rem, 3.4vw, 2.75rem);
+  --text-section--line-height: 1.08;
 
   --radius-xs: 4px;
   --radius-sm: 6px;
@@ -80,27 +82,31 @@
   --radius-lg: 12px;
   --radius-xl: 16px;
   --radius-2xl: 20px;
+  /* Content cards (River: 22–24px white cards on gray bands). */
+  --radius-3xl: 24px;
   --radius-pill: 999px;
 
-  --shadow-subtle: 0 2px 12px rgba(0, 0, 0, 0.16);
-  --shadow-surface: 0 8px 28px rgba(0, 0, 0, 0.22);
-  --shadow-product: 0 20px 60px rgba(0, 0, 0, 0.28);
-  --shadow-focus: 0 0 0 3px rgba(255, 255, 255, 0.32);
-  /* Hero preview: a soft off-white halo outside the frame border, kept
-     restrained so it reads as material depth, not a bright outline.
-     The 0.045 ring and 0.055 spread give just enough luminosity to lift
-     the frame edge without competing with the hero atmospheric glow. */
+  /* Elevation: light-mode shadows — hairline + soft gray cast, no black
+     bloom (River measured window stack for `product`). */
+  --shadow-subtle: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-surface: 0 4px 16px rgba(15, 23, 42, 0.08);
+  --shadow-product:
+    0 0 0 1px rgba(15, 23, 42, 0.05),
+    0 1px 2px rgba(15, 23, 42, 0.05),
+    0 18px 40px -12px rgba(15, 23, 42, 0.18),
+    0 40px 80px -30px rgba(15, 23, 42, 0.16);
+  --shadow-focus: 0 0 0 3px rgba(23, 24, 28, 0.22);
+  /* Hero preview: hairline edge + layered gray depth under the frame. */
   --shadow-hero-preview:
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 0 0 2px rgba(255, 255, 255, 0.03),
-    0 0 36px 6px rgba(255, 255, 255, 0.055),
-    0 28px 80px rgba(0, 0, 0, 0.52),
-    0 8px 32px rgba(0, 0, 0, 0.36);
-  /* Mega-menu dropdown: dark charcoal, diffuse depth shadow. */
+    0 0 0 1px rgba(15, 23, 42, 0.07),
+    0 1px 2px rgba(15, 23, 42, 0.05),
+    0 24px 64px -16px rgba(15, 23, 42, 0.22),
+    0 8px 24px -8px rgba(15, 23, 42, 0.1);
+  /* Mega-menu dropdown: white panel, hairline, River-measured cast. */
   --shadow-mega-menu:
-    0 0 0 1px rgba(255, 255, 255, 0.07),
-    0 8px 48px rgba(0, 0, 0, 0.55),
-    0 2px 12px rgba(0, 0, 0, 0.3);
+    0 0 0 1px rgba(15, 23, 42, 0.05),
+    0 12px 32px rgba(15, 23, 42, 0.14),
+    0 2px 8px rgba(15, 23, 42, 0.06);
 
   --breakpoint-nav: 768px;
 
@@ -108,31 +114,33 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
   --container-hero-max: 1280px;
   --nav-bar-height: 56px;
-  --nav-bar-offset: 12px;
+  --nav-bar-offset: 0px;
   --nav-clearance: calc(var(--nav-bar-height) + var(--nav-bar-offset));
 
   /* Frosted-glass system: one surface language for cards, controls and
-     chrome. Kept low-opacity so the dark UI still reads as dark. */
-  --glass-bg: rgba(255, 255, 255, 0.04);
-  --glass-bg-hover: rgba(255, 255, 255, 0.07);
-  --glass-border: rgba(255, 255, 255, 0.09);
-  --glass-border-hover: rgba(255, 255, 255, 0.18);
+     chrome. On the light canvas glass is white translucency + a hairline
+     ink border, so panels read as paper over the gray bands. */
+  --glass-bg: rgba(255, 255, 255, 0.66);
+  --glass-bg-hover: rgba(255, 255, 255, 0.92);
+  --glass-border: rgba(15, 23, 42, 0.08);
+  --glass-border-hover: rgba(15, 23, 42, 0.16);
   --glass-blur: 16px;
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-  --glass-glow-hover: 0 10px 40px rgba(255, 255, 255, 0.08);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+  --glass-glow-hover: 0 10px 40px rgba(15, 23, 42, 0.1);
   --glass-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --glass-duration: 220ms;
 
-  /* White ambient light: a quiet haze that lifts the dark surfaces. */
-  --glow-white-strong: rgba(255, 255, 255, 0.14);
-  --glow-white-mid: rgba(255, 255, 255, 0.07);
-  --glow-white-soft: rgba(255, 255, 255, 0.035);
-  --glow-fade: rgba(8, 9, 11, 0);
+  /* Pastel ambient light: River's measured blue + peach radials, kept
+     quiet so they read as daylight through the page, not colored blobs. */
+  --glow-white-strong: rgba(178, 202, 245, 0.55);
+  --glow-white-mid: rgba(253, 214, 196, 0.45);
+  --glow-white-soft: rgba(203, 214, 246, 0.3);
+  --glow-fade: rgba(255, 255, 255, 0);
 }
 
 @media (max-width: 767px) {
@@ -142,7 +150,7 @@
 }
 
 html {
-  scroll-padding-top: 88px;
+  scroll-padding-top: 76px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -177,8 +185,9 @@ body {
   overflow-x: clip;
 }
 
-/* Full-page warm haze behind the marketing site. Kept deliberately quiet
-   and bottom-weighted so the hero's atmospheric light reads as the source. */
+/* Full-page pastel haze behind the marketing site. Blue at the top (hero
+   daylight), peach whisper at the right edge — quiet enough that the gray
+   section bands still read as the only surface change. */
 .site-gradient {
   position: absolute;
   inset: 0;
@@ -187,24 +196,24 @@ body {
   background-image:
     radial-gradient(
       80rem 36rem at 50% -8rem,
-      rgba(154, 130, 94, 0.05),
+      rgba(178, 202, 245, 0.22),
       transparent 65%
     ),
     radial-gradient(
       60rem 40rem at 100% 24%,
-      rgba(154, 130, 94, 0.025),
+      rgba(253, 214, 196, 0.12),
       transparent 70%
     ),
     radial-gradient(
       60rem 40rem at 0% 62%,
-      rgba(154, 130, 94, 0.022),
+      rgba(203, 214, 246, 0.1),
       transparent 70%
     ),
     linear-gradient(
       180deg,
-      rgba(154, 130, 94, 0.03) 0%,
-      rgba(154, 130, 94, 0.008) 38%,
-      rgba(154, 130, 94, 0.03) 100%
+      rgba(178, 202, 245, 0.07) 0%,
+      rgba(255, 255, 255, 0) 38%,
+      rgba(253, 214, 196, 0.06) 100%
     );
 }
 
@@ -226,7 +235,7 @@ body {
   background-color: var(--glass-bg);
   background-image: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.05),
+    rgba(255, 255, 255, 0.65),
     rgba(255, 255, 255, 0)
   );
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
@@ -235,86 +244,74 @@ body {
   box-shadow: var(--glass-highlight), var(--glass-shadow);
 }
 
-/* Preview/table frames need a darker pane so their contents stay legible. */
+/* Preview/table frames are solid white window panes (River device frame):
+   opaque so the content inside never shows the band behind it. */
 .glass-frame {
-  background-color: rgba(12, 13, 16, 0.62);
-  background-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.05),
-    rgba(255, 255, 255, 0)
-  );
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  background-color: #ffffff;
+  background-image: none;
   border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  box-shadow:
+    var(--glass-highlight),
+    0 1px 2px rgba(15, 23, 42, 0.05),
+    0 16px 40px -12px rgba(15, 23, 42, 0.18);
 }
 
+/* Full-bleed sticky bar (River): the chrome spans the viewport, the inner
+   container (rendered in the header markup) constrains content to 1248px. */
 .site-nav {
   position: fixed;
   inset-inline: 0;
   top: 0;
   z-index: 50;
-  padding-top: var(--nav-bar-offset);
   pointer-events: none;
 }
 
 .site-nav-rail {
   width: 100%;
-  max-width: var(--container-hero-max);
-  margin-inline: auto;
 }
 
 .site-nav-stack {
-  width: calc(100% - 24px);
-  margin-inline: auto;
-}
-
-@media (min-width: 768px) {
-  .site-nav-rail {
-    padding-inline: 24px;
-  }
-
-  .site-nav-stack {
-    width: 100%;
-  }
-}
-
-.nav-bar {
-  pointer-events: auto;
   width: 100%;
-  max-width: var(--container-hero-max);
-  height: var(--nav-bar-height);
-  margin-inline: auto;
-  border-radius: 14px;
 }
 
 .site-nav-menu {
   max-height: calc(100dvh - var(--nav-clearance) - 20px);
 }
 
-.glass-nav {
-  background-color: var(--glass-bg);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-highlight), var(--glass-shadow);
-  transition:
-    background-color 300ms var(--glass-ease),
-    border-color 300ms var(--glass-ease);
+/* The bar itself: full-bleed, fixed height; content lives in an inner
+   1248px container rendered by the header component. */
+.nav-bar {
+  pointer-events: auto;
+  width: 100%;
+  height: var(--nav-bar-height);
 }
 
+.glass-nav {
+  background-color: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid transparent;
+  box-shadow: none;
+  transition:
+    background-color 300ms var(--glass-ease),
+    border-color 300ms var(--glass-ease),
+    box-shadow 300ms var(--glass-ease);
+}
+
+/* Scroll state: opaque white + hairline (River measured header). */
 .glass-nav[data-scrolled="true"] {
-  background-color: rgba(14, 14, 16, 0.7);
-  border-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.96);
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 /* Full-screen menus and modals use a heavier blur and a more opaque tint.
-   Neutral charcoal base (R≈G≈B) avoids any blue cast. */
+   White paper base so the drawer reads as a sheet over the page. */
 .glass-modal {
-  background-color: rgba(14, 14, 16, 0.88);
+  background-color: rgba(255, 255, 255, 0.94);
   background-image: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.04),
+    rgba(255, 255, 255, 0.6),
     rgba(255, 255, 255, 0)
   );
   -webkit-backdrop-filter: blur(20px) saturate(140%);
@@ -322,21 +319,17 @@ body {
   box-shadow: var(--glass-highlight), var(--glass-shadow);
 }
 
-/* Mega-menu dropdown: neutral dark charcoal glass, no tint. A very dark
-   semi-opaque base so the panel reads almost black against the page,
-   with just enough blur to maintain depth. True neutral charcoal base
-   (R≈G≈B) prevents any blue or warm cast. The shadow token uses
-   --shadow-mega-menu for a diffuse, dark perimeter cast. */
+/* Mega-menu dropdown: white panel, hairline ink edge, soft cast. */
 .glass-mega-menu {
-  background-color: rgba(11, 11, 13, 0.94);
+  background-color: rgba(255, 255, 255, 0.97);
   background-image: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.035) 0%,
+    rgba(255, 255, 255, 0.8) 0%,
     rgba(255, 255, 255, 0) 100%
   );
   -webkit-backdrop-filter: blur(24px) saturate(120%);
   backdrop-filter: blur(24px) saturate(120%);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(15, 23, 42, 0.08);
   box-shadow: var(--shadow-mega-menu);
 }
 
@@ -354,36 +347,36 @@ body {
   background-color: var(--glass-bg);
   background-image: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.05),
+    rgba(255, 255, 255, 0.65),
     rgba(255, 255, 255, 0)
   );
   box-shadow: var(--glass-highlight);
 }
 
+/* Label chip that sits over screenshots/mockups: white paper pill so the
+   label stays readable over any image content. */
 .glass-chip {
-  background-color: rgba(8, 9, 10, 0.62);
-  box-shadow: var(--glass-highlight);
+  background-color: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
 }
 
-/* Footer surface: translucent neutral charcoal with backdrop blur.
-   Sits on the dark page base so the blur has meaningful context.
-   The inset top edge replaces the plain border-t with a glass highlight.
-   No tint — R≈G≈B in the base keeps the surface perceptually neutral. */
+/* Footer surface: light paper band with a hairline top edge. Sits over
+   the page haze, so it stays opaque enough to feel like a floor. */
 .glass-footer {
-  background-color: rgba(11, 11, 13, 0.7);
+  background-color: rgba(250, 250, 251, 0.92);
   -webkit-backdrop-filter: blur(20px) saturate(120%);
   backdrop-filter: blur(20px) saturate(120%);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 -4px 32px rgba(0, 0, 0, 0.2);
+  border-top: 1px solid #e9eaec;
+  box-shadow: 0 -4px 32px rgba(15, 23, 42, 0.05);
 }
 
 .glass-field {
-  background-color: var(--glass-bg);
+  background-color: rgba(255, 255, 255, 0.8);
   background-image: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.05),
+    rgba(255, 255, 255, 0.7),
     rgba(255, 255, 255, 0)
   );
   border: 1px solid var(--glass-border);
@@ -400,8 +393,8 @@ body {
 }
 
 .glass-field:focus-visible {
-  border-color: rgba(255, 255, 255, 0.28);
-  box-shadow: var(--glass-highlight), 0 0 0 3px rgba(255, 255, 255, 0.12);
+  border-color: rgba(15, 23, 42, 0.4);
+  box-shadow: var(--glass-highlight), 0 0 0 3px rgba(23, 24, 28, 0.12);
 }
 
 .glass-interactive {
@@ -420,7 +413,7 @@ body {
     box-shadow:
       var(--glass-highlight),
       var(--glass-glow-hover),
-      0 16px 40px rgba(0, 0, 0, 0.4);
+      0 16px 40px rgba(15, 23, 42, 0.12);
   }
 
   .glass-interactive:active {
@@ -551,7 +544,7 @@ body {
   opacity: 0;
   background: radial-gradient(
     220px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(255, 255, 255, 0.06),
+    rgba(15, 23, 42, 0.05),
     transparent 70%
   );
   transition: opacity 220ms var(--glass-ease);
@@ -579,7 +572,7 @@ body {
   .glass-nav[data-scrolled="true"],
   .glass-field,
   .glass-footer {
-    background-color: rgba(17, 19, 24, 0.92);
+    background-color: rgba(255, 255, 255, 0.97);
     background-image: none;
   }
 }
@@ -622,7 +615,7 @@ body {
 .eyebrow {
   font-size: var(--text-xs);
   line-height: var(--text-xs--line-height);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-text-tertiary);
@@ -631,13 +624,35 @@ body {
 .headline {
   font-weight: 600;
   text-wrap: balance;
+  letter-spacing: -0.02em;
+}
+
+/* River-measured heading tracking, keyed on the heading role so the
+   inline letterSpacing styles in pages can be deleted. */
+.headline.text-hero {
+  letter-spacing: -0.036em;
+}
+
+.headline.text-page {
+  letter-spacing: -0.03em;
+}
+
+.headline.text-section {
+  letter-spacing: -0.032em;
 }
 
 .lede {
   color: var(--color-text-secondary);
-  font-size: var(--text-xl);
-  line-height: var(--text-xl--line-height);
+  font-size: clamp(1.0625rem, 1.35vw, 1.1875rem);
+  line-height: 1.5;
+  letter-spacing: -0.012em;
   text-wrap: pretty;
+}
+
+/* Section vertical rhythm (River: clamp(80px,9vw,128px), tuned one step
+   tighter for Splic's denser content). Applies padding-block only. */
+.section-pad {
+  padding-block: clamp(72px, 9vw, 120px);
 }
 
 .btn {
@@ -647,7 +662,7 @@ body {
   gap: 8px;
   min-height: 40px;
   padding: 0 16px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   font-size: var(--text-md);
   line-height: 1;
   font-weight: 500;
@@ -667,7 +682,7 @@ body {
   }
 }
 
-/* Linear nav CTA: compact pill. */
+/* Nav CTA: compact pill (River: 36px nav pill). */
 .btn-sm {
   min-height: 32px;
   padding: 0 14px;
@@ -676,9 +691,13 @@ body {
   gap: 6px;
 }
 
+/* Hero/large CTAs (River measured: 48px tall, 24px side padding). */
 .btn-lg {
   min-height: 48px;
-  padding: 0 20px;
+  padding: 0 24px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 /* Navbar CTA: standard shape, slightly shorter than the md button. */
@@ -686,7 +705,7 @@ body {
   min-height: 36px;
 }
 
-/* Primary: off-white surface, dark label. Violet is not the button color. */
+/* Primary: ink pill, white label. Accent is never a hue. */
 .btn-primary {
   background: var(--color-surface-inverse);
   color: var(--color-text-inverse);
@@ -695,51 +714,46 @@ body {
 
 @media (hover: hover) and (pointer: fine) {
   .btn-primary:hover {
-    background: #e4e4df;
-    border-color: #e4e4df;
+    background: var(--color-accent-primary-hover);
+    border-color: var(--color-accent-primary-hover);
     translate: 0 -2px;
-    box-shadow: 0 8px 28px rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
   }
 }
 
 .btn-primary:active {
-  background: #d6d6d1;
-  border-color: #d6d6d1;
+  background: var(--color-accent-primary-active);
+  border-color: var(--color-accent-primary-active);
   translate: 0 0;
-  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
 }
 
-/* Secondary/outline: glass tokens without a second backdrop blur (these
-   often sit inside glass cards, and a second blur would stack). */
+/* Secondary/outline: gray fill pill (River measured: #f5f5f7 → #e8e8ed).
+   No backdrop blur — these often sit inside glass cards. */
 .btn-secondary,
 .btn-hero-secondary {
-  background-color: var(--glass-bg);
-  background-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.05),
-    rgba(255, 255, 255, 0)
-  );
+  background-color: var(--color-surface-raised);
+  background-image: none;
   color: var(--color-text-primary);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  border: 1px solid var(--color-border-default);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .btn-secondary:active,
 .btn-hero-secondary:active {
   translate: 0 0;
-  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .btn-secondary:hover,
   .btn-hero-secondary:hover {
-    background-color: var(--glass-bg-hover);
-    border-color: var(--glass-border-hover);
-    translate: 0 -3px;
+    background-color: var(--color-surface-interactive);
+    border-color: var(--color-border-strong);
+    translate: 0 -2px;
     box-shadow:
-      var(--glass-highlight),
-      var(--glass-glow-hover),
-      0 16px 40px rgba(0, 0, 0, 0.4);
+      0 6px 16px rgba(15, 23, 42, 0.1),
+      0 1px 2px rgba(15, 23, 42, 0.04);
   }
 }
 
@@ -751,7 +765,7 @@ body {
 }
 
 .btn-ghost:hover {
-  color: var(--color-text-link);
+  background: color-mix(in srgb, currentColor 7%, transparent);
 }
 
 /* Disabled stays readable: visible surface + legible label, no fade. */
@@ -782,9 +796,9 @@ body {
   transform: none;
 }
 
-/* /early-access keeps the whole screen violet-free: the site-wide violet
-   :focus-visible ring is overridden with a near-white one for everything
-   inside the page (fields, links). Placed before .btn-auth so the button's
+/* /early-access keeps the whole screen hue-free: the site-wide ink
+   :focus-visible ring is reinforced for everything inside the page
+   (fields, links). Placed before .btn-auth so the button's
    two-state monochrome rings below still win. */
 .early-access :focus-visible {
   outline-color: var(--color-text-primary);
@@ -797,58 +811,56 @@ body {
   outline: none;
 }
 
-/* Auth provider buttons: black glass (translucent black + backdrop blur)
-   with a neutral light border — no drop shadows, no glow, no blue tint.
-   Hover inverts the surface to pure white with a near-black label; the
-   focus ring stays monochrome (currentColor) instead of the site-wide
-   violet, keeping this page's controls strictly neutral. */
+/* Auth provider buttons: white pill with an ink hairline — quiet on the
+   light auth canvas. Hover deepens to the elevated gray; the focus ring
+   stays monochrome (currentColor) in both states. */
 .btn-auth {
-  background-color: rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background-color: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   color: var(--color-text-primary);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: none;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
   cursor: pointer;
   translate: 0 0;
 }
 
 /* Smooth transition comes from the shared .btn transition tokens; the lift
-   matches .btn-secondary's glass hover (no shadow/glow — kept flat). */
+   matches .btn-secondary's hover (kept flat, no glow). */
 .btn-auth:hover {
-  background-color: #ffffff;
-  border-color: #ffffff;
-  color: #08090b;
-  box-shadow: none;
-  translate: 0 -3px;
+  background-color: #f1f2f4;
+  border-color: rgba(15, 23, 42, 0.24);
+  color: var(--color-text-primary);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  translate: 0 -2px;
 }
 
 .btn-auth:active {
-  background-color: #e4e4df;
-  border-color: #e4e4df;
-  color: #08090b;
+  background-color: #e8e8ed;
+  border-color: rgba(15, 23, 42, 0.3);
+  color: var(--color-text-primary);
   box-shadow: none;
   translate: 0 0;
 }
 
-/* Neutral focus treatment: confirmable in both states — near-white ring on
-   the dark surface, near-black ring on the white hover surface. */
+/* Neutral focus treatment: confirmable in both states — ink ring on the
+   white surface, ink ring on the hovered gray surface. */
 .btn-auth:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
 
 .btn-auth:hover:focus-visible {
-  outline: 2px solid #08090b;
+  outline: 2px solid var(--color-text-primary);
   outline-offset: 2px;
 }
 
-/* Neutral (blue-free) disabled state. */
+/* Neutral (hue-free) disabled state. */
 .btn-auth[aria-disabled="true"],
 .btn-auth:disabled {
-  background-color: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.14);
-  color: #9a9a9a;
+  background-color: rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: var(--color-text-secondary);
   box-shadow: none;
   cursor: not-allowed;
   translate: none;
@@ -857,9 +869,9 @@ body {
 
 .btn-auth[aria-disabled="true"]:hover,
 .btn-auth:disabled:hover {
-  background-color: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.14);
-  color: #9a9a9a;
+  background-color: rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: var(--color-text-secondary);
   translate: none;
 }
 
@@ -882,11 +894,13 @@ body {
 
 /* Disabled keeps the honest readable state from .btn / .btn-secondary. */
 
+/* River-measured nav link: 14px / 500, gray → ink on hover. */
 .nav-link {
   position: relative;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1;
   font-weight: 500;
+  letter-spacing: -0.005em;
   color: var(--color-text-secondary);
   transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
 }
@@ -1113,4 +1127,83 @@ body {
   .btn-auth:hover {
     translate: none;
   }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Dark scope                                                              */
+/* ---------------------------------------------------------------------- */
+
+/* Two surfaces intentionally keep the original dark palette: the Console
+   preview (`[data-theme="dark"]` on the console shell) and the in-page
+   editor mock (`[data-theme="dark"]` on the WorkspaceMock root). Because
+   every Tailwind utility resolves through var(--color-*), re-declaring the
+   tokens on the scoped element restyles its whole subtree back to the
+   dark system — no duplicated utility sets, no second stylesheet.
+   Must stay AFTER the @theme import: declarations on the element itself
+   always beat values inherited from :root. */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --color-surface-base: #08090a;
+  --color-surface-primary: #0c0d10;
+  --color-surface-raised: #121419;
+  --color-surface-elevated: #181b21;
+  --color-surface-interactive: #20242b;
+  --color-surface-inverse: #f2f2ef;
+
+  /* Text */
+  --color-text-primary: #f7f8f8;
+  --color-text-secondary: #8a8f98;
+  --color-text-tertiary: #7e828c;
+  --color-text-inverse: #101115;
+  --color-text-link: #ffffff;
+
+  /* Accent (white carries emphasis on dark) */
+  --color-accent-primary: #ffffff;
+  --color-accent-primary-hover: #f2f2ef;
+  --color-accent-primary-active: #d6d6d1;
+  --color-accent-secondary: #8cbfcb;
+  --color-accent-success: #80c9a0;
+  --color-accent-success-strong: #4ade80;
+  --color-accent-warning: #e7bc78;
+  --color-accent-error: #f08a8a;
+
+  /* Borders */
+  --color-border-subtle: #202329;
+  --color-border-default: #30343d;
+  --color-border-strong: #454a55;
+  --color-border-focus: #ffffff;
+  --color-border-interactive: #6a7080;
+
+  /* Elevation (dark system) */
+  --shadow-subtle: 0 2px 12px rgba(0, 0, 0, 0.16);
+  --shadow-surface: 0 8px 28px rgba(0, 0, 0, 0.22);
+  --shadow-product: 0 20px 60px rgba(0, 0, 0, 0.28);
+  --shadow-focus: 0 0 0 3px rgba(255, 255, 255, 0.32);
+  --shadow-hero-preview:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 0 0 2px rgba(255, 255, 255, 0.03),
+    0 0 36px 6px rgba(255, 255, 255, 0.055),
+    0 28px 80px rgba(0, 0, 0, 0.52),
+    0 8px 32px rgba(0, 0, 0, 0.36);
+  --shadow-mega-menu:
+    0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 8px 48px rgba(0, 0, 0, 0.55),
+    0 2px 12px rgba(0, 0, 0, 0.3);
+
+  /* Frosted-glass system (dark) */
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-bg-hover: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-border-hover: rgba(255, 255, 255, 0.18);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --glass-glow-hover: 0 10px 40px rgba(255, 255, 255, 0.08);
+
+  /* Ambient light (white haze) */
+  --glow-white-strong: rgba(255, 255, 255, 0.14);
+  --glow-white-mid: rgba(255, 255, 255, 0.07);
+  --glow-white-soft: rgba(255, 255, 255, 0.035);
+  --glow-fade: rgba(8, 9, 11, 0);
 }

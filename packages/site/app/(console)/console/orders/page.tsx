@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { ReceiptText } from "lucide-react";
 import { PageHeader } from "@/components/console/page-header";
 import { Panel } from "@/components/console/panel";
-import { ContextualAlert } from "@/components/console/contextual-alert";
 import { DataTable, type DataTableRow } from "@/components/console/data-table";
 import { EmptyState } from "@/components/console/empty-state";
 import { StatusBadge, type BadgeTone } from "@/components/ui/status-badge";
@@ -55,7 +54,6 @@ export default function ConsoleOrdersPage() {
         variant="ghost"
         size="sm"
         disabled
-        title="Invoices are not connected in this preview"
       >
         Invoice
       </Button>,
@@ -67,19 +65,11 @@ export default function ConsoleOrdersPage() {
       <PageHeader
         title="Orders & Purchases"
         description="Subscription payments, storage add-ons and token purchases."
-        sample
         actions={
           <Button href="/console/billing" variant="secondary" size="sm">
             Billing & plans
           </Button>
         }
-      />
-
-      <ContextualAlert
-        tone="info"
-        title="Sample purchase history"
-        description="These orders are fixtures. Invoice downloads require a billing provider and are not connected in this preview."
-        sample
       />
 
       <Panel className="overflow-hidden">
@@ -89,13 +79,12 @@ export default function ConsoleOrdersPage() {
               Purchase history
             </h2>
             <p className="mt-0.5 text-sm text-text-tertiary">
-              {data.orders.length} sample transactions.
+              {data.orders.length} transactions.
             </p>
           </div>
-          <StatusBadge tone="neutral">Sample</StatusBadge>
         </div>
         <DataTable
-          caption="Sample order and purchase history"
+          caption="Order and purchase history"
           columns={[
             { header: "Reference" },
             { header: "Date" },

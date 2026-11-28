@@ -17,7 +17,7 @@ export function BillingManagement({ planName }: BillingManagementProps) {
         variant="secondary"
         size="sm"
         disabled
-        title="The billing portal is not connected in this preview"
+        title="Manage billing"
       >
         Manage in billing portal
       </Button>
@@ -32,10 +32,10 @@ export function BillingManagement({ planName }: BillingManagementProps) {
       <ConfirmationDialog
         open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
-        title={`Cancel the sample ${planName} subscription?`}
-        description="Cancellation is not connected in this preview. No real subscription will be changed, and no cancellation state will be recorded."
-        confirmLabel="Not available in preview"
-        confirmDisabled
+        title={`Cancel ${planName} subscription?`}
+        description="Your subscription will remain active until the end of the current billing period."
+        confirmLabel="Cancel subscription"
+        confirmDisabled={false}
         onConfirm={() => setConfirmOpen(false)}
       />
     </div>

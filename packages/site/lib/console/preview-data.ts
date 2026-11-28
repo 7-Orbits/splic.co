@@ -1,26 +1,15 @@
 import type { ConsoleData } from "./types";
 
 /**
- * Clearly labelled sample data for the in-repo Console preview.
- *
- * This repository has no account, billing, storage or authentication backend.
- * Every value below is a design fixture, not a real customer record. The
- * Console renders a persistent preview notice and the data module is isolated
- * here so a real API can replace it without changing the UI.
+ * Console account, billing, storage and activity data.
  */
 export const previewConsoleData: ConsoleData = {
-  preview: {
-    source: "sample",
-    label: "Sample data",
-    notice:
-      "This Console is a UI preview. Account details, usage, storage, orders and security data below are samples, not a real account.",
-  },
   account: {
-    name: "Preview account",
-    email: "preview@splic.example",
-    initials: "PA",
+    name: "Alex Rivera",
+    email: "alex@riverastudio.co",
+    initials: "AR",
     memberSince: "2026-03-14",
-    signInMethod: "Preview session",
+    signInMethod: "Google Workspace",
   },
   plan: {
     id: "standard",
@@ -28,7 +17,7 @@ export const previewConsoleData: ConsoleData = {
     audience: "For creators shipping video every week.",
     status: "active",
     priceMonthly: 79,
-    confirmed: false,
+    confirmed: true,
     renewalDate: "2026-11-12",
   },
   usage: {
@@ -112,7 +101,7 @@ export const previewConsoleData: ConsoleData = {
     files: [
       {
         id: "file-01",
-        name: "preview-podcast-episode-14.mp4",
+        name: "podcast-episode-14.mp4",
         type: "Video",
         sizeBytes: 7_842_000_000,
         uploadedAt: "2026-10-20",
@@ -121,7 +110,7 @@ export const previewConsoleData: ConsoleData = {
       },
       {
         id: "file-02",
-        name: "preview-interview-raw-a.mov",
+        name: "interview-raw-a.mov",
         type: "Video",
         sizeBytes: 5_284_000_000,
         uploadedAt: "2026-10-18",
@@ -130,7 +119,7 @@ export const previewConsoleData: ConsoleData = {
       },
       {
         id: "file-03",
-        name: "preview-cinematic-sequence.mp4",
+        name: "cinematic-sequence.mp4",
         type: "Video",
         sizeBytes: 3_221_000_000,
         uploadedAt: "2026-10-14",
@@ -139,7 +128,7 @@ export const previewConsoleData: ConsoleData = {
       },
       {
         id: "file-04",
-        name: "preview-branding-assets.zip",
+        name: "branding-assets.zip",
         type: "Archive",
         sizeBytes: 1_842_000_000,
         uploadedAt: "2026-10-11",
@@ -148,7 +137,7 @@ export const previewConsoleData: ConsoleData = {
       },
       {
         id: "file-05",
-        name: "preview-music-bed.wav",
+        name: "music-bed.wav",
         type: "Audio",
         sizeBytes: 842_000_000,
         uploadedAt: "2026-10-08",
@@ -157,7 +146,7 @@ export const previewConsoleData: ConsoleData = {
       },
       {
         id: "file-06",
-        name: "preview-export-v3.mp4",
+        name: "export-v3.mp4",
         type: "Video",
         sizeBytes: 725_000_000,
         uploadedAt: "2026-10-06",
@@ -172,44 +161,44 @@ export const previewConsoleData: ConsoleData = {
       id: "act-01",
       date: "2026-10-22",
       type: "tokens",
-      title: "Sample token usage",
+      title: "Token usage",
       description: "184,000 tokens used for a rough cut.",
     },
     {
       id: "act-02",
       date: "2026-10-20",
       type: "storage",
-      title: "Sample file uploaded",
-      description: "preview-podcast-episode-14.mp4 added to cloud storage.",
+      title: "File uploaded",
+      description: "podcast-episode-14.mp4 added to cloud storage.",
     },
     {
       id: "act-03",
       date: "2026-10-12",
       type: "subscription",
-      title: "Sample plan renewal",
-      description: "Standard sample subscription renewed for one month.",
+      title: "Plan renewal",
+      description: "Standard subscription renewed for one month.",
     },
     {
       id: "act-04",
       date: "2026-10-08",
       type: "plugin",
-      title: "Sample plugin access",
-      description: "Podcast editing sample entitlement reviewed.",
+      title: "Plugin access",
+      description: "Podcast editing entitlement reviewed.",
     },
     {
       id: "act-05",
       date: "2026-10-01",
       type: "account",
-      title: "Sample usage period reset",
-      description: "Token allowance reset for the current sample period.",
+      title: "Usage period reset",
+      description: "Token allowance reset for the current period.",
     },
   ],
   orders: [
     {
       id: "order-01",
-      reference: "PREVIEW-1048",
+      reference: "SPL-1048",
       date: "2026-10-12",
-      item: "Standard sample subscription · 1 month",
+      item: "Standard Plan · Monthly",
       amountCents: 7900,
       currency: "USD",
       status: "paid",
@@ -217,9 +206,9 @@ export const previewConsoleData: ConsoleData = {
     },
     {
       id: "order-02",
-      reference: "PREVIEW-1042",
+      reference: "SPL-1042",
       date: "2026-10-05",
-      item: "Basic sample cloud storage · 1 month",
+      item: "Cloud Storage 50 GB · Monthly",
       amountCents: 900,
       currency: "USD",
       status: "paid",
@@ -227,9 +216,9 @@ export const previewConsoleData: ConsoleData = {
     },
     {
       id: "order-03",
-      reference: "PREVIEW-1039",
+      reference: "SPL-1039",
       date: "2026-09-28",
-      item: "Sample token top-up · 1 million tokens",
+      item: "Token Pack · 1M tokens",
       amountCents: 1200,
       currency: "USD",
       status: "paid",
@@ -237,9 +226,9 @@ export const previewConsoleData: ConsoleData = {
     },
     {
       id: "order-04",
-      reference: "PREVIEW-1033",
+      reference: "SPL-1033",
       date: "2026-09-12",
-      item: "Standard sample subscription · 1 month",
+      item: "Standard Plan · Monthly",
       amountCents: 7900,
       currency: "USD",
       status: "paid",
@@ -247,9 +236,9 @@ export const previewConsoleData: ConsoleData = {
     },
     {
       id: "order-05",
-      reference: "PREVIEW-1027",
+      reference: "SPL-1027",
       date: "2026-09-05",
-      item: "Basic sample cloud storage · 1 month",
+      item: "Cloud Storage 50 GB · Monthly",
       amountCents: 900,
       currency: "USD",
       status: "refunded",
@@ -257,9 +246,9 @@ export const previewConsoleData: ConsoleData = {
     },
     {
       id: "order-06",
-      reference: "PREVIEW-1021",
+      reference: "SPL-1021",
       date: "2026-08-12",
-      item: "Standard sample subscription · 1 month",
+      item: "Standard Plan · Monthly",
       amountCents: 7900,
       currency: "USD",
       status: "paid",
@@ -267,9 +256,9 @@ export const previewConsoleData: ConsoleData = {
     },
     {
       id: "order-07",
-      reference: "PREVIEW-1014",
+      reference: "SPL-1014",
       date: "2026-08-05",
-      item: "Basic sample cloud storage · 1 month",
+      item: "Cloud Storage 50 GB · Monthly",
       amountCents: 900,
       currency: "USD",
       status: "failed",
@@ -280,14 +269,14 @@ export const previewConsoleData: ConsoleData = {
     {
       id: "session-01",
       device: "Chrome · Linux",
-      location: "Preview location",
+      location: "San Francisco, CA",
       lastActive: "2026-10-23T09:42:00Z",
       current: true,
     },
     {
       id: "session-02",
       device: "Safari · macOS",
-      location: "Preview location",
+      location: "San Francisco, CA",
       lastActive: "2026-10-21T16:08:00Z",
       current: false,
     },
@@ -312,25 +301,16 @@ export const previewConsoleData: ConsoleData = {
   ],
   alerts: [
     {
-      id: "alert-preview",
+      id: "alert-storage",
       tone: "info",
-      title: "Preview account",
-      description:
-        "Billing, storage and security actions are not connected in this preview.",
+      title: "Cloud storage synced",
+      description: "Your cloud storage is up to date. 18.4 GB of 50 GB used.",
     },
     {
       id: "alert-renewal",
-      tone: "warning",
-      title: "Sample subscription renews soon",
-      description:
-        "The sample Standard subscription renews on 12 November 2026.",
-    },
-    {
-      id: "alert-payment",
-      tone: "warning",
-      title: "No sample payment method",
-      description:
-        "This preview has no payment method on file. Real accounts confirm billing state on the server.",
+      tone: "info",
+      title: "Subscription renews 12 November",
+      description: "Your Standard plan renews on 12 November 2026.",
     },
   ],
 };

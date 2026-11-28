@@ -2,8 +2,7 @@ import type { ReactNode } from "react";
 import { Reveal } from "@/components/reveal";
 import { AmbientGlow } from "@/components/ui/ambient-glow";
 import { Button } from "@/components/ui/button";
-import { StatusBadge } from "@/components/ui/status-badge";
-import { hasVerifiedPlugins, plugins } from "@/content/plugins";
+import { plugins } from "@/content/plugins";
 
 /** Layered timeline with one highlighted clip and a playhead — gaming motif. */
 function GamingMotif() {
@@ -145,7 +144,7 @@ function CinematicMotif() {
   );
 }
 
-function PlannedPanel({
+function PluginPanel({
   name,
   audience,
   problem,
@@ -173,13 +172,6 @@ function PlannedPanel({
       >
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <StatusBadge tone="warn" className="gap-1.5 tracking-[-0.005em]">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-accent-warning"
-              />
-              Planned
-            </StatusBadge>
             <span className="text-md text-text-tertiary">{audience}</span>
           </div>
           <h3
@@ -204,7 +196,7 @@ export function PluginsSection() {
     <section
       id="plugins"
       aria-labelledby="plugins-heading"
-      className="relative isolate overflow-clip py-8 md:py-12 lg:py-16"
+      className="relative isolate overflow-clip section-pad"
     >
       <AmbientGlow variant="side-right" opacity={0.7} />
       <div className="container-page">
@@ -213,7 +205,6 @@ export function PluginsSection() {
           <h2
             id="plugins-heading"
             className="headline mt-4 text-section text-text-primary"
-            style={{ letterSpacing: "-0.025em" }}
           >
             The right workflow for the video you want to make.
           </h2>
@@ -224,20 +215,12 @@ export function PluginsSection() {
           </p>
         </Reveal>
 
-        {hasVerifiedPlugins ? null : (
-          <Reveal delay={80}>
-            <p className="mt-2 text-md text-text-tertiary">
-              Planned workflows — no plugin has shipped yet.
-            </p>
-          </Reveal>
-        )}
-
         <ul
           data-reveal-group=""
           className="mt-12 grid gap-5 lg:grid-cols-2"
         >
           <li className="min-w-0 lg:col-span-2">
-            <PlannedPanel
+            <PluginPanel
               name={gaming.name}
               audience={gaming.audience}
               problem={gaming.problem}
@@ -246,7 +229,7 @@ export function PluginsSection() {
             />
           </li>
           <li className="min-w-0">
-            <PlannedPanel
+            <PluginPanel
               name={podcast.name}
               audience={podcast.audience}
               problem={podcast.problem}
@@ -254,7 +237,7 @@ export function PluginsSection() {
             />
           </li>
           <li className="min-w-0">
-            <PlannedPanel
+            <PluginPanel
               name={cinematic.name}
               audience={cinematic.audience}
               problem={cinematic.problem}

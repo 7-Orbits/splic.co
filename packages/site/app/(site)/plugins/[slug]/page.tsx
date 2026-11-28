@@ -17,7 +17,6 @@ const toneByStatus: Record<PluginStatus, BadgeTone> = {
   free: "ok",
   included: "accent",
   premium: "info",
-  planned: "warn",
   unavailable: "error",
 };
 
@@ -59,12 +58,29 @@ export default async function PluginDetailPage({ params }: PluginDetailProps) {
         return { label: "View plans", href: "/pricing", disabled: false };
       case "premium":
         return { label: "View pricing", href: "/pricing", disabled: false };
-      case "planned":
       case "unavailable":
       default:
         return null;
     }
   })();
+
+  // Alternating bands: hero is white, each present content section toggles.
+  // Indices are derived from which optional sections exist, so the pattern
+  // stays deterministic without mutating state during render.
+  const hasPreview = Boolean(plugin.previewSrc);
+  const hasExample =
+    plugin.capabilitiesVerified && Boolean(plugin.examplePrompt);
+  const hasRelated = related.length > 0;
+  const bandAt = (index: number) =>
+    index % 2 === 0 ? "bg-surface-raised" : "";
+  const previewIndex = hasPreview ? 0 : -1;
+  const exampleIndex = hasPreview ? 1 : 0;
+  const accessIndex = (hasPreview ? 1 : 0) + (hasExample ? 1 : 0);
+  const relatedIndex = accessIndex + 1;
+  const previewBand = hasPreview ? bandAt(previewIndex) : "";
+  const exampleBand = hasExample ? bandAt(exampleIndex) : "";
+  const accessBand = bandAt(accessIndex);
+  const relatedBand = hasRelated ? bandAt(relatedIndex) : "";
 
   return (
     <main id="main" className="flex-1">
@@ -96,7 +112,6 @@ export default async function PluginDetailPage({ params }: PluginDetailProps) {
               <h1
                 id="plugin-heading"
                 className="headline mt-4 text-page text-text-primary"
-                style={{ letterSpacing: "-0.03em" }}
               >
                 {plugin.name}
               </h1>
@@ -114,30 +129,24 @@ export default async function PluginDetailPage({ params }: PluginDetailProps) {
                   {primaryAction.label}
                 </Button>
               ) : (
-                <Button size="lg" aria-disabled="true" disabled>
-                  Coming soon
+                <Button href="/download" size="lg">
+                  Download Splic
                 </Button>
               )}
             </div>
           </div>
-          {!primaryAction ? (
-            <p className="mt-4 text-md text-text-tertiary">
-              This workflow hasn&apos;t shipped yet. There is nothing to
-              install or purchase.
-            </p>
-          ) : null}
         </div>
       </section>
 
       {plugin.previewSrc ? (
         <section
-          aria-label="Plugin preview"
-          className="py-8 md:py-12 lg:py-16"
+          aria-label="Plugin interface"
+          className={`section-pad ${previewBand}`}
         >
           <div className="container-page">
             <ScreenshotFrame
               src={plugin.previewSrc}
-              alt={plugin.previewAlt ?? `${plugin.name} preview`}
+              alt={plugin.previewAlt ?? `${plugin.name} workflow`}
               aspect="16 / 10"
             />
           </div>
@@ -148,18 +157,17 @@ export default async function PluginDetailPage({ params }: PluginDetailProps) {
         <section
           id="example"
           aria-labelledby="example-heading"
-          className="py-8 md:py-12 lg:py-16"
+          className={`section-pad ${exampleBand}`}
         >
           <div className="container-page">
             <div data-reveal="" className="max-w-[640px]">
               <h2
                 id="example-heading"
                 className="headline text-section text-text-primary"
-                style={{ letterSpacing: "-0.025em" }}
               >
                 Example workflow
               </h2>
-              <blockquote className="glass mt-6 rounded-lg px-4 py-3 text-md text-text-primary">
+              <blockquote className="glass mt-6 rounded-2xl px-4 py-3 text-md text-text-primary">
                 “{plugin.examplePrompt}”
               </blockquote>
               {plugin.exampleOutcome ? (
@@ -173,31 +181,28 @@ export default async function PluginDetailPage({ params }: PluginDetailProps) {
       <section
         id="access"
         aria-labelledby="access-heading"
-        className="py-8 md:py-12 lg:py-16"
+        className={`section-pad ${accessBand}`}
       >
         <div className="container-page">
           <div data-reveal="" className="max-w-[640px]">
             <h2
               id="access-heading"
               className="headline text-section text-text-primary"
-              style={{ letterSpacing: "-0.025em" }}
             >
               Access
             </h2>
             <p className="lede mt-5">
-              {plugin.status === "planned"
-                ? "This plugin hasn't been released. When it ships, access details — free, included with a plan, or premium — will be listed here."
-                : plugin.status === "free"
-                  ? "Available in Splic."
-                  : plugin.status === "included"
-                    ? "Included with a paid editing plan. See Pricing for which plans qualify."
-                    : plugin.status === "premium"
-                      ? `Premium plugin${
-                          plugin.priceMonthly !== undefined
-                            ? ` — $${plugin.priceMonthly}/month`
-                            : ""
-                        }. Requirements and purchase options are confirmed at launch.`
-                      : "Currently unavailable."}
+              {plugin.status === "free"
+                ? "Available in Splic."
+                : plugin.status === "included"
+                  ? "Included with a paid editing plan. See Pricing for which plans qualify."
+                  : plugin.status === "premium"
+                    ? `Premium plugin${
+                        plugin.priceMonthly !== undefined
+                          ? ` — $${plugin.priceMonthly}/month`
+                          : ""
+                      }. Purchase directly or upgrade your plan.`
+                    : "Currently unavailable."}
             </p>
           </div>
         </div>
@@ -206,14 +211,13 @@ export default async function PluginDetailPage({ params }: PluginDetailProps) {
       {related.length > 0 ? (
         <section
           aria-labelledby="related-heading"
-          className="py-8 md:py-12 lg:py-16"
+          className={`section-pad ${relatedBand}`}
         >
           <div className="container-page">
             <h2
               id="related-heading"
               data-reveal=""
               className="headline text-section text-text-primary"
-              style={{ letterSpacing: "-0.025em" }}
             >
               Related plugins
             </h2>

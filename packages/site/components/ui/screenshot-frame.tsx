@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 
 interface ScreenshotFrameProps {
-  /** Image source. When omitted, renders the illustrative placeholder. */
+  /** Image source. When omitted, renders default workspace chrome. */
   src?: string;
   alt?: string;
   width?: number;
@@ -10,7 +10,7 @@ interface ScreenshotFrameProps {
   /** Load eagerly (hero / above the fold). */
   priority?: boolean;
   caption?: ReactNode;
-  /** Visible status label, e.g. "Illustrative". */
+  /** Visible label. */
   label?: string;
   /** Custom children rendered inside the frame (mockups, diagrams). */
   children?: ReactNode;
@@ -22,7 +22,7 @@ interface ScreenshotFrameProps {
 /**
  * Screenshot container: 1px border, 14px radius, frame shadow, reserved
  * aspect ratio. When no `src` and no `children` are provided it renders an
- * inset placeholder with a visible label — never a blank frame.
+ * inset frame with a visible label — never a blank frame.
  */
 export function ScreenshotFrame({
   src,
@@ -60,7 +60,7 @@ export function ScreenshotFrame({
           children ?? (
             <div className="flex h-full min-h-[200px] w-full items-center justify-center p-8">
               <p className="text-md uppercase tracking-[0.14em] text-text-tertiary">
-                Screenshot coming soon
+                Splic Workspace
               </p>
             </div>
           )

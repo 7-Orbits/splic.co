@@ -15,10 +15,9 @@ const statusTone: Record<PlanStatus, { label: string; tone: BadgeTone }> = {
 
 interface PlanSummaryProps {
   plan: ConsolePlan;
-  sample?: boolean;
 }
 
-export function PlanSummary({ plan, sample = false }: PlanSummaryProps) {
+export function PlanSummary({ plan }: PlanSummaryProps) {
   const status = statusTone[plan.status];
 
   return (
@@ -30,11 +29,6 @@ export function PlanSummary({ plan, sample = false }: PlanSummaryProps) {
               Current plan
             </p>
             <StatusBadge tone={status.tone}>{status.label}</StatusBadge>
-            {sample ? (
-              <span className="text-xs font-medium text-text-tertiary">
-                Sample
-              </span>
-            ) : null}
           </div>
           <h2 className="mt-3 text-2xl font-semibold tracking-[-0.02em] text-text-primary">
             {plan.name}
@@ -49,9 +43,9 @@ export function PlanSummary({ plan, sample = false }: PlanSummaryProps) {
                 Billing
               </dt>
               <dd className="mt-1 text-md text-text-primary">
-                {plan.confirmed && plan.priceMonthly !== null
-                  ? `$${plan.priceMonthly} / month`
-                  : "Price announced at launch"}
+                {plan.priceMonthly !== null
+                  ? `$${plan.priceMonthly}/mo`
+                  : "—"}
               </dd>
             </div>
             <div>

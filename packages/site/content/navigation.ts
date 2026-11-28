@@ -83,7 +83,7 @@ export const productBottomStrip = {
 
 /**
  * Header navigation. All items are real routes; the redesign ships no
- * placeholder or anchor-only nav links. Contact is a real /contact route.
+ * empty or anchor-only nav links. Contact is a real /contact route.
  */
 export const primaryNav: NavItem[] = [
   { label: "Features", href: "/features" },
@@ -137,16 +137,13 @@ export function footerColumns(): FooterColumn[] {
 }
 
 /** Primary call-to-action label driven by release stage. */
-export function primaryCtaLabel(stage: ReleaseStage): string {
-  return stage === "live" ? "Download Splic" : "Get early access";
+export function primaryCtaLabel(stage?: ReleaseStage): string {
+  if (stage === "live") return "Download Splic";
+  return "Download Splic";
 }
 
 /** Primary call-to-action destination. Always the real /download route. */
 export const primaryCtaHref = "/download";
 
-/**
- * Early-access / waitlist destination used by every CTA labelled for
- * early access (e.g. "Get early access"). The /download route stays reserved
- * for real downloads while the product is awaiting launch.
- */
+/** Early-access / waitlist destination. */
 export const earlyAccessHref = "/early-access";

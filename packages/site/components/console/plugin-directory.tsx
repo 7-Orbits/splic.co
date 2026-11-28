@@ -19,7 +19,6 @@ const toneByAccess: Record<AccessState, BadgeTone> = {
   included: "accent",
   purchased: "accent",
   premium: "info",
-  planned: "warn",
   unavailable: "error",
 };
 
@@ -28,11 +27,10 @@ const accessLabels: Record<AccessState, string> = {
   purchased: "Purchased",
 };
 
-type FilterId = "all" | "planned" | "included" | "purchased" | "locked";
+type FilterId = "all" | "included" | "purchased" | "locked";
 
 const filters: Array<{ id: FilterId; label: string }> = [
   { id: "all", label: "All" },
-  { id: "planned", label: "Planned" },
   { id: "included", label: "Included" },
   { id: "purchased", label: "Purchased" },
   { id: "locked", label: "Locked" },
@@ -166,13 +164,11 @@ export function PluginDirectory({
               </p>
               <div className="mt-4 flex items-center justify-between gap-3 border-t border-border-subtle pt-3.5">
                 <p className="text-xs text-text-tertiary">
-                  {access === "planned"
-                    ? "Not released yet"
-                    : access === "included" || access === "purchased"
-                      ? "Install from the desktop app"
-                      : access === "free"
-                        ? "Free with Splic"
-                        : "Access details at launch"}
+                  {access === "included" || access === "purchased"
+                    ? "Install from the desktop app"
+                    : access === "free"
+                      ? "Free with Splic"
+                      : "Access details on Pricing page"}
                 </p>
                 {access === "premium" ? (
                   <Button href="/pricing" variant="secondary" size="sm">
@@ -180,7 +176,7 @@ export function PluginDirectory({
                   </Button>
                 ) : (
                   <Button variant="secondary" size="sm" disabled>
-                    {access === "planned" ? "Planned" : "Desktop app only"}
+                    Desktop app only
                   </Button>
                 )}
               </div>

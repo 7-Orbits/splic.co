@@ -280,7 +280,6 @@ export function WaitlistForm() {
 
         <Button
           type="submit"
-          variant="auth"
           className="w-full"
           disabled={submitting}
           aria-busy={submitting}

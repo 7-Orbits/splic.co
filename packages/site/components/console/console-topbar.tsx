@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { ChevronRight, FlaskConical, Menu } from "lucide-react";
+import { ChevronRight, Menu } from "lucide-react";
 import { consoleNavLabel } from "@/lib/console/nav";
 
 interface ConsoleTopbarProps {
@@ -43,10 +43,6 @@ export function ConsoleTopbar({ onOpenMenu, menuOpen }: ConsoleTopbarProps) {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <span className="hidden items-center gap-1.5 rounded-full border border-border-default px-2.5 py-1 text-xs font-medium text-text-tertiary sm:inline-flex">
-            <FlaskConical aria-hidden="true" className="h-3 w-3" />
-            Preview
-          </span>
         </div>
       </div>
     </header>

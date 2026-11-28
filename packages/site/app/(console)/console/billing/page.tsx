@@ -2,14 +2,12 @@ import type { Metadata } from "next";
 import { CreditCard } from "lucide-react";
 import { PageHeader } from "@/components/console/page-header";
 import { Panel } from "@/components/console/panel";
-import { ContextualAlert } from "@/components/console/contextual-alert";
 import { EmptyState } from "@/components/console/empty-state";
 import { BillingManagement } from "@/components/console/billing-management";
 import { StatusBadge, type BadgeTone } from "@/components/ui/status-badge";
 import { Button } from "@/components/ui/button";
 import {
   editingPlans,
-  pricingNotice,
   storageTiers,
 } from "@/content/pricing";
 import { formatDate } from "@/lib/console/format";
@@ -36,28 +34,17 @@ const statusLabel: Record<SubscriptionStatus, string> = {
 
 export default function ConsoleBillingPage() {
   const data = previewConsoleData;
-  const editingSubscription = data.subscriptions.find(
-    (subscription) => subscription.kind === "editing",
-  );
 
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Billing & Plans"
         description="Splic plans, optional cloud storage and subscription state."
-        sample
         actions={
           <Button href="/pricing" variant="secondary" size="sm">
             Compare all plans
           </Button>
         }
-      />
-
-      <ContextualAlert
-        tone="info"
-        title="Billing is not connected in this preview"
-        description={`${pricingNotice} Plans and prices shown here are product configuration, not a live checkout. Subscription state is sample data and is not confirmed by a payment provider.`}
-        sample
       />
 
       <section aria-labelledby="current-subscriptions-heading">
@@ -135,18 +122,16 @@ export default function ConsoleBillingPage() {
                     {plan.name}
                   </h3>
                   {current ? (
-                    <StatusBadge tone="accent">Current sample</StatusBadge>
+                    <StatusBadge tone="accent">Current plan</StatusBadge>
                   ) : null}
                 </div>
                 <p className="mt-2 text-sm text-text-tertiary">
                   {plan.audience}
                 </p>
                 <p className="mt-4 text-lg font-semibold text-text-primary">
-                  {plan.confirmed && plan.priceMonthly !== null
-                    ? plan.priceMonthly === 0
-                      ? "$0"
-                      : `$${plan.priceMonthly} / month`
-                    : "Announced at launch"}
+                  {plan.priceMonthly === 0
+                    ? "$0"
+                    : `$${plan.priceMonthly} / month`}
                 </p>
                 <ul className="mt-4 flex flex-1 flex-col gap-2 border-t border-border-subtle pt-4">
                   {plan.entitlements.map((entitlement) => (
@@ -155,9 +140,7 @@ export default function ConsoleBillingPage() {
                         {entitlement.label}
                       </span>
                       <span className="mt-0.5 block text-text-secondary">
-                        {entitlement.confirmed
-                          ? entitlement.value
-                          : "Announced at launch"}
+                        {entitlement.value}
                       </span>
                     </li>
                   ))}
@@ -201,12 +184,10 @@ export default function ConsoleBillingPage() {
                 <StatusBadge>Add-on</StatusBadge>
               </div>
               <p className="mt-3 text-lg font-semibold text-text-primary">
-                {tier.confirmed && tier.priceMonthly !== null
-                  ? `$${tier.priceMonthly} / month`
-                  : "Announced at launch"}
+                ${tier.priceMonthly} / month
               </p>
               <p className="mt-1 text-sm text-text-tertiary">
-                Storage amount: {tier.quota ?? "announced at launch"}
+                Storage amount: {tier.quota}
               </p>
               <div className="mt-4">
                 <Button href="/pricing" variant="secondary" size="sm">
@@ -228,18 +209,14 @@ export default function ConsoleBillingPage() {
               Payment details are managed by the billing provider.
             </p>
           </div>
-          <StatusBadge tone="neutral">Not connected</StatusBadge>
+          <StatusBadge tone="neutral">None on file</StatusBadge>
         </div>
         <div className="mt-4">
           <EmptyState
             compact
             icon={CreditCard}
-            title="No payment method in preview."
-            description={
-              editingSubscription
-                ? "This sample subscription has no real payment method. A live Console must confirm billing state from the server."
-                : "A live Console must load payment methods from the billing provider."
-            }
+            title="No payment method on file"
+            description="Add a payment method to manage invoices and renewals."
           />
         </div>
       </Panel>

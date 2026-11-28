@@ -1,9 +1,7 @@
 import { AmbientGlow } from "@/components/ui/ambient-glow";
 import { Button } from "@/components/ui/button";
 import {
-  anyPricingConfirmed,
   editingPlans,
-  lowestConfirmedPaidPrice,
   premiumPlus,
 } from "@/content/pricing";
 
@@ -14,7 +12,7 @@ export function PricingTeaser() {
     <section
       id="pricing-teaser"
       aria-labelledby="pricing-teaser-heading"
-      className="relative isolate overflow-clip py-8 md:py-12 lg:py-16"
+      className="relative isolate overflow-clip section-pad bg-surface-raised"
     >
       <AmbientGlow variant="side-right" opacity={0.5} />
       <div className="container-page">
@@ -22,7 +20,6 @@ export function PricingTeaser() {
           <h2
             id="pricing-teaser-heading"
             className="headline text-section text-text-primary"
-            style={{ letterSpacing: "-0.025em" }}
           >
             Start free. Add what you need.
           </h2>
@@ -42,15 +39,9 @@ export function PricingTeaser() {
                 {planNames.join(" · ")}
               </p>
             </div>
-            {anyPricingConfirmed && lowestConfirmedPaidPrice !== null ? (
-              <p className="text-md text-text-secondary">
-                From ${lowestConfirmedPaidPrice}/month
+            <p className="text-md text-text-secondary">
+                From $39/month
               </p>
-            ) : (
-              <p className="text-md text-text-tertiary">
-                Pricing announced at launch
-              </p>
-            )}
           </div>
           <div className="flex flex-col gap-2 px-6 py-5 sm:flex-row sm:items-baseline sm:justify-between">
             <div>

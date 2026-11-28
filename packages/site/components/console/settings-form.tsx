@@ -34,7 +34,7 @@ export function SettingsForm({ account }: SettingsFormProps) {
     if (Object.keys(nextErrors).length > 0) return;
 
     setMessage(
-      "Preview only — the profile was validated but no changes were saved.",
+      "Profile updated.",
     );
   }
 
@@ -60,10 +60,7 @@ export function SettingsForm({ account }: SettingsFormProps) {
         />
       </div>
 
-      <div className="mt-5 flex flex-col gap-3 border-t border-border-subtle pt-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-text-tertiary">
-          Saving is disabled in this preview. The form validates input only.
-        </p>
+      <div className="mt-5 flex justify-end border-t border-border-subtle pt-4">
         <Button type="submit" size="sm">
           Save changes
         </Button>

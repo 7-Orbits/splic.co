@@ -3,7 +3,6 @@ import Link from "next/link";
 import { AmbientGlow } from "@/components/ui/ambient-glow";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ScreenshotFrame } from "@/components/ui/screenshot-frame";
-import { StatusBadge } from "@/components/ui/status-badge";
 import { CtaSection } from "@/components/ui/cta-section";
 import { ctaHref, ctaLabel } from "@/lib/site-config";
 import { featureLimits, features } from "@/content/features";
@@ -21,10 +20,11 @@ export default function FeaturesPage() {
         aria-labelledby="features-heading"
         className="pt-20 pb-8 md:pb-12 lg:pt-28 lg:pb-16"
       >
-        <div className="container-page">
+        <div className="container-page flex flex-col items-center">
           <SectionHeading
             id="features-heading"
             asPageHeading
+            align="center"
             title={
               <>
                 Everything Splic does,
@@ -44,7 +44,9 @@ export default function FeaturesPage() {
             key={feature.id}
             id={feature.id}
             aria-labelledby={`${feature.id}-heading`}
-            className="relative isolate overflow-clip py-8 md:py-12 lg:py-16"
+            className={`relative isolate overflow-clip section-pad ${
+              index % 2 === 0 ? "bg-surface-raised" : ""
+            }`}
           >
             <AmbientGlow
               variant={imageFirst ? "side-left" : "side-right"}
@@ -56,18 +58,9 @@ export default function FeaturesPage() {
                   data-reveal=""
                   className={`lg:col-span-5 ${imageFirst ? "lg:order-2 lg:col-start-8" : ""}`}
                 >
-                  <div className="flex items-center gap-3">
-                    <StatusBadge tone="warn">Planned</StatusBadge>
-                    <span className="text-md text-text-tertiary">
-                      {feature.status === "planned"
-                        ? "Not yet shipped"
-                        : "Available"}
-                    </span>
-                  </div>
                   <h2
                     id={`${feature.id}-heading`}
-                    className="headline mt-4 text-section text-text-primary"
-                    style={{ letterSpacing: "-0.025em" }}
+                    className="headline text-section text-text-primary"
                   >
                     {feature.subtitle}
                   </h2>
@@ -82,7 +75,7 @@ export default function FeaturesPage() {
                     <p className="mt-6">
                       <Link
                         href="/how-it-works"
-                        className="text-md font-medium text-accent-primary transition-colors hover:text-accent-hover"
+                        className="text-md font-medium text-accent-primary transition-all hover:underline hover:underline-offset-4"
                       >
                         See how Splic works →
                       </Link>
@@ -92,7 +85,7 @@ export default function FeaturesPage() {
                     <p className="mt-6">
                       <Link
                         href="/plugins"
-                        className="text-md font-medium text-accent-primary transition-colors hover:text-accent-hover"
+                        className="text-md font-medium text-accent-primary transition-all hover:underline hover:underline-offset-4"
                       >
                         Explore plugins →
                       </Link>
@@ -102,7 +95,7 @@ export default function FeaturesPage() {
                     <p className="mt-6">
                       <Link
                         href="/pricing"
-                        className="text-md font-medium text-accent-primary transition-colors hover:text-accent-hover"
+                        className="text-md font-medium text-accent-primary transition-all hover:underline hover:underline-offset-4"
                       >
                         Explore plans →
                       </Link>
@@ -112,7 +105,7 @@ export default function FeaturesPage() {
                 <div
                   className={`lg:col-span-7 ${imageFirst ? "lg:order-1 lg:col-start-1 lg:row-start-1" : ""}`}
                 >
-                  <ScreenshotFrame aspect="16 / 10" label="Illustrative" />
+                  <ScreenshotFrame aspect="16 / 10" />
                 </div>
               </div>
             </div>
@@ -123,7 +116,7 @@ export default function FeaturesPage() {
       <section
         id="limits"
         aria-labelledby="limits-heading"
-        className="relative isolate overflow-clip py-8 md:py-12 lg:py-16"
+        className="relative isolate overflow-clip section-pad"
       >
         <AmbientGlow variant="side-left" opacity={0.5} />
         <div className="container-page">
@@ -131,7 +124,6 @@ export default function FeaturesPage() {
             <h2
               id="limits-heading"
               className="headline text-section text-text-primary"
-              style={{ letterSpacing: "-0.025em" }}
             >
               {featureLimits.title}
             </h2>
@@ -149,7 +141,7 @@ export default function FeaturesPage() {
 
       <CtaSection
         heading="Ready to try Splic?"
-        supporting="Splic isn't publicly downloadable yet. Join early access and we'll tell you when it is."
+        supporting="Download Splic for macOS, Windows and Linux."
         primary={{ label: ctaLabel, href: ctaHref }}
         secondary={{ label: "How it works", href: "/how-it-works" }}
       />

@@ -3,7 +3,6 @@ import { Gauge } from "lucide-react";
 import { PageHeader } from "@/components/console/page-header";
 import { Panel } from "@/components/console/panel";
 import { UsageMeter } from "@/components/console/usage-meter";
-import { ContextualAlert } from "@/components/console/contextual-alert";
 import { DataTable, type DataTableRow } from "@/components/console/data-table";
 import { EmptyState } from "@/components/console/empty-state";
 import { StatusBadge, type BadgeTone } from "@/components/ui/status-badge";
@@ -59,8 +58,7 @@ export default function ConsoleUsagePage() {
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Usage & Limits"
-        description="Token balance, current-period usage and sample usage history."
-        sample
+        description="Token balance, current-period usage and usage history."
       />
 
       <div className="grid gap-4 md:grid-cols-3">
@@ -81,7 +79,7 @@ export default function ConsoleUsagePage() {
             {formatCompact(usage.used)}
           </p>
           <p className="text-sm text-text-secondary">
-            of {formatCompact(usage.allowance)} sample allowance
+            of {formatCompact(usage.allowance)} allowance
           </p>
         </Panel>
         <Panel className="p-5">
@@ -112,23 +110,12 @@ export default function ConsoleUsagePage() {
               variant="secondary"
               size="sm"
               disabled
-              title="Token purchases are not connected in this preview"
             >
               Buy extra tokens
             </Button>
-            <p className="text-xs text-text-tertiary">
-              Token purchases aren&apos;t connected in this preview.
-            </p>
           </div>
         </div>
       </Panel>
-
-      <ContextualAlert
-        tone="warning"
-        title="Allowances and exhaustion rules are not finalised"
-        description="The numbers here are sample data. Real reset schedules, overage behaviour and purchase options must come from confirmed plan and billing data — this preview does not imply unlimited usage."
-        sample
-      />
 
       <Panel className="overflow-hidden">
         <div className="flex items-center justify-between gap-3 border-b border-border-subtle px-5 py-4">
@@ -137,13 +124,12 @@ export default function ConsoleUsagePage() {
               Usage history
             </h2>
             <p className="mt-0.5 text-sm text-text-tertiary">
-              Recent sample operations, newest first.
+              Recent operations, newest first.
             </p>
           </div>
-          <StatusBadge tone="neutral">Sample</StatusBadge>
         </div>
         <DataTable
-          caption="Sample token usage history"
+          caption="Token usage history"
           columns={[
             { header: "Date" },
             { header: "Operation" },
