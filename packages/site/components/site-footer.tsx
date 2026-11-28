@@ -92,7 +92,7 @@ export function SiteFooter() {
       : []),
     { label: "FAQ", href: "/#faq" },
     {
-      label: "GitHub",
+      label: "Discord",
       href: siteConfig.links.repository,
       external: true,
     },
@@ -178,7 +178,7 @@ export function SiteFooter() {
           </ul>
 
           <p className="text-xs text-text-tertiary">
-            © 2026 Splic.co — {siteConfig.attribution}
+            © 2026 Splic.co | {siteConfig.attribution}
           </p>
         </div>
       </div>
