@@ -3,7 +3,6 @@ import { Cloud, HardDrive, Laptop } from "lucide-react";
 import { PageHeader } from "@/components/console/page-header";
 import { Panel } from "@/components/console/panel";
 import { StorageMeter } from "@/components/console/storage-meter";
-import { ContextualAlert } from "@/components/console/contextual-alert";
 import { DataTable, type DataTableRow } from "@/components/console/data-table";
 import { EmptyState } from "@/components/console/empty-state";
 import { StatusBadge, type BadgeTone } from "@/components/ui/status-badge";
@@ -58,7 +57,6 @@ export default function ConsoleStoragePage() {
       <PageHeader
         title="Cloud Storage"
         description="Optional cloud capacity for projects, footage and exports. Local editing never requires it."
-        sample
         actions={
           <Button href="/pricing" variant="secondary" size="sm">
             Storage plans
@@ -78,11 +76,10 @@ export default function ConsoleStoragePage() {
               </p>
               <p className="text-sm text-text-secondary">
                 {storage.renewalDate
-                  ? `Sample renewal ${formatDate(storage.renewalDate)}`
-                  : "No renewal date in this preview"}
+                  ? `Renews ${formatDate(storage.renewalDate)}`
+                  : "No active renewal"}
               </p>
             </div>
-            <StatusBadge tone="neutral">Sample</StatusBadge>
           </div>
 
           <StorageMeter
@@ -153,24 +150,17 @@ export default function ConsoleStoragePage() {
         </div>
       </div>
 
-      <ContextualAlert
-        tone="warning"
-        title="Uploads, downloads and expiry policy are not connected"
-        description="Presigned upload and download URLs require the storage backend. This preview does not promise a deletion policy, grace period or read-only mode."
-        sample
-      />
-
       <Panel className="overflow-hidden">
         <div className="flex items-center justify-between gap-3 border-b border-border-subtle px-5 py-4">
           <div>
             <h2 className="text-md font-medium text-text-primary">Files</h2>
             <p className="mt-0.5 text-sm text-text-tertiary">
-              Sample metadata for preview only.
+              Stored media assets and project files.
             </p>
           </div>
           <div className="flex items-center gap-2">
             <StatusBadge tone="neutral">
-              {storage.files.length} sample files
+              {storage.files.length} files
             </StatusBadge>
             <HardDrive
               aria-hidden="true"
@@ -179,7 +169,7 @@ export default function ConsoleStoragePage() {
           </div>
         </div>
         <DataTable
-          caption="Sample cloud storage files"
+          caption="Cloud storage files"
           columns={[
             { header: "File" },
             { header: "Type" },
