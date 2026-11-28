@@ -33,7 +33,7 @@ export function CtaSection({
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className={`relative isolate overflow-clip bg-surface-raised py-8 md:py-12 lg:py-16 ${className}`}
+      className={`relative isolate overflow-clip section-pad bg-surface-raised ${className}`}
     >
       <AmbientGlow variant="bottom-corners" opacity={0.6} />
       <div className="container-page relative flex flex-col items-center text-center">
