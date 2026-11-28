@@ -17,7 +17,7 @@ export function ValueComparison() {
     <section
       id="value"
       aria-labelledby="value-heading"
-      className="relative isolate overflow-clip py-8 md:py-12 lg:py-16"
+      className="relative isolate overflow-clip section-pad bg-surface-raised"
     >
       <AmbientGlow variant="side-right" opacity={0.45} />
       <div className="container-page">
