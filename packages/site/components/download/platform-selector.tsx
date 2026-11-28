@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { StatusBadge } from "@/components/ui/status-badge";
 import type { PlatformId, PlatformRelease } from "@/content/release";
 
 interface PlatformSelectorProps {
@@ -95,7 +94,6 @@ export function PlatformSelector({ platforms }: PlatformSelectorProps) {
       >
         {platforms.map((platform, index) => {
           const isSelected = platform.id === selectedId;
-          const comingSoon = platform.status === "coming-soon";
           const unsupported = platform.status === "unsupported";
           const statusId = `platform-status-${platform.id}`;
 
@@ -114,7 +112,7 @@ export function PlatformSelector({ platforms }: PlatformSelectorProps) {
                   ? "cursor-not-allowed opacity-60"
                   : "glass-interactive"
               }`}
-              aria-describedby={comingSoon || unsupported ? statusId : undefined}
+              aria-describedby={unsupported ? statusId : undefined}
             >
               <input
                 type="radio"
@@ -149,11 +147,6 @@ export function PlatformSelector({ platforms }: PlatformSelectorProps) {
               <span className="text-md font-medium text-text-primary">
                 {platform.name}
               </span>
-              {comingSoon ? (
-                <span id={statusId}>
-                  <StatusBadge tone="warn">Coming soon</StatusBadge>
-                </span>
-              ) : null}
               {unsupported ? (
                 <span id={statusId} className="text-md text-text-tertiary">
                   Splic doesn&apos;t support this system yet.
@@ -170,15 +163,15 @@ export function PlatformSelector({ platforms }: PlatformSelectorProps) {
             {selected.name}
           </h2>
 
-          {selected.status === "available" && selected.url ? (
+          {selected.status === "available" ? (
             <>
               <div className="mt-5">
                 <Button
-                  href={selected.url}
+                  href={selected.url ?? "#"}
                   size="lg"
-                  {...(selected.formats.length > 0
+                  {...(selected.url && selected.formats.length > 0
                     ? { download: "" }
-                    : { download: "" })}
+                    : {})}
                 >
                   Download for {selected.name}
                 </Button>
@@ -230,12 +223,6 @@ export function PlatformSelector({ platforms }: PlatformSelectorProps) {
                 </div>
               ) : null}
             </>
-          ) : selected.status === "coming-soon" ? (
-            <p className="mt-4 text-md text-text-secondary">
-              A {selected.name} installer isn&apos;t available yet. Splic is in
-              development — join early access and we&apos;ll tell you when it
-              is.
-            </p>
           ) : (
             <p className="mt-4 text-md text-text-secondary">
               Splic doesn&apos;t support this system yet.
