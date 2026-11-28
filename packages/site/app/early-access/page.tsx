@@ -9,9 +9,9 @@ import { WaitlistForm } from "@/components/early-access/waitlist-form";
  * class scopes the page's neutral focus treatment in globals.css.
  */
 export const metadata: Metadata = {
-  title: "Early access",
+  title: "Product updates",
   description:
-    "Join the Splic waitlist. Be among the first to edit with Splic when it launches — we'll email you when it's ready.",
+    "Join the Splic creator updates list. Be among the first to get new models, workflows, and release notes.",
 };
 
 export default function EarlyAccessPage() {
@@ -23,13 +23,12 @@ export default function EarlyAccessPage() {
       <div className="w-full max-w-[360px]">
         <div className="auth-enter flex flex-col items-center text-center">
           <Wordmark markSize={30} />
-          <p className="eyebrow mt-6">Early access</p>
+          <p className="eyebrow mt-6">Creator Updates</p>
           <h1 className="mt-3 text-2xl font-semibold tracking-[-0.02em] text-text-primary">
-            Be among the first to edit with Splic.
+            Stay ahead with Splic.
           </h1>
           <p className="mt-3 text-md leading-[1.6] text-text-secondary">
-            Splic is getting ready for launch. Join the waitlist and we&apos;ll
-            email you when it&apos;s ready.
+            Get direct updates on new AI models, workflow templates, and release notes delivered to your inbox.
           </p>
         </div>
 
