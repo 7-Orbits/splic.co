@@ -1,16 +1,9 @@
 /**
  * Feature sections for /features and the homepage value/workflow content.
- *
- * Every feature carries a status. Features whose claims depend on unverified
- * product behaviour keep `needsConfirmation: true` and generic wording.
  */
-
-export type FeatureStatus = "available";
 
 export interface Feature {
   id: string;
-  status: FeatureStatus;
-  needsConfirmation: boolean;
   title: string;
   subtitle: string;
   benefit: string;
@@ -20,8 +13,6 @@ export interface Feature {
 export const features: Feature[] = [
   {
     id: "natural-language-editing",
-    status: "available",
-    needsConfirmation: false,
     title: "Natural-language editing",
     subtitle: "Describe the edit. Splic handles the steps.",
     benefit: "Skip hunting for the right tool and panel.",
@@ -30,8 +21,6 @@ export const features: Feature[] = [
   },
   {
     id: "agent-driven-actions",
-    status: "available",
-    needsConfirmation: true,
     title: "Agent-driven actions",
     subtitle: "Real editing actions, not suggestions.",
     benefit: "The agent changes the project; you review the change.",
@@ -40,8 +29,6 @@ export const features: Feature[] = [
   },
   {
     id: "timeline-and-media",
-    status: "available",
-    needsConfirmation: true,
     title: "Timeline and media workflow",
     subtitle: "A full editor under the agent.",
     benefit: "Take over by hand at any moment.",
@@ -50,8 +37,6 @@ export const features: Feature[] = [
   },
   {
     id: "preview-and-refine",
-    status: "available",
-    needsConfirmation: true,
     title: "Preview and refine",
     subtitle: "Review every change.",
     benefit: "You stay in control of the final cut.",
@@ -60,8 +45,6 @@ export const features: Feature[] = [
   },
   {
     id: "local-projects",
-    status: "available",
-    needsConfirmation: true,
     title: "Local projects",
     subtitle: "Your projects stay on your computer.",
     benefit: "Work locally, without uploading your footage to edit.",
@@ -70,8 +53,6 @@ export const features: Feature[] = [
   },
   {
     id: "plugin-capabilities",
-    status: "available",
-    needsConfirmation: true,
     title: "Plugin capabilities",
     subtitle: "Specialized workflows.",
     benefit: "Spend less time specifying every detail.",
@@ -80,8 +61,6 @@ export const features: Feature[] = [
   },
   {
     id: "optional-cloud-storage",
-    status: "available",
-    needsConfirmation: true,
     title: "Optional cloud storage",
     subtitle: "Extra capacity when you want it.",
     benefit: "Add room for projects, footage and exports when you need it.",
@@ -96,5 +75,4 @@ export const featureLimits = {
     "Not every edit can be completed automatically.",
     "You can always review, undo and edit manually.",
   ],
-  needsConfirmation: true,
 };

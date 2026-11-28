@@ -2,9 +2,7 @@
  * Install-to-export workflow used by the homepage workflow section and the
  * /how-it-works page.
  *
- * Steps must match the real app flow. Steps that depend on unverified product
- * behaviour (sign-in requirements, confirmation prompts) are omitted or keep
- * generic wording until confirmed.
+ * Steps must match the real app flow.
  */
 
 export interface WorkflowStep {
@@ -15,7 +13,6 @@ export interface WorkflowStep {
   summary: string;
   /** Longer body for /how-it-works. */
   body: string;
-  needsConfirmation: boolean;
   /** Show this step on /how-it-works. */
   onHowItWorks: boolean;
 }
@@ -27,7 +24,6 @@ export const workflowSteps: WorkflowStep[] = [
     title: "Open a project",
     summary: "Start a new project or open an existing one.",
     body: "Create a new project or open one you already have. Your projects live locally on your computer.",
-    needsConfirmation: false,
     onHowItWorks: true,
   },
   {
@@ -36,7 +32,6 @@ export const workflowSteps: WorkflowStep[] = [
     title: "Describe the edit",
     summary: "Say what you want in plain language.",
     body: "Type what you want in plain language. For example: “Make the opening feel more cinematic. Slow down the first shot and bring the music in gently.”",
-    needsConfirmation: false,
     onHowItWorks: true,
   },
   {
@@ -45,7 +40,6 @@ export const workflowSteps: WorkflowStep[] = [
     title: "Splic acts",
     summary: "The agent performs supported editing actions.",
     body: "The agent plans the steps and performs supported editing actions inside your project, showing its work as it goes.",
-    needsConfirmation: true,
     onHowItWorks: true,
   },
   {
@@ -54,7 +48,6 @@ export const workflowSteps: WorkflowStep[] = [
     title: "Review and refine",
     summary: "Check the result and adjust the instruction.",
     body: "Review the result. If something isn't right, tell Splic what to change — or edit it yourself. You decide what stays.",
-    needsConfirmation: true,
     onHowItWorks: true,
   },
   {
@@ -63,7 +56,6 @@ export const workflowSteps: WorkflowStep[] = [
     title: "Export",
     summary: "Export your finished video.",
     body: "Export your finished video when you're happy with the cut.",
-    needsConfirmation: true,
     onHowItWorks: true,
   },
 ];
@@ -75,7 +67,6 @@ export const howItWorksExpectation = {
     "Some edits will need manual work.",
     "You can always review before exporting.",
   ],
-  needsConfirmation: true,
 };
 
 export const exampleInstruction =
