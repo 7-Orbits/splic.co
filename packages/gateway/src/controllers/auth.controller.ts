@@ -23,6 +23,7 @@ import {
   sessionMetadata,
 } from "../middleware/auth.middleware.ts";
 import { completeLogin } from "../services/auth.service.ts";
+import { startDevLogin } from "../services/dev-login.service.ts";
 import {
   createAuthorizationRequest,
   exchangeCode,
@@ -309,7 +310,72 @@ export function providers(_req: Request, res: Response): void {
         configured: false,
       },
     ],
+    // Local-development sign-in availability, so the site only renders its
+    // dev control when the Gateway would actually accept the request.
+    devLogin: env.devLogin.enabled,
   });
+}
+
+/** Loopback client check for the local-only dev sign-in route. */
+function isLoopbackAddress(ip: string | undefined): boolean {
+  if (!ip) return false;
+  const address = ip.replace(/^::ffff:/i, "");
+  if (address === "::1") return true;
+  return /^127\./.test(address);
+}
+
+const DEV_EMAIL_PATTERN = /^[^\s@]+@[^\s@]+(?:\.[^\s@]+)*$/;
+const MAX_DEV_NAME_LENGTH = 100;
+
+/**
+ * `POST /auth/dev-login` — **local development only**.
+ *
+ * Answers 404 unless dev sign-in is enabled (never in production) *and* the
+ * client address is loopback, so the route is unreachable from outside this
+ * machine. On success it sets the ordinary session cookie — from there the
+ * request flow (Console gate, `/auth/me`, logout) is identical to Google.
+ */
+export async function devLogin(req: Request, res: Response): Promise<void> {
+  if (!env.devLogin.enabled || !isLoopbackAddress(req.ip)) {
+    res.status(404).json({ error: "not_found" });
+    return;
+  }
+
+  const record = (req.body ?? {}) as Record<string, unknown>;
+  const email = typeof record.email === "string" ? record.email.trim() : "";
+  const name = typeof record.name === "string" ? record.name.trim() : "";
+
+  if (
+    !email ||
+    email.length > 254 ||
+    !DEV_EMAIL_PATTERN.test(email)
+  ) {
+    res.status(400).json({
+      error: "validation_failed",
+      fields: { email: "Enter a valid email address." },
+    });
+    return;
+  }
+  if (name.length > MAX_DEV_NAME_LENGTH) {
+    res.status(400).json({
+      error: "validation_failed",
+      fields: { name: "Enter a name of at most 100 characters." },
+    });
+    return;
+  }
+
+  try {
+    const session = await startDevLogin(email, name || null, sessionMetadata(req));
+    setSessionCookie(req, res, session.token);
+    res.status(200).json({ authenticated: true, user: session.user });
+  } catch (error) {
+    if (isAuthError(error)) {
+      res.status(403).json({ error: error.code });
+      return;
+    }
+    console.error("[auth] dev login failed:", safeErrorDescription(error));
+    res.status(503).json({ error: "storage_unavailable" });
+  }
 }
 
 /** `POST /auth/logout` — revoke the current session and clear the cookie. */
