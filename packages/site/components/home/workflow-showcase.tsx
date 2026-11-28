@@ -45,7 +45,7 @@ export function WorkflowShowcase() {
     <section
       id="editing-workflow"
       aria-labelledby="editing-workflow-heading"
-      className="relative isolate overflow-clip py-8 md:py-12 lg:py-16"
+      className="relative isolate overflow-clip section-pad bg-surface-raised"
     >
       <AmbientGlow variant="side-left" opacity={0.45} />
       <div className="container-page">
