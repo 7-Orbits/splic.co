@@ -21,9 +21,7 @@ export function ComparisonTable({ plans }: ComparisonTableProps) {
       values: plans.map((plan) => {
         const entitlement = plan.entitlements[i];
         if (!entitlement) return "—";
-        return entitlement.confirmed
-          ? entitlement.value
-          : "Announced at launch";
+        return entitlement.value;
       }),
     });
   }
@@ -34,11 +32,11 @@ export function ComparisonTable({ plans }: ComparisonTableProps) {
         tabIndex={0}
         role="region"
         aria-label="Plan comparison table — scroll horizontally to compare all plans"
-        className="glass overflow-x-auto rounded-lg"
+        className="glass overflow-x-auto rounded-2xl"
       >
         <table className="w-full min-w-[720px] border-collapse text-left">
           <caption className="sr-only">
-            Editing plan entitlement comparison. Pricing is not final.
+            Editing plan entitlement comparison.
           </caption>
           <thead>
             <tr className="border-b border-border-subtle bg-surface-raised">
@@ -69,11 +67,9 @@ export function ComparisonTable({ plans }: ComparisonTableProps) {
               </th>
               {plans.map((plan) => (
                 <td key={plan.id} className="px-4 py-3 text-md text-text-primary">
-                  {!plan.confirmed || plan.priceMonthly === null
-                    ? "Announced at launch"
-                    : plan.priceMonthly === 0
-                      ? "$0"
-                      : `$${plan.priceMonthly}/month`}
+                  {plan.priceMonthly === 0
+                    ? "$0"
+                    : `$${plan.priceMonthly}/month`}
                 </td>
               ))}
             </tr>
