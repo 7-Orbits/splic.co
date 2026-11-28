@@ -258,8 +258,7 @@ reset — all three must keep content visible without JS.
 
 - Voice: concise, confident, implementation-focused. Splic's real messaging
   only — "You bring the vision. Splic does the editing."
-- Do not invent product capabilities, pricing, or integrations; unconfirmed
-  entitlements render "Announced at launch".
+- Do not invent product capabilities, pricing, or integrations.
 - No River branding, logo, copy, or assets anywhere in the site.
 
 ## 7. Dark scope (`[data-theme="dark"]`)
@@ -269,7 +268,7 @@ the tokens on their subtree (utilities resolve through `var(--color-*)`, so the
 scope restyles the whole subtree):
 
 1. **Console preview** — `data-theme="dark"` on the console shell root.
-   Console keeps its current dark design, `noindex`, sample-data labelling.
+   Console keeps its current dark design and `noindex`.
 2. **Editor mock** — `data-theme="dark"` on the `WorkspaceMock` root. The dark
    Splic editor sits inside the light page as the product's real identity
    (mirroring the reference's dark app on white).
