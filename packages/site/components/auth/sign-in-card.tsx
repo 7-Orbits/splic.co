@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/components/auth/auth-provider";
 import { useAuthErrorHandler } from "@/hooks/use-auth-error-handler";
 import type { AuthProviderId, AuthProviderSummary } from "@/lib/auth/providers";
+import { gatewayUrl } from "@/lib/auth/providers";
 
 interface SignInCardProps {
   /** Safe, validated post-auth destination. Defaults to /console. */
@@ -73,7 +74,13 @@ export function SignInCard({
   initialProviders,
 }: SignInCardProps) {
   const router = useRouter();
-  const { status, providers: sessionProviders, signIn } = useAuth();
+  const {
+    status,
+    providers: sessionProviders,
+    signIn,
+    devLoginEnabled,
+    refreshSession,
+  } = useAuth();
 
   // Handle URL auth error query parameters and toasts cleanly
   useAuthErrorHandler();
@@ -85,6 +92,11 @@ export function SignInCard({
   const [pendingProvider, setPendingProvider] = useState<AuthProviderId | null>(
     null,
   );
+
+  // Local-development sign-in (Gateway-only; never offered in production).
+  const [devEmail, setDevEmail] = useState("dev@splic.local");
+  const [devPending, setDevPending] = useState(false);
+  const [devError, setDevError] = useState<string | null>(null);
 
   useEffect(() => {
     if (status === "authenticated") {
@@ -99,6 +111,51 @@ export function SignInCard({
     setPendingProvider(providerId);
     signIn(providerId, redirectTo);
   };
+
+  async function handleDevSignIn() {
+    if (devPending) return;
+    const email = devEmail.trim();
+    if (!email) {
+      setDevError("Enter an email address for the local dev user.");
+      return;
+    }
+
+    setDevPending(true);
+    setDevError(null);
+    try {
+      const response = await fetch(`${gatewayUrl()}/auth/dev-login`, {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+
+      if (!response.ok) {
+        const data = (await response.json().catch(() => null)) as {
+          error?: string;
+          fields?: Record<string, string>;
+        } | null;
+        setDevError(
+          data?.fields?.email ??
+            (response.status === 404
+              ? "Dev sign-in is disabled on this Gateway."
+              : response.status === 403
+                ? "That local user is not active."
+                : response.status === 400
+                  ? "Enter a valid email address."
+                  : "Dev sign-in failed. Is the Gateway running?"),
+        );
+        return;
+      }
+
+      await refreshSession();
+      router.replace(redirectTo);
+    } catch {
+      setDevError("Gateway unreachable — is it running on localhost:3010?");
+    } finally {
+      setDevPending(false);
+    }
+  }
 
   return (
     <div className="flex w-full flex-col items-center text-center">
@@ -134,6 +191,57 @@ export function SignInCard({
           </Button>
         ))}
       </div>
+
+      {devLoginEnabled ? (
+        <div className="mt-4 w-full rounded-md border border-border-default bg-surface-primary p-3.5 text-left">
+          <p className="text-[13px] leading-[1.5] text-text-tertiary">
+            Local development only — signs you in with a local test account
+            instead of Google. Never available in production.
+          </p>
+          <label
+            htmlFor="dev-login-email"
+            className="mt-3 block text-md font-medium text-text-primary"
+          >
+            Dev email
+          </label>
+          <input
+            id="dev-login-email"
+            name="email"
+            type="email"
+            inputMode="email"
+            autoComplete="off"
+            placeholder="alex@splic.co"
+            value={devEmail}
+            disabled={devPending}
+            onChange={(event) => {
+              setDevEmail(event.target.value);
+              if (devError) setDevError(null);
+            }}
+            aria-invalid={devError ? true : undefined}
+            aria-describedby={devError ? "dev-login-error" : undefined}
+            className="glass-field mt-2 block w-full rounded-md px-3 py-2 text-md text-text-primary"
+          />
+          {devError ? (
+            <p
+              id="dev-login-error"
+              role="alert"
+              className="mt-1.5 text-[13px] leading-[1.5] text-accent-error"
+            >
+              {devError}
+            </p>
+          ) : null}
+          <Button
+            variant="secondary"
+            size="sm"
+            className="mt-3 w-full"
+            disabled={devPending}
+            aria-busy={devPending}
+            onClick={handleDevSignIn}
+          >
+            {devPending ? "Signing in…" : "Sign in as dev user"}
+          </Button>
+        </div>
+      ) : null}
 
       <p className="mt-5 w-full text-center text-sm leading-[1.6] text-text-secondary">
         By continuing, you agree to Splic&apos;s{" "}
