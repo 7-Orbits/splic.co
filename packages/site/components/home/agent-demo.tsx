@@ -459,8 +459,8 @@ export function WorkspaceMock({
 }
 
 /**
- * Callout anchors are tuned against the mock's internal geometry so a
- * marker never sits on top of interface text at either preview width
+ * Callout anchors are tuned against the demonstration editor's internal geometry so a
+ * marker never sits on top of interface text at either monitor width
  * (80% initial or 100% expanded). They are decorative, so they only
  * render at xl where that geometry is stable; narrower viewports get the
  * readable list below instead.
@@ -532,10 +532,6 @@ export function AgentDemo() {
         ))}
       </ol>
 
-      <figcaption className="mt-4 text-md text-text-tertiary">
-        Illustrative workspace Splic is in development and the interface
-        shown is not a real screenshot.
-      </figcaption>
     </figure>
   );
 }
