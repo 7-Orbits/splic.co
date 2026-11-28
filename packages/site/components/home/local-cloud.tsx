@@ -10,7 +10,7 @@ export function LocalCloud() {
     <section
       id="local-cloud"
       aria-labelledby="local-cloud-heading"
-      className="relative isolate overflow-clip py-8 md:py-12 lg:py-16"
+      className="relative isolate overflow-clip section-pad"
     >
       <AmbientGlow variant="side-right" opacity={0.5} />
       <div className="container-page">
