@@ -9,10 +9,8 @@ import { FaqAccordion } from "@/components/ui/faq-accordion";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { faqs } from "@/content/faq";
 import {
-  anyPricingConfirmed,
   editingPlans,
   premiumPlus,
-  pricingNotice,
   storageTiers,
 } from "@/content/pricing";
 import { contactHref, ctaHref, ctaLabel } from "@/lib/site-config";
@@ -34,25 +32,21 @@ export default function PricingPage() {
         aria-labelledby="pricing-heading"
         className="pt-20 pb-8 md:pb-12 lg:pt-28 lg:pb-16"
       >
-        <div className="container-page">
+        <div className="container-page flex flex-col items-center">
           <SectionHeading
             id="pricing-heading"
             asPageHeading
+            align="center"
             title="Choose how you create."
             description="Start free with the full manual editor. Add agent usage and plugins with an editing plan. Add cloud storage separately if you need more room."
           />
-          {!anyPricingConfirmed ? (
-            <p className="mt-6 inline-flex rounded-full border border-accent-warning/40 px-3 py-1 text-md font-medium text-accent-warning">
-              {pricingNotice}
-            </p>
-          ) : null}
         </div>
       </section>
 
       <section
         id="editing-plans"
         aria-labelledby="editing-plans-heading"
-        className="relative isolate overflow-clip py-8 md:py-12 lg:py-16"
+        className="relative isolate overflow-clip section-pad bg-surface-raised"
       >
         <AmbientGlow variant="side-left" opacity={0.5} />
         <div className="container-page">
@@ -82,7 +76,7 @@ export default function PricingPage() {
 
           <div
             data-reveal=""
-            className="glass mt-4 flex flex-col gap-4 rounded-lg px-6 py-5 sm:flex-row sm:items-center sm:justify-between"
+            className="glass mt-4 flex flex-col gap-4 rounded-2xl px-6 py-5 sm:flex-row sm:items-center sm:justify-between"
           >
             <div>
               <h3 className="text-md font-semibold text-text-primary">
@@ -98,7 +92,7 @@ export default function PricingPage() {
               </Button>
             ) : (
               <p className="text-md text-text-tertiary">
-                Contact details announced at launch.
+                Get in touch to discuss custom options.
               </p>
             )}
           </div>
@@ -112,7 +106,7 @@ export default function PricingPage() {
       <section
         id="cloud-storage"
         aria-labelledby="cloud-storage-heading"
-        className="relative isolate overflow-clip py-8 md:py-12 lg:py-16"
+        className="relative isolate overflow-clip section-pad"
       >
         <AmbientGlow variant="side-right" opacity={0.5} />
         <div className="container-page">
@@ -143,7 +137,7 @@ export default function PricingPage() {
       <section
         id="pricing-faq"
         aria-labelledby="pricing-faq-heading"
-        className="relative isolate overflow-clip py-8 md:py-12 lg:py-16"
+        className="relative isolate overflow-clip section-pad"
       >
         <AmbientGlow variant="side-left" opacity={0.45} />
         <div className="container-page">
@@ -162,7 +156,7 @@ export default function PricingPage() {
 
       <CtaSection
         heading="Start with the free editor."
-        supporting="Splic isn't publicly downloadable yet. Join early access and we'll tell you when it is."
+        supporting="Download Splic for macOS, Windows and Linux."
         primary={{ label: ctaLabel, href: ctaHref }}
         secondary={{ label: "How it works", href: "/how-it-works" }}
       />
