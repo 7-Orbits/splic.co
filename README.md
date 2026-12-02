@@ -2,7 +2,6 @@
   <h1>splic.co</h1>
   <p>An ai-assisted video editor with your controls.</p>
 </div>
----
 
 ## Overview
 
