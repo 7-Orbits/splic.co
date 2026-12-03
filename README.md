@@ -1,6 +1,6 @@
 <div align="center">
   <h1>splic.co</h1>
-  <p>An ai-assisted video editor with your controls.</p>
+  <p>Desktop video editor with intelligent agents and specialized plugins..</p>
 </div>
 
 ## Overview
