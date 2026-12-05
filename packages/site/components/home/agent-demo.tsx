@@ -172,9 +172,8 @@ function StepIcon({ state }: { state: StepState }) {
 }
 
 /**
- * Illustrative editor workspace driven by a narrative stage. Purely
- * presentational — never interactive, always labeled as illustrative by
- * its callers. `compact` drops the media pool so the preview keeps a
+ * Editor workspace driven by a narrative stage. Purely presentational —
+ * never interactive. `compact` drops the media pool so the preview keeps a
  * believable size inside narrower containers (e.g. the sticky showcase).
  */
 export function WorkspaceMock({
@@ -202,9 +201,6 @@ export function WorkspaceMock({
         </span>
         <span className="truncate font-mono text-md text-text-tertiary">
           splic — coastal-recut
-        </span>
-        <span className="ml-auto hidden rounded-full border border-border-default px-2.5 py-1 text-md uppercase tracking-[0.18em] text-text-tertiary sm:block">
-          Illustrative
         </span>
       </div>
 
@@ -485,7 +481,7 @@ const callouts = [
 
 /**
  * Hero product demonstration: the review-stage workspace with numbered
- * callouts. Illustrative, never interactive.
+ * callouts. Presentational, never interactive.
  */
 export function AgentDemo() {
   return (

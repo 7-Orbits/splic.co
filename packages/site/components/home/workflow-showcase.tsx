@@ -110,10 +110,6 @@ export function WorkflowShowcase() {
           <div className="mt-10 min-w-0 overflow-clip lg:mt-0">
             <div className="lg:sticky lg:top-28">
               <WorkspaceMock stage={activeStage} compact />
-              <p className="mt-3 text-md text-text-tertiary">
-                Illustrative workspace — stage changes as you read; the
-                interface shown is not a real screenshot.
-              </p>
             </div>
           </div>
         </div>

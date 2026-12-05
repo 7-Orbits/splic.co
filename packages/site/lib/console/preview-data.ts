@@ -17,7 +17,6 @@ export const previewConsoleData: ConsoleData = {
     audience: "For creators shipping video every week.",
     status: "active",
     priceMonthly: 79,
-    confirmed: true,
     renewalDate: "2026-11-12",
   },
   usage: {

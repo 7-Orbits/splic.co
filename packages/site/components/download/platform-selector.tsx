@@ -27,7 +27,7 @@ function detectPlatform(): PlatformId | null {
  * Operating-system picker and per-platform installer panel.
  *
  * In `available` state the primary control is a real anchor with `download`.
- * Coming-soon tiles stay focusable and describe their status via
+ * Unsupported platforms stay focusable and describe their status via
  * aria-describedby. The visitor's OS is a suggestion only — selection is
  * always manual and arrow-key operable.
  */
