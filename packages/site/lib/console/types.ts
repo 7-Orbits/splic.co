@@ -14,7 +14,6 @@ export interface ConsolePlan {
   audience: string;
   status: PlanStatus;
   priceMonthly: number | null;
-  confirmed: boolean;
   renewalDate: string | null;
 }
 

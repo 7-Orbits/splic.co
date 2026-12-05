@@ -8,7 +8,7 @@ import { siteDomain } from "@/content/release";
 import "./globals.css";
 
 /** Linear reference font (DESIGN.md font.family.primary). Geist Mono stays
- * for the workspace mock's mono chrome. */
+ * for the workspace's mono chrome. */
 const inter = Inter({
   subsets: ["latin"],
   display: "swap",

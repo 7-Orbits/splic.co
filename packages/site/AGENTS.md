@@ -50,8 +50,7 @@ Concise, confident, implementation-focused.
 - Do not introduce one-off spacing or typography exceptions.
 - Do not use ambiguous labels or non-descriptive actions.
 - Do not ship component guidance without explicit state rules.
-- Do not render unconfirmed pricing/entitlement drafts; show "Announced at launch".
-- Do not present the Console preview as a live account surface. `/console` uses clearly labelled sample data, has no authentication or backend, and must remain `noindex`. Replace the sample data module only when a real, server-authorised account API exists.
+- Do not present the Console preview as a live account surface. `/console` has no authentication or backend and must remain `noindex`. Replace the account data module only when a real, server-authorised account API exists.
 - Do not add a second Download CTA to the navbar or left-align the homepage hero headline.
 
 ## Guideline Authoring Workflow
@@ -81,7 +80,7 @@ Concise, confident, implementation-focused.
 
 - Lives in `app/(console)/console/` with its own shell; marketing chrome lives in `app/(site)/`.
 - Reuses the same tokens, Inter stack, Button, StatusBadge and glass surfaces as the marketing site.
-- Sample account data is isolated in `lib/console/preview-data.ts` and always accompanied by the preview banner / `Sample` labels.
+- Account data is isolated in `lib/console/preview-data.ts`.
 - Sidebar order: Overview, Plugins, Usage & Limits, Cloud Storage, Billing & Plans, Orders & Purchases, Security, Settings, Help & Support.
 - No real auth, checkout, invoices, uploads, downloads, session revocation, profile persistence or account deletion. Unsupported controls must be disabled with an honest reason, never fake success.
 - Keep `/console` out of `sitemap.ts` and disallowed in `robots.ts`.

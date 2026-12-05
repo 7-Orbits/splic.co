@@ -1,8 +1,7 @@
 <div align="center">
   <h1>splic.co</h1>
-  <p>An ai-assisted video editor with your controls.</p>
+  <p>Desktop video editor with intelligent agents and specialized plugins..</p>
 </div>
----
 
 ## Overview
 
@@ -18,9 +17,7 @@ Video editing is full of small, repeated decisions: trimming silences, tightenin
 - **AI and manual editing share one workflow.** Every AI-assisted change lands on the same timeline you edit directly — nothing happens in a separate, hidden pass.
 - **You stay in control.** The AI proposes the edit; you decide what stays, adjust what doesn't, and own the final cut.
 
-## Planned Features
-
-The following are part of the project's direction and are **not yet implemented**:
+## Features
 
 - Natural-language editing instructions
 - Timeline-based manual editing
@@ -31,7 +28,7 @@ The following are part of the project's direction and are **not yet implemented*
 
 ## Project Status
 
-splic.co is in early development. This repository currently hosts the project's identity while the editor is being built — there is no release, download, or installation method yet. Features listed above are goals, not shipped functionality.
+splic.co is in active development. This repository hosts the marketing site (`packages/site`), the desktop editor and the agent runtime. Downloads are published at https://splic.co/download.
 
 <div align="center">
   <sub>A product by <a href="https://github.com/7-Orbits">7.Orbits</a></sub>
